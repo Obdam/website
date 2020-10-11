@@ -1,10 +1,26 @@
 /*BASE LAYOUT*/
-html {
+html, body {
     font-size: 16px;
     height: 100vh;
 }
 
 /*Typography*/
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/Inter-Medium.woff2?v=3.11") format("woff2"), url("fonts/Inter-Medium.woff?v=3.11") format("woff");
+}
+
+@font-face {
+    font-family: 'Roboto Mono';
+    font-style: bold;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/RobotoMono-Bold.ttf") format("ttf");
+}
+
 @supports (font-variation-settings: normal) {
     html {
         font-family: 'Inter var', sans-serif;
@@ -28,3 +44,65 @@ p {
 }
 
 /*RESPONSIVE GRID LAYOUT*/
+body {
+    display: grid;
+    grid-template-columns: 7.5% 1fr 0.40fr 7.5%;
+    grid-template-rows: 10% auto auto auto 10%;
+    grid-template-areas: 
+    "header header header header" 
+    ". main aside ." 
+    ". main . ." 
+    ". main . ." 
+    "footer footer footer footer";
+    gap: 0.5rem;
+}
+
+header {
+    grid-area: header;
+    background-color: blanchedalmond;
+}
+
+main {
+    grid-area: main;
+    background-color: brown;
+}
+
+aside {
+    grid-area: aside;
+    background-color: cadetblue;
+}
+
+footer {
+    grid-area: footer;
+    background-color: blanchedalmond;
+}
+
+@media only screen and (max-width: 600px) {
+    body {
+        grid-template-areas: "header header header header" "main main main main" "main main main main" "aside aside aside aside" "footer footer footer footer";
+    }
+}
+
+/*HEADER*/
+nav {
+    display: grid;
+    grid-template-columns: 7.5% 1fr 7.5%;
+    grid-template-areas: ". content .";
+    gap: 0.5rem;
+    height: 100%;
+    align-items: center;
+}
+
+.nav-items {
+    grid-area: content;
+    display: flex;
+}
+
+.nav-items ul {
+    list-style: none;
+    display: flex;
+    padding-left: 0;
+}
+.nav-items ul li {
+    padding-left: 1rem;
+}
