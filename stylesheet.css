@@ -106,3 +106,32 @@ nav {
 .nav-items ul li {
     padding-left: 1rem;
 }
+
+@media only screen and (max-width: 600px) {
+    nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: "content";
+    gap: 0.5rem;
+    height: 100%;
+    align-items: left;
+}
+
+.nav-items {
+    grid-area: content;
+    display: block;
+}
+
+.nav-items ul {
+    list-style: none;
+    display: block;
+    padding-left: 0;
+}
+.nav-items ul li {
+    padding-left: 1rem;
+}
+
+}
+
+/* https://janessagarrow.com/blog/pure-css-hamburger-menu/ */
+/* https://codepen.io/jgarrow/pen/dybwPBq */
