@@ -1,10 +1,9 @@
 /* Base values */
-
-html,
-body {
+html, body {
     margin: 0;
     padding: 0;
     font-size: 16px;
+    text-rendering: optimizeLegibility;
 }
 body {
     height: 100vh;
@@ -13,7 +12,6 @@ body {
 }
 
 /* Typography */
-
 @font-face {
     font-family: 'Inter';
     font-style: normal;
@@ -33,48 +31,44 @@ body {
         font-family: 'Inter var', sans-serif;
     }
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
+h1, h2, h3, h4, h5, h6, p {
     margin: 0;
-    text-rendering: optimizeLegibility;
     text-align: justify;
     direction: ltr;
     line-height: 1.4;
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
     font-family: 'Roboto Mono';
 }
+
 p {
     font-family: 'Inter', sans-serif;
+    font-weight: 400;
 }
 
 /* Header */
-
 header {
     display: flex;
     flex-direction: row;
+    padding: 1rem 0;
     align-items: center;
     min-height: 3.25rem;
     width: 100%;
     background-color: blanchedalmond;
     margin-bottom: 0.5rem;
 }
-header h1 {
-    margin-left: 1rem;
-}
+
 header a {
-    text-decoration: none;
+    text-decoration: none; 
+    margin-left: 1rem;   
 }
+
+header nav {
+    justify-content: flex-end;
+    margin-left: auto;
+    font-weight: 700;
+}
+
 #menu-btn {
     position: absolute;
     top: -100%;
@@ -92,7 +86,6 @@ header a {
 }
 
 /* Content Grid */
-
 main {
     display: grid;
     position: relative;
@@ -108,7 +101,6 @@ main article {
 }
 
 /* Footer */
-
 footer {
     display: flex;
     min-height: 3.25rem;
@@ -125,10 +117,17 @@ footer {
     /* Header */
     header {
         display: grid;
-        grid-template-areas: "title   title   hamburger" "nav     nav     nav";
+        grid-template-areas: 
+        "title   title   hamburger" 
+        "nav     nav     nav";
+        padding: 1rem 0 0 0;
     }
-    header h1 {
+    header .nav-logo {
         grid-area: title;
+        padding-bottom: 1rem;
+    }
+    header nav a {
+        margin-left: 0; 
     }
     .menu a {
         text-decoration: none;
@@ -145,7 +144,7 @@ footer {
         align-items: center;
         padding-top: 16px;
         padding-right: 16px;
-        padding: 30px 20px;
+        padding: 30px 20px 46px 20px;
         position: relative;
         user-select: none;
         visibility: visible;
@@ -186,7 +185,7 @@ footer {
         flex-direction: column;
     }
     .menu a {
-        padding: 20px 20px;
+        padding: 20px 0;
         border-right: 1px solid #f4f4f4;
         background-color: #eee;
         width: 100%;
