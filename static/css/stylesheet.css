@@ -22,7 +22,7 @@ body {
     background-color: var(--light-grey);
     display: flex;
     flex-direction: column;
-    /* justify-content: space-between; Laat deze ff staan voor footer formatting. */
+    /* justify-content: space-between; */
 }
 
 /* Typography */
@@ -114,8 +114,8 @@ header nav {
 main {
     display: grid;
     position: relative;
-    /* min-height: -webkit-min-content; */
     background-color: var(--light-grey);
+    margin-bottom: 1rem;
     grid-template-columns: 10% 1fr 1fr 10%;
     grid-template-rows: auto auto;
     grid-template-areas: 
@@ -137,10 +137,10 @@ footer {
     min-height: 3.25rem;
     padding: 1rem 0;
     align-items: center;
-    margin-top: 1rem;
+    /* For fixed footer at the bottom: */
+    margin-top: auto; 
     width: 100%;
     position: relative;
-    margin-bottom: auto;
     background-color: blanchedalmond;
 }
 
@@ -253,6 +253,4 @@ footer p {
         display: grid;
         grid-template-areas: "content content content content" "content content content content";
     }
-
-    /* Footer */
 }
