@@ -8,3 +8,4 @@ Thumbs.db
 
 # Python related ignores
 /venv
+__pycache__
