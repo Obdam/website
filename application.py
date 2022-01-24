@@ -7,6 +7,7 @@ FLATPAGES_ROOT = 'articles'
 FLATPAGES_AUTO_RELOAD = DEBUG
 FLATPAGES_EXTENSION = '.md'
 FREEZER_DESTINATION = 'docs'
+FREEZER_DESTINATION_IGNORE = ['.nojekyll']
 
 
 app = Flask(__name__)
