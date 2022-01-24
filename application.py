@@ -2,12 +2,14 @@ from flask import Flask, render_template
 from flask_flatpages import FlatPages
 from flask_frozen import Freezer
 
+REPO_NAME = 'website'
 DEBUG = True
 FLATPAGES_ROOT = 'articles'
 FLATPAGES_AUTO_RELOAD = DEBUG
 FLATPAGES_EXTENSION = '.md'
 FREEZER_DESTINATION = 'docs'
 FREEZER_DESTINATION_IGNORE = ['.nojekyll']
+FREEZER_BASE_URL = "http://localhost/{0}".format(REPO_NAME)
 
 
 app = Flask(__name__)
