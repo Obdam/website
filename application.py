@@ -6,6 +6,7 @@ DEBUG = True
 FLATPAGES_ROOT = 'articles'
 FLATPAGES_AUTO_RELOAD = DEBUG
 FLATPAGES_EXTENSION = '.md'
+FREEZER_DESTINATION = 'docs'
 
 
 app = Flask(__name__)
