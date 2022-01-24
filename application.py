@@ -25,7 +25,7 @@ def home():
     return render_template('home.html', articles=published_articles)
 
 
-@app.route('/articles/<name>.html')
+@app.route('/articles/<name>.html/')
 def articles(name):
     post = flatpages.get_or_404(name)
     return render_template('blog_post.html', post=post)
