@@ -35,5 +35,5 @@ def articles(name):
 
 if __name__ == "__main__":
     freezer.freeze()
-    # FLASK_APP=application.py FLASK_ENV=development flask run
+    # export FLASK_APP=application.py && export FLASK_ENV=development flask run
     # app.run(debug=True)

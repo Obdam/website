@@ -31,9 +31,9 @@ body {
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: 
-        url("/static/fonts/Inter-Medium.woff2?v=3.11") format("woff2"), 
-        url("/static/fonts/Inter-Medium.woff?v=3.11") format("woff");
+    src:
+        url("/website/static/fonts/Inter-Medium.woff2?v=3.11") format("woff2"), 
+        url("/website/static/fonts/Inter-Medium.woff?v=3.11") format("woff");
 }
 
 
@@ -43,7 +43,7 @@ body {
     font-weight: 700;
     font-display: swap;
     src: 
-        url("/static/fonts/RobotoMono-Bold.ttf") format("truetype");
+        url("/website/static/fonts/RobotoMono-Bold.ttf") format("truetype");
 }
 
 @supports (font-variation-settings: normal) {
