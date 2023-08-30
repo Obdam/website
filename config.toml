@@ -1,3 +1,5 @@
 baseURL = 'https://cas.obdam.xyz/'
 languageCode = 'en-uk'
 title = 'Cas Obdam'
+theme = "obdamTheme"
+sectionPagesMenu = "main"

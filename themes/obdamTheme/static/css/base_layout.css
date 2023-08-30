@@ -1,0 +1,13 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--light-grey);
+    display: flex;
+    flex-direction: column;
+}
