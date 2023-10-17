@@ -17,7 +17,8 @@
         url("/static/fonts/Inter-Regular.woff") format("woff");
         
 } */
-/* The :is() CSS pseudo-class function takes a selector list as its argument, and selects any element that can be selected by one of the selectors in that list. This is useful for writing large selectors in a more compact form. */
+/* The :is() CSS pseudo-class function takes a selector list as its argument, and selects any element that can be selected by one of the selectors in that list. 
+   This is useful for writing large selectors in a more compact form. */
 :is(h1, h2, h3, h4, h5, h6, p)
 {
     margin: 0;

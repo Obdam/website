@@ -20,7 +20,8 @@ header nav {
     font-weight: 600;
 }
 
-header>nav>a:link, header>nav>a:visited {
+header>nav>a:link,
+header>nav>a:visited {
     text-decoration: underline 0.15em rgba(255, 255, 255, 0);
     text-underline-offset: 0.5em;
     transition: text-decoration-color 600ms;
@@ -29,7 +30,8 @@ header>nav>a:link, header>nav>a:visited {
     font-family: 'AvenirNext', 'Inter', Arial, Helvetica, sans-serif;
 }
 
-header>nav>a:hover, header>nav>a:focus {
+header>nav>a:hover,
+header>nav>a:focus {
     text-decoration-color: var(--ligt-blue);
 }
 
@@ -85,7 +87,9 @@ main article img {
     margin-top: 1.5rem;
 }
 
-main article button, main article audio, main article video {
+main article button,
+main article audio,
+main article video {
     display: block;
     margin-left: auto;
     margin-right: auto;
@@ -124,12 +128,14 @@ main iframe {
     border-top: 1px solid rgba(0, 0, 0, 0.3);
 }
 
-.article-preview>a:link, .article-preview>a:visited {
+.article-preview>a:link,
+.article-preview>a:visited {
     color: var(--black);
     text-decoration: none;
 }
 
-.article-preview:hover, .article-preview:active {
+.article-preview:hover,
+.article-preview:active {
     background-color: var(--shadow-grey);
     border-radius: 0.5rem;
 }
@@ -157,7 +163,8 @@ main table {
 }
 
 /* Table stlying on 'Deelnemers' page.*/
-main table td, th {
+main table td,
+th {
     border: 1px solid var(--white);
     text-align: left;
     padding: 8px;
@@ -192,28 +199,6 @@ main article section a {
 
 main article section h2 {
     text-align: left;
-}
-
-
-/* Image grid for sponsor logos. */
-.sponsor-image-grid {
-    display: grid;
-    grid-template-columns: auto auto auto;
-    row-gap: 0.5rem;
-    column-gap: 0.5rem;
-}
-
-.sponsor-image-grid section {
-    max-width: 300px;
-    height: auto;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-video {
-    max-width: 100%;
-    height: auto;
-    margin-bottom: 1rem;
 }
 
 /* Footer */
@@ -278,7 +263,8 @@ footer p {
     color: var(--white);
 }
 
-.button-normal:hover, .button-normal:focus {
+.button-normal:hover,
+.button-normal:focus {
     background-color: var(--ligt-blue-shadow);
 }
 
@@ -302,7 +288,8 @@ footer p {
         padding-bottom: 1rem;
     }
 
-    header>nav>a:link, header>nav>a:visited {
+    header>nav>a:link,
+    header>nav>a:visited {
         margin-left: 0;
     }
 
