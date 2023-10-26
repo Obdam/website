@@ -1,0 +1,20 @@
+/* Importing other CSS files */
+@import "base_layout.css";
+@import "typography.css";
+/* @import "components.css"; */
+
+/* Base values */
+:root {
+    /* Sizes */
+    --base-size: 16px;
+    /* Colours */
+    --black: #000000;
+    --white: #ffffff;
+    --light-grey: #f3f3f3;
+    --shadow-grey: #f8f8f8;
+    --dark-grey: rgba(110, 105, 105, 0.6);
+    --blue: #1e90ff;
+    --dark-blue: #0B2C66;
+    --ligt-blue: #0077da;
+    --ligt-blue-shadow: #0a6cbd;
+}
