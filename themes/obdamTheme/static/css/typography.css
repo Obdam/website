@@ -1,43 +1,32 @@
 /* Typography */
-@supports (font-variation-settings: normal) {
-    :root { 
-        font-family: 'Inter', Arial, Helvetica, sans-serif;
-        font-style: normal;
-        font-display: swap;
-        src: url("/static/fonts/Inter-Regular.woff2") format("woff2"), 
-        url("/static/fonts/Inter-Regular.woff") format("woff");
-    }
-  }
-
-/* @font-face {
-            font-family: 'Inter', Arial, Helvetica, sans-serif;
-        font-style: normal;
-        font-display: swap;
-        src: url("/static/fonts/Inter-Regular.woff2") format("woff2"), 
-        url("/static/fonts/Inter-Regular.woff") format("woff");
-        
-} */
-/* The :is() CSS pseudo-class function takes a selector list as its argument, and selects any element that can be selected by one of the selectors in that list. 
-   This is useful for writing large selectors in a more compact form. */
-:is(h1, h2, h3, h4, h5, h6, p)
-{
-    margin: 0;
-    text-align: justify;
-    direction: ltr;
-    line-height: 1.4;
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-display: swap;
+    src: url("/fonts/InterVariable.woff2") format("woff2");
 }
 
-/* h1, h2, h3, h4, h5, h6, p {
-    margin: 0;
-    text-align: justify;
-    direction: ltr;
-    line-height: 1.4;
-} */
+:root {
+    font-family: Inter;
+    /* fix for Chrome: */
+    font-feature-settings: 'liga' 1, 'calt' 1;
+}
 
-/* h1, h2, h3, h4, h5, h6 {
-    font-family: 'Waltograph', 'Inter', Arial, Helvetica, sans-serif;
-    font-weight: 300;
-    line-height: 1.4;
+@supports (font-variation-settings: normal) {
+    :root {
+        font-family: InterVariable, sans-serif;
+    }
+}
+
+
+/*  The :is() CSS pseudo-class function takes a selector list as its argument, 
+    and selects any element that can be selected by one of the selectors in that list. 
+    This is useful for writing large selectors in a more compact form. */
+:is(h1, h2, h3, h4, h5, h6, p) {
+    margin: 0;
+    text-align: left;
+    direction: ltr;
+    line-height: 1.35;
 }
 
 h1 {
@@ -58,7 +47,4 @@ h4 {
 
 p {
     font-size: 1.10rem;
-    font-family: 'Inter', Arial, Helvetica, sans-serif;
-    font-weight: 400;
-    line-height: 1.5;
 }
