@@ -6,15 +6,26 @@
     src: url("/fonts/InterVariable.woff2") format("woff2");
 }
 
+@font-face {
+    font-family: 'Noto Sans Mono';
+    font-style: normal;
+    font-display: swap;
+    src: url("/fonts/NotoSansMono-SemiBold.ttf") format("truetype");
+}
+
 :root {
-    font-family: Inter;
+    font-family: 'Inter', sans-serif;
     /* fix for Chrome: */
     font-feature-settings: 'liga' 1, 'calt' 1;
 }
 
 @supports (font-variation-settings: normal) {
     :root {
-        font-family: InterVariable, sans-serif;
+        font-family: 'InterVariable', sans-serif;
+    }
+
+    :is(h1, h2, h3, h4, h5, h6) {
+        font-family: 'Noto Sans Mono';
     }
 }
 
@@ -29,12 +40,17 @@
     line-height: 1.35;
 }
 
+:is(h1, h2, h3, h4, h5, h6) {
+    font-family: 'Noto Sans Mono', monospace;
+    font-weight: 300;
+}
+
 h1 {
-    font-size: 3.5rem;
+    font-size: 3rem;
 }
 
 h2 {
-    font-size: 3rem;
+    font-size: 2.75rem;
 }
 
 h3 {
@@ -46,5 +62,5 @@ h4 {
 }
 
 p {
-    font-size: 1.10rem;
+    font-size: 1.2rem;
 }

@@ -1,7 +1,6 @@
 /* Importing other CSS files */
 @import "base_layout.css";
 @import "typography.css";
-/* @import "components.css"; */
 
 /* Base values */
 :root {
