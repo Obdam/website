@@ -54,12 +54,14 @@ body {
     /* Fix for the Inter font in Chrome: */
     font-feature-settings: 'liga' 1, 'calt' 1;
     font-weight: 375;
-    line-height: (var(--line-height));
+    line-height: var(--line-height);
     tab-size: 2;
 
     max-width: 40rem;
     margin-inline: auto;
     padding: 1rem;
+
+    background: var(--light-grey);
 }
 
 h1,
@@ -68,8 +70,13 @@ h3,
 h4,
 h5,
 h6 {
-    text-wrap: balance;
     margin: 1rem 0;
+}
+
+p,
+ul,
+ol {
+    margin-block: 0.75rem;
 }
 
 a {
@@ -91,6 +98,22 @@ header {
 header nav a {
     display: inline-block;
     margin-left: 0.5rem;
+    text-decoration-line: none;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.3s ease;
+}
+
+header nav span {
+    display: inline-block;
+    margin-left: 0.5rem;
+}
+
+header nav a:hover,
+header nav a:focus {
+    text-decoration-line: underline;
+    text-decoration-color: var(--ligt-blue);
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 0.1rem;
 }
 
 header .logo {
