@@ -34,6 +34,22 @@
     --ligt-blue: #0077da;
     --ligt-blue-shadow: #0a6cbd;
 
+    /* 
+        `#041e49` Een diepe marineblauw
+        `#3043EC` John Stewart color, lichtig/scherper
+        `#2D53F5` John Stewart color, NOG lichtig/scherper
+        `#2c29cc` John Stewart color, monochromatic
+        `#3d52ce` John Stewart color
+        `#345660` John Stewart color 2 (olijfgrijsblauw)
+        `#3bab87` Perfecte groen
+        `#314964` Grijsblauw
+        `#1c323d` Grijsdonkerblauw
+        `#1f4954` Grijsdonkerblauwig
+        `#91072a` Bordeaux rood
+        `#00233A` Variant op grijsmarineblauw
+        `#CB7417` Oranje
+    */
+
 }
 
 @media (max-width: 30em) {
