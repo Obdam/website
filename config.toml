@@ -1,4 +1,4 @@
-baseURL = 'http://127.0.0.1'
+baseURL = 'https://cas.obdam.xyz/'
 languageCode = 'en-uk'
 title = 'Cas Obdam'
 theme = "obdamTheme"
