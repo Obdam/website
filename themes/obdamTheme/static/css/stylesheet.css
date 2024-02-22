@@ -24,32 +24,17 @@
     --font-main: 'InterVariable', sans-serif;
     --font-mono: 'Noto Sans Mono', monospace;
 
+    /* Basic colours */
     --black: #000000;
     --white: #ffffff;
-    --light-grey: #f3f3f3;
-    --shadow-grey: #f8f8f8;
     --dark-grey: rgba(110, 105, 105, 0.6);
-    --blue: #1e90ff;
-    --dark-blue: #0B2C66;
-    --ligt-blue: #0077da;
-    --ligt-blue-shadow: #0a6cbd;
-
-    /* 
-        `#041e49` Een diepe marineblauw
-        `#3043EC` John Stewart color, lichtig/scherper
-        `#2D53F5` John Stewart color, NOG lichtig/scherper
-        `#2c29cc` John Stewart color, monochromatic
-        `#3d52ce` John Stewart color
-        `#345660` John Stewart color 2 (olijfgrijsblauw)
-        `#3bab87` Perfecte groen
-        `#314964` Grijsblauw
-        `#1c323d` Grijsdonkerblauw
-        `#1f4954` Grijsdonkerblauwig
-        `#91072a` Bordeaux rood
-        `#00233A` Variant op grijsmarineblauw
-        `#CB7417` Oranje
-    */
-
+    /* Colour palette */
+    --background-color-light: #f3f3f3;
+    --primary-color: #3043EC;
+    --secondary-color: #2c29cc;
+    --colour-accent-1: #345660;
+    --colour-accent-2: #CB7417;
+    --colour-accent-3: #91072a;
 }
 
 @media (max-width: 30em) {
@@ -87,6 +72,7 @@ h4,
 h5,
 h6 {
     margin: 1rem 0;
+    font-family: var(--font-mono);
 }
 
 p,
@@ -96,8 +82,7 @@ ol {
 }
 
 a {
-    /* TODO: update color scheme with better link/anchor colors. */
-    color: var(--black);
+    color: var(--primary-color);
     text-decoration-thickness: 0.05rem;
     text-underline-offset: 0.2em;
 }
@@ -114,6 +99,7 @@ header {
 header nav a {
     display: inline-block;
     margin-left: 0.5rem;
+    color: var(--black);
     text-decoration-line: none;
     text-decoration-color: transparent;
     transition: text-decoration-color 0.3s ease;
@@ -127,7 +113,7 @@ header nav span {
 header nav a:hover,
 header nav a:focus {
     text-decoration-line: underline;
-    text-decoration-color: var(--ligt-blue);
+    text-decoration-color: var(--primary-color);
     text-underline-offset: 0.3em;
     text-decoration-thickness: 0.1rem;
 }
@@ -136,4 +122,5 @@ header .logo {
     font-family: var(--font-mono);
     text-decoration: none;
     font-weight: 500;
+    color: var(--primary-color);
 }
