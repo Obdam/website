@@ -1,0 +1,15 @@
+{{ define "main" }}
+<main>
+    {{ .Content }}
+    <hr>
+    <h2>Latest Articles</h2>
+    <ul>
+        <!-- Ranges through content/posts/*.md -->
+        {{ range where .Site.RegularPages "Section" "articles" }}
+        <li>
+            <a href="{{ .Permalink }}">{{ .Date.Format "02-01-2006" }} | {{ .Title }}</a>
+        </li>
+        {{ end }}
+    </ul>
+</main>
+{{ end }}

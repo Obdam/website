@@ -30,8 +30,8 @@
     --dark-grey: rgba(110, 105, 105, 0.6);
     /* Colour palette */
     --background-color-light: #f3f3f3;
-    --primary-color: #3043EC;
-    --secondary-color: #2c29cc;
+    --primary-color: #2c29cc;
+    --secondary-color: #3043EC;
     --colour-accent-1: #345660;
     --colour-accent-2: #CB7417;
     --colour-accent-3: #91072a;
@@ -82,9 +82,17 @@ ol {
 }
 
 a {
-    color: var(--primary-color);
+    color: var(--secondary-color);
     text-decoration-thickness: 0.05rem;
     text-underline-offset: 0.2em;
+}
+
+hr {
+    width: 76%;
+    border: none;
+    margin: 2rem auto;
+    height: 0.02rem;
+    background-color: var(--dark-grey);
 }
 
 header {
