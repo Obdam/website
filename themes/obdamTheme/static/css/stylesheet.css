@@ -155,3 +155,38 @@ footer .copyright {
     font-weight: 200;
     font-size: 0.80rem;
 }
+
+.latest_articles ul {
+    list-style: none;
+    padding: 0;
+}
+
+.card {
+    /* Ensure the link fills the card: */
+    display: block;
+    /* Keep text color consistent: */
+    color: inherit;
+    /* Remove underline from links: */
+    text-decoration: none;
+    background-color: var(--white);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 1em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* Smooth transition for hover effect: */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.card:focus {
+    /* Lift card on hover/focus: */
+    transform: translateY(-5px);
+    /* Increase shadow: */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}

@@ -3,13 +3,18 @@
     {{ .Content }}
     <hr>
     <h2>Latest Articles</h2>
-    <ul>
-        <!-- Ranges through content/posts/*.md -->
-        {{ range where .Site.RegularPages "Section" "articles" }}
-        <li>
-            <a href="{{ .Permalink }}">{{ .Date.Format "02-01-2006" }} | {{ .Title }}</a>
-        </li>
+    <section class="latest_articles">
+        {{ $articles := where .Site.RegularPages "Section" "articles" }}
+        {{ if gt (len $articles) 0 }}
+        <ul>
+            <!-- Ranges through content/articles/*.md -->
+            {{ range first 5 (where .Site.RegularPages "Section" "articles") }}
+            {{- partial "list_item.html" . -}}
+            {{ end }}
+        </ul>
+        {{ else }}
+        <p><i>No articles are available at the moment.</i></p>
         {{ end }}
-    </ul>
+    </section>
 </main>
 {{ end }}
