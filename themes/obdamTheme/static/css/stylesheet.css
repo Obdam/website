@@ -29,7 +29,7 @@
     --white: #ffffff;
     --dark-grey: rgba(110, 105, 105, 0.6);
     /* Colour palette */
-    --background-color-light: #f3f3f3;
+    --background-color-light: #F2F3F4;
     --primary-color: #2c29cc;
     --secondary-color: #3043EC;
     --colour-accent-1: #345660;
@@ -42,13 +42,6 @@
         font-size: 110%;
     }
 }
-
-/* * {
-    margin: 0px;
-    padding: 0px;
-}
-Not sure if I need this.
-*/
 
 body {
     font-family: var(--font-main);
@@ -110,7 +103,7 @@ header nav a {
     color: var(--black);
     text-decoration-line: none;
     text-decoration-color: transparent;
-    transition: text-decoration-color 0.3s ease;
+    transition: text-decoration-color 0.4s ease;
 }
 
 header nav span {
@@ -131,4 +124,34 @@ header .logo {
     text-decoration: none;
     font-weight: 500;
     color: var(--primary-color);
+}
+
+footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    margin-top: 5rem;
+}
+
+footer span,
+footer a {
+    margin-left: 0.5rem;
+    color: var(--dark-grey);
+}
+
+footer a {
+    transition: color 0.4s ease;
+}
+
+footer a:hover,
+footer a:focus {
+    color: var(--primary-color);
+}
+
+footer .copyright {
+    margin-left: 0;
+    font-family: var(--font-mono);
+    font-weight: 200;
+    font-size: 0.80rem;
 }

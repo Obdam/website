@@ -3,3 +3,9 @@ languageCode = 'en-uk'
 title = 'Cas Obdam'
 theme = "obdamTheme"
 sectionPagesMenu = "main"
+
+[markup.highlight]
+style = 'github-dark'
+lineNos = true
+tabWidth = 4
+codeFences = true

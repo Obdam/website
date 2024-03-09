@@ -5,3 +5,15 @@ draft: false
 ---
 
 It's a post! Bla bla bla
+
+```python3
+print("Hey world")
+print("Hey world")
+print("Hey world")
+print("Hey world")
+print("Hey world")
+print("Hey world")
+print("Hey world")
+print("Hey world")
+print("Hey world")
+```
