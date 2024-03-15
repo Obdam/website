@@ -16,10 +16,10 @@
 }
 
 :root {
+    /* Text-based properties and variables. */
     text-size-adjust: none;
     -webkit-text-size-adjust: none;
     font-size: 125%;
-
     --line-height: 1.35;
     --font-main: 'InterVariable', sans-serif;
     --font-mono: 'Noto Sans Mono', monospace;
@@ -28,13 +28,25 @@
     --black: #000000;
     --white: #ffffff;
     --dark-grey: rgba(110, 105, 105, 0.6);
+
     /* Colour palette */
-    --background-color-light: #F2F3F4;
     --primary-color: #2c29cc;
     --secondary-color: #3043EC;
-    --colour-accent-1: #345660;
-    --colour-accent-2: #CB7417;
-    --colour-accent-3: #91072a;
+    --color-accent-1: #345660;
+    --color-accent-2: #CB7417;
+    --color-accent-3: #91072a;
+
+    /* Light theme */
+    --light-theme-text: var(--black);
+    --light-theme-background: #F2F3F4;
+
+    /* Dark theme */
+    --dark-theme-text: var(--white);
+    --dark-theme-background: var(--black);
+
+    /* Style defaults */
+    --text-color: var(--light-theme-text);
+    --background-color: var(--light-theme-background)
 }
 
 @media (max-width: 30em) {
@@ -55,7 +67,8 @@ body {
     margin-inline: auto;
     padding: 1rem;
 
-    background: var(--light-grey);
+    background-color: var(--background-color);
+    color: var(--text-color);
 }
 
 h1,
@@ -106,7 +119,8 @@ header nav a {
     transition: text-decoration-color 0.4s ease;
 }
 
-header nav span {
+header nav span,
+header nav label {
     display: inline-block;
     margin-left: 0.5rem;
 }
@@ -124,6 +138,41 @@ header .logo {
     text-decoration: none;
     font-weight: 500;
     color: var(--primary-color);
+}
+
+/* Hide the actual checkbox */
+.theme-toggle {
+    display: none;
+}
+
+/* Style your label to look like a switcher */
+.theme-toggle-label {
+    cursor: pointer;
+}
+
+/* Icon styling */
+.theme-toggle-label .fas {
+    /* Your icon styles go here */
+}
+
+/* Light theme is default, so display moon-icon. */
+.fas.fa-moon {
+    display: inline-block;
+}
+
+.fas.fa-sun {
+    display: none;
+}
+
+/* When the checkbox is checked */
+.theme-toggle:checked~.theme-toggle-label .fas.fa-sun {
+    display: inline-block;
+    /* Show the sun icon */
+}
+
+.theme-toggle:checked~.theme-toggle-label .fas.fa-moon {
+    display: none;
+    /* Hide the moon icon */
 }
 
 footer {
