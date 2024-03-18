@@ -6,7 +6,7 @@ date: 2023-08-30T20:13:10+02:00
 lastmod: 2023-10-19T00:40:04-07:00
 tags: ["tech", "hugo", "tutorial"]
 image: "images/lowlands.jpg"
-draft: false
+draft: true
 ---
 
 It's a post! Bla bla bla. Dit is een nieuwe tekst, die gebruikt wordt om te testen.
