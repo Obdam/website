@@ -1,0 +1,21 @@
+{{ define "main" }}
+<main>
+    <!-- "{{ .Content }}" pulls from the markdown content of the corresponding _index.md -->
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <section class="latest_articles">
+        {{ $articles := where .Site.RegularPages "Section" "articles" }}
+        {{ if gt (len $articles) 0 }}
+        <ul>
+            <!-- Ranges through content/articles/*.md -->
+            {{ range where .Site.RegularPages "Section" "articles" }}
+            {{- partial "list_item.html" . -}}
+            {{ end }}
+        </ul>
+        {{ else }}
+        <p><i>No articles are available at the moment.</i></p>
+        {{ end }}
+    </section>
+</main>
+
+{{ end }}
