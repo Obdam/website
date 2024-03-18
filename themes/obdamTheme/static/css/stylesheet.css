@@ -195,6 +195,7 @@ header .logo {
 .theme-toggle-label .fas:hover,
 .theme-toggle-label .fas:focus {
     color: var(--primary-color);
+    transition: color 0.3s ease;
 }
 
 /* Light theme is default, so display moon-icon. */
@@ -295,7 +296,8 @@ footer .copyright {
 
 .blog_post ul li {
     background-color: var(--primary-color-alpha);
-    border-radius: 0.25rem;
+    border-radius: 0.5rem;
+    /* border: solid 0.001rem var(--primary-color); */
 }
 
 .blog_post ul li:not(:first-child) {
@@ -304,5 +306,5 @@ footer .copyright {
 
 .blog_post ul li a {
     text-decoration-line: none;
-    padding: 0.60rem 0.60rem;
+    padding: 0.5rem;
 }

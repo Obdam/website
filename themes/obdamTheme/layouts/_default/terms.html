@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1>Tags</h1>
+<ul class="blog_tags">
+    {{ range $key, $value := .Data.Terms.Alphabetical }}
+    <li><a href="{{ "/tags/" | relLangURL }}{{ $key | urlize }}">{{ $key }}</a> ({{ $value.Count }})</li>
+    {{ end }}
+</ul>
+{{ end }}

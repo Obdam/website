@@ -1,0 +1,16 @@
+{{ define "main" }}
+<main>
+    <h1>#{{ .Title }}</h1>
+    <section class="latest_articles">
+        {{ if gt (len .Data.Pages) 0 }}
+        <ul>
+            {{ range .Data.Pages }}
+            {{- partial "list_item.html" . -}}
+            {{ end }}
+        </ul>
+        {{ else }}
+        <p><i>No articles are available at the moment.</i></p>
+        {{ end }}
+    </section>
+</main>
+{{ end }}
