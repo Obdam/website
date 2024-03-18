@@ -297,7 +297,6 @@ footer .copyright {
 .blog_post ul li {
     background-color: var(--primary-color-alpha);
     border-radius: 0.5rem;
-    /* border: solid 0.001rem var(--primary-color); */
 }
 
 .blog_post ul li:not(:first-child) {
