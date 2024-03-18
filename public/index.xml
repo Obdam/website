@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Home on Cas Obdam</title>
+    <link>https://cas.obdam.xyz/</link>
+    <description>Recent content in Home on Cas Obdam</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-uk</language>
+    <atom:link href="https://cas.obdam.xyz/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>About</title>
+      <link>https://cas.obdam.xyz/about/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://cas.obdam.xyz/about/</guid>
+      <description>Hey hey! My name is Cas and I am based in Amsterdam, the Netherlands. Currently, I work as a Data and DevOps Engineer at the cybersecurity company Hunt &amp;amp; Hackett. Besides engineering, I like to read, run, and listen to music.&#xA;CV My latest two CV entries:&#xA;Data &amp;amp; DevOps Engineer&#xA;2023 - Now · Hunt &amp;amp; Hackett Data Engineer&#xA;2021 - 2023 · Dept Agency For a full CV, please check out my LinkedIn.</description>
+    </item>
+  </channel>
+</rss>
