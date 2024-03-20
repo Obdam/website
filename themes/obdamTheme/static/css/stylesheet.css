@@ -164,8 +164,7 @@ header nav a:first-of-type {
     margin-left: 0;
 }
 
-header nav span,
-header nav label {
+header nav span {
     display: inline-block;
     margin-left: 0.5rem;
 }

@@ -13,3 +13,6 @@ codeFences = true
 [taxonomies]
 tag = "tags"
 category = "categories"
+
+[params]
+description = "Cas Obdam is a Data Engineer based in Amsterdam, the Netherlands."
