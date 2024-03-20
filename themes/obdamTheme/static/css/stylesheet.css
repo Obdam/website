@@ -228,8 +228,7 @@ footer {
     margin-top: 5rem;
 }
 
-footer span,
-footer a {
+footer span {
     margin-left: 0.5rem;
     color: var(--dark-grey);
 }
