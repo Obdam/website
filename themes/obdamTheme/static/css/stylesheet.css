@@ -18,7 +18,7 @@
     -webkit-text-size-adjust: none;
     font-size: 125%;
     --line-height: 1.35;
-    --font-main: 'InterVariable', sans-serif;
+    --font-main: 'Inter', sans-serif;
     --font-mono: 'Noto Sans Mono', monospace;
 
     /* Basic colours */
@@ -160,19 +160,24 @@ header nav a {
     transition: text-decoration-color 0.4s ease;
 }
 
+header nav a:first-of-type {
+    margin-left: 0;
+}
+
 header nav span,
 header nav label {
     display: inline-block;
     margin-left: 0.5rem;
 }
 
-header nav a:hover,
-header nav a:focus {
+header nav a:not(:first-of-type):hover,
+header nav a:not(:first-of-type):focus {
     text-decoration-line: underline;
     text-decoration-color: var(--primary-color);
     text-underline-offset: 0.3em;
     text-decoration-thickness: 0.1rem;
 }
+
 
 header .logo {
     font-family: var(--font-mono);
