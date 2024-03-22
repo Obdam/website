@@ -228,8 +228,7 @@ footer {
     margin-top: 5rem;
 }
 
-footer span,
-footer a {
+footer span {
     margin-left: 0.5rem;
     color: var(--dark-grey);
 }
@@ -238,9 +237,10 @@ footer a {
     transition: color 0.4s ease;
 }
 
-footer a:hover,
-footer a:focus {
+footer span:hover,
+footer span:focus {
     color: var(--primary-color);
+    transition: color 0.3s ease;
 }
 
 footer .copyright {
