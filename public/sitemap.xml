@@ -2,14 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://cas.obdam.xyz/about/</loc>
-  </url><url>
     <loc>https://cas.obdam.xyz/articles/</loc>
+    <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/categories/</loc>
+    <loc>https://cas.obdam.xyz/tags/data-build-tool-dbt/</loc>
+    <lastmod>2024-12-30T15:00:00+02:00</lastmod>
+  </url><url>
+    <loc>https://cas.obdam.xyz/tags/data-engineering/</loc>
+    <lastmod>2024-12-30T15:00:00+02:00</lastmod>
+  </url><url>
+    <loc>https://cas.obdam.xyz/tags/google-cloud-plaform-gcp/</loc>
+    <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
     <loc>https://cas.obdam.xyz/</loc>
+    <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
     <loc>https://cas.obdam.xyz/tags/</loc>
+    <lastmod>2024-12-30T15:00:00+02:00</lastmod>
+  </url><url>
+    <loc>https://cas.obdam.xyz/tags/terraform/</loc>
+    <lastmod>2024-12-30T15:00:00+02:00</lastmod>
+  </url><url>
+    <loc>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</loc>
+    <lastmod>2024-12-30T15:00:00+02:00</lastmod>
+  </url><url>
+    <loc>https://cas.obdam.xyz/about/</loc>
+  </url><url>
+    <loc>https://cas.obdam.xyz/categories/</loc>
   </url>
 </urlset>

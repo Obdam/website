@@ -4,7 +4,7 @@ title: "My First Post"
 description: "An important post about blogging."
 date: 2023-08-30T20:13:10+02:00
 lastmod: 2023-10-19T00:40:04-07:00
-tags: ["tech", "hugo", "tutorial"]
+tags: []
 image: "images/lowlands.jpg"
 draft: true
 ---

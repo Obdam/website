@@ -17,7 +17,7 @@
     text-size-adjust: none;
     -webkit-text-size-adjust: none;
     font-size: 125%;
-    --line-height: 1.35;
+    --line-height: 1.5;
     --font-main: 'Inter', sans-serif;
     --font-mono: 'Noto Sans Mono', monospace;
 
@@ -173,7 +173,7 @@ header nav a:not(:first-of-type):hover,
 header nav a:not(:first-of-type):focus {
     text-decoration-line: underline;
     text-decoration-color: var(--primary-color);
-    text-underline-offset: 0.3em;
+    text-underline-offset: 0.4em;
     text-decoration-thickness: 0.1rem;
 }
 
@@ -253,6 +253,19 @@ footer .copyright {
 .latest_articles ul {
     list-style: none;
     padding: 0;
+    margin-bottom: 1rem;
+}
+
+blockquote {
+    background-color: var(--background-color-secondary);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 1rem;
+}
+
+blockquote p {
+    padding: 0;
+    margin: 0;
 }
 
 .card {
@@ -269,12 +282,13 @@ footer .copyright {
     box-shadow: 0 2px 5px var(--shadow-accent-color);
     /* Smooth transition for hover effect: */
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 1rem;
 }
 
 .card:hover,
 .card:focus {
     /* Lift card on hover/focus: */
-    transform: translateY(-5px);
+    transform: translateY(-2px);
     /* Increase shadow: */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
@@ -289,25 +303,39 @@ footer .copyright {
     color: var(--dark-grey);
 }
 
-.blog_post ul {
+.blog_tags {
     display: flex;
-    flex-direction: row;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     list-style: none;
-    margin-top: 1rem;
     padding: 0;
+    margin: 1rem 0;
 }
 
-.blog_post ul li {
+.blog_tags li {
     background-color: var(--primary-color-alpha);
     border-radius: 0.5rem;
+    font-size: 0.9rem;
 }
 
-.blog_post ul li:not(:first-child) {
+.blog_tags li:not(:first-child) {
     margin-left: 0.5rem;
 }
 
-.blog_post ul li a {
-    text-decoration-line: none;
-    padding: 0.5rem;
+.blog_tags li a {
+    display: block;
+    padding: 0.25rem 0.75rem;
+    text-decoration: none;
+}
+
+.blog_post img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* This CSS block targets the code blocks specifically. */
+.blog_post .highlight table {
+    overflow-x: scroll;
+    display: block;
+    width: 100%;
 }

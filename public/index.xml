@@ -4,15 +4,23 @@
     <title>Home on Cas Obdam</title>
     <link>https://cas.obdam.xyz/</link>
     <description>Recent content in Home on Cas Obdam</description>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en-uk</language>
+    <lastBuildDate>Mon, 30 Dec 2024 15:00:00 +0200</lastBuildDate>
     <atom:link href="https://cas.obdam.xyz/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Using DBT on Cloud Run Jobs: A Secure Terraform Approach</title>
+      <link>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</link>
+      <pubDate>Tue, 22 Oct 2024 09:26:23 +0200</pubDate>
+      <guid>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;⚠️ This post was originally published on &lt;a href=&#34;https://www.huntandhackett.com/blog/using-dbt-on-cloud-run-jobs&#34;&gt;Hunt &amp;amp; Hackett&amp;rsquo;s blog&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;When we started to build a Data Warehouse (DWH) at Hunt &amp;amp; Hackett, the goal was to use it for training Artificial Intelligence (AI) models and empowering comprehensive data analytics. But as any data engineer knows, the path from raw data to AI-ready insights is paved with ETL pipelines and data transformations.&lt;/p&gt;&#xA;&lt;p&gt;Enter data build tool (dbt) - our SQL-implementation of choice for our AI-based Data Warehouses. But how do you deploy dbt in a cloud environment? In this blog post, we&amp;rsquo;ll dive into how to secure your secrets, how you can implement the principle of least privilege with fine-grained IAM policies, and how you can easily add a new dbt SQL model with one pull request. This is all done using Terraform - no web browser is needed.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>About</title>
       <link>https://cas.obdam.xyz/about/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://cas.obdam.xyz/about/</guid>
-      <description>Hey hey! My name is Cas and I am based in Amsterdam, the Netherlands. Currently, I work as a Data and DevOps Engineer at the cybersecurity company Hunt &amp;amp; Hackett. Besides engineering, I like to read, run, and listen to music.&#xA;CV My latest two CV entries:&#xA;Data &amp;amp; DevOps Engineer&#xA;2023 - Now · Hunt &amp;amp; Hackett Data Engineer&#xA;2021 - 2023 · Dept Agency For a full CV, please check out my LinkedIn.</description>
+      <description>&lt;p&gt;Hey hey! My name is Cas and I am based in Amsterdam, the Netherlands. Currently, I work as a Data and DevOps Engineer at the cybersecurity company &lt;a href=&#34;https://www.huntandhackett.com/&#34;&gt;Hunt &amp;amp; Hackett&lt;/a&gt;. Besides engineering, I like to read, run, and &lt;a href=&#34;https://www.last.fm/user/Cas710&#34;&gt;listen to music&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;cv&#34;&gt;CV&lt;/h2&gt;&#xA;&lt;p&gt;My latest two CV entries:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Data &amp;amp; DevOps Engineer&lt;/strong&gt;&lt;br&gt;&#xA;&lt;em&gt;2023 - Now&lt;/em&gt; · &lt;a href=&#34;https://www.huntandhackett.com/&#34;&gt;Hunt &amp;amp; Hackett&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Data Engineer&lt;/strong&gt;&lt;br&gt;&#xA;&lt;em&gt;2021 - 2023&lt;/em&gt; · &lt;a href=&#34;https://www.deptagency.com/&#34;&gt;Dept Agency&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;For a full CV, please check out my &lt;a href=&#34;https://www.linkedin.com/in/cas-obdam/&#34;&gt;LinkedIn&lt;/a&gt;.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
