@@ -4,17 +4,13 @@
         <header>
             <h1>{{ .Title }}</h1>
             <p class="text-sm blog-meta">
-                <time datetime="{{ .Date.Format "2006-01-02" }}">Published: {{ .Date.Format "02-01-2006" }}</time>
-                &#x00B7;
-                <time datetime="{{ .Lastmod.Format "2006-01-02" }}">Modified: {{ .Lastmod.Format "02-01-2006" }}</time>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time>
                 &#x00B7;
                 <span>{{ .ReadingTime }} min read</span>
-            </p>
-            <ul class="blog-tags">
-                {{ range .Params.tags }}
-                <li><a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a></li>
+                {{ with .Params.tags }}&#x00B7;
+                <span class="blog-tags-inline">{{ range $i, $tag := . }}{{ if $i }}, {{ end }}<a href="{{ "/tags/" | relLangURL }}{{ $tag | urlize }}">{{ $tag }}</a>{{ end }}</span>
                 {{ end }}
-            </ul>
+            </p>
         </header>
 
         <hr>

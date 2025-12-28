@@ -112,12 +112,24 @@
 
     /* Colour palette */
     --primary-color: #2c29cc;
+    --primary-color-light: #5754d9;
     --primary-color-alpha: rgba(44, 41, 204, 0.2);
     --secondary-color: #3043EC;
+    --secondary-color-light: #5a6bf0;
+    --link-hover-color: var(--secondary-color-light);
     --color-accent-1: #345660;
     --color-accent-2: #CB7417;
     --color-accent-3: #91072a;
     --shadow-color: rgba(0, 0, 0, 0.1);
+
+    /* Border colors */
+    --border-color: rgba(128, 128, 128, 0.2);
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
 
     /* Light theme */
     --light-theme-text: var(--black);
