@@ -4,6 +4,7 @@
     font-family: 'Inter';
     font-style: normal;
     font-display: swap;
+    font-weight: 100 900;
     src: url("/fonts/InterVariable.woff2") format("woff2");
 }
 
@@ -25,10 +26,73 @@
     text-size-adjust: none;
     -webkit-text-size-adjust: none;
     /* Mobile-first: base font size for small screens */
-    font-size: 110%;
-    --line-height: 1.5;
+    font-size: 100%;
     --font-main: 'Inter', sans-serif;
     --font-mono: 'Noto Sans Mono', monospace;
+
+    /* Typography Scale (Minor Third - 1.2) */
+    --scale-ratio: 1.2;
+    --font-size-sm: 0.833rem;
+    /* ~13.3px - captions, metadata */
+    --font-size-base: 1rem;
+    /* 16px - body text */
+    --font-size-lg: 1.2rem;
+    /* ~19.2px - lead paragraphs */
+    --font-size-xl: 1.44rem;
+    /* ~23px - h4 */
+    --font-size-2xl: 1.728rem;
+    /* ~27.6px - h3 */
+    --font-size-3xl: 2.074rem;
+    /* ~33.2px - h2 */
+    --font-size-4xl: 2.488rem;
+    /* ~39.8px - h1 */
+
+    /* Line Heights */
+    --line-height-tight: 1.2;
+    /* headings */
+    --line-height-snug: 1.4;
+    /* subheadings, large text */
+    --line-height-normal: 1.6;
+    /* body text - optimal readability */
+    --line-height-relaxed: 1.7;
+    /* small text, captions */
+
+    /* Letter Spacing */
+    --tracking-tight: -0.02em;
+    /* large headings */
+    --tracking-normal: 0;
+    /* body text */
+    --tracking-wide: 0.01em;
+    /* small text, improved legibility */
+    --tracking-wider: 0.05em;
+    /* all caps, small caps */
+
+    /* Spacing Scale (4px baseline rhythm) */
+    --space-unit: 0.25rem;
+    --space-xs: 0.25rem;
+    /* 4px */
+    --space-sm: 0.5rem;
+    /* 8px */
+    --space-md: 1rem;
+    /* 16px */
+    --space-lg: 1.5rem;
+    /* 24px */
+    --space-xl: 2rem;
+    /* 32px */
+    --space-2xl: 3rem;
+    /* 48px */
+
+    /* Measure (line length) */
+    --measure-narrow: 45ch;
+    --measure-base: 40rem;
+    --measure-wide: 75ch;
+
+    /* Font weights */
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
 
     /* Basic colours */
     --black: #000000;
@@ -51,18 +115,22 @@
     --light-theme-background: var(--broken-white);
     --light-theme-background-secondary: var(--white);
     --light-theme-shadow: var(--shadow-color);
+    --light-theme-font-weight: var(--font-weight-normal);
 
     /* Dark theme */
     --dark-theme-text: var(--white);
     --dark-theme-background: var(--black);
     --dark-theme-background-secondary: var(--black-charcoal);
     --dark-theme-shadow: rgba(242, 243, 244, 0.4);
+    --dark-theme-font-weight: 350;
+    /* Slightly lighter for dark mode */
 
     /* Style defaults */
     --text-color: var(--light-theme-text);
     --background-color: var(--light-theme-background);
     --background-color-secondary: var(--light-theme-background-secondary);
-    --shadow-accent-color: var(--light-theme-shadow)
+    --shadow-accent-color: var(--light-theme-shadow);
+    --body-font-weight: var(--light-theme-font-weight);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,7 +138,8 @@
         --text-color: var(--dark-theme-text);
         --background-color: var(--dark-theme-background);
         --background-color-secondary: var(--dark-theme-background-secondary);
-        --shadow-accent-color: var(--dark-theme-shadow)
+        --shadow-accent-color: var(--dark-theme-shadow);
+        --body-font-weight: var(--dark-theme-font-weight);
     }
 }
 
@@ -79,11 +148,12 @@
         --text-color: var(--light-theme-text);
         --background-color: var(--light-theme-background);
         --background-color-secondary: var(--light-theme-background-secondary);
-        --shadow-accent-color: var(--light-theme-shadow)
+        --shadow-accent-color: var(--light-theme-shadow);
+        --body-font-weight: var(--light-theme-font-weight);
     }
 }
 
-/* Tablet and up: larger font size */
+/* Tablet and up: larger font size for improved readability */
 @media (min-width: 48em) {
     :root {
         font-size: 125%;
@@ -92,6 +162,7 @@
 
 /* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -104,11 +175,17 @@
 
 body {
     font-family: var(--font-main);
-    /* Fix for the Inter font in Chrome: */
-    font-feature-settings: 'liga' 1, 'calt' 1;
-    font-weight: 375;
-    line-height: var(--line-height);
+    font-size: var(--font-size-base);
+    font-weight: var(--body-font-weight);
+    line-height: var(--line-height-normal);
+    letter-spacing: var(--tracking-normal);
     tab-size: 2;
+
+    /* Font rendering optimisation */
+    font-feature-settings: 'liga'1, 'calt'1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 
     background-color: var(--background-color);
     color: var(--text-color);
@@ -120,17 +197,19 @@ body {
     --text-color: var(--dark-theme-text);
     --background-color: var(--dark-theme-background);
     --background-color-secondary: var(--dark-theme-background-secondary);
-    --shadow-accent-color: var(--dark-theme-shadow)
+    --shadow-accent-color: var(--dark-theme-shadow);
+    --body-font-weight: var(--dark-theme-font-weight);
 }
 
 .light-theme {
     --text-color: var(--light-theme-text);
     --background-color: var(--light-theme-background);
     --background-color-secondary: var(--light-theme-background-secondary);
-    --shadow-accent-color: var(--light-theme-shadow)
+    --shadow-accent-color: var(--light-theme-shadow);
+    --body-font-weight: var(--light-theme-font-weight);
 }
 
-/* Typography */
+/* Typography - Headings */
 h1,
 h2,
 h3,
@@ -141,10 +220,35 @@ h6 {
     font-family: var(--font-mono);
 }
 
+/* Typography - Body elements */
 p,
 ul,
 ol {
-    margin-block: 0.75rem;
+    margin-block: var(--space-md);
+}
+
+/* Remove top margin when following a heading */
+h1+p,
+h2+p,
+h3+p,
+h4+p,
+h5+p,
+h6+p {
+    margin-block-start: 0;
+}
+
+/* Small text */
+small,
+.text-sm {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    letter-spacing: var(--tracking-wide);
+}
+
+/* Lead paragraph */
+.text-lead {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-snug);
 }
 
 a {

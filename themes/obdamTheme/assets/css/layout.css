@@ -1,18 +1,53 @@
 /* Layout: page structure, containers */
 
 body {
-    max-width: 40rem;
+    max-width: var(--measure-base);
     margin-inline: auto;
-    padding: 1rem;
+    padding: var(--space-md);
 }
 
-header {
+/* Prose: optimised for long-form reading */
+.prose {
+    max-width: var(--measure-base);
+    line-height: var(--line-height-normal);
+    word-spacing: 0.05em;
+}
+
+.prose > * + * {
+    margin-block-start: var(--space-md);
+}
+
+.prose p {
+    text-align: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+.prose li {
+    margin-block: var(--space-sm);
+}
+
+.prose li > ul,
+.prose li > ol {
+    margin-block: var(--space-xs);
+}
+
+/* Site header (direct child of body) */
+body > header {
     display: flex;
     flex-direction: row;
     align-items: center;
     width: 100%;
-    padding: 1rem 0;
-    margin-bottom: 1rem;
+    padding-block: var(--space-md);
+    margin-block-end: var(--space-md);
+}
+
+/* Article/content headers retain block layout */
+article header,
+.blog-post header {
+    display: block;
+    padding-block: 0;
+    margin-block-end: var(--space-md);
 }
 
 footer {
@@ -20,7 +55,7 @@ footer {
     flex-direction: row;
     align-items: center;
     width: 100%;
-    margin-top: 5rem;
+    margin-block-start: var(--space-2xl);
 }
 
 footer span {

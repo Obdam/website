@@ -2,41 +2,41 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/articles/</loc>
+    <loc>https://cas.obdam.xyz/articles/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/</loc>
+    <loc>https://cas.obdam.xyz/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/music/</loc>
+    <loc>https://cas.obdam.xyz/tags/music/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/</loc>
+    <loc>https://cas.obdam.xyz/tags/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/articles/best_albums_of_2025/</loc>
+    <loc>https://cas.obdam.xyz/articles/best_albums_of_2025/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/articles/best_albums_of_2024/</loc>
+    <loc>https://cas.obdam.xyz/articles/best_albums_of_2024/</loc>
     <lastmod>2024-12-31T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/data-build-tool-dbt/</loc>
+    <loc>https://cas.obdam.xyz/tags/data-build-tool-dbt/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/data-engineering/</loc>
+    <loc>https://cas.obdam.xyz/tags/data-engineering/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/google-cloud-plaform-gcp/</loc>
+    <loc>https://cas.obdam.xyz/tags/google-cloud-plaform-gcp/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/terraform/</loc>
+    <loc>https://cas.obdam.xyz/tags/terraform/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/articles/terraform_dbt_gcp_jobs/</loc>
+    <loc>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/about/</loc>
+    <loc>https://cas.obdam.xyz/about/</loc>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
+    <loc>https://cas.obdam.xyz/categories/</loc>
   </url>
 </urlset>

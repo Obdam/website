@@ -161,7 +161,15 @@ blockquote p {
 }
 
 /* Blog post */
-.blog-post i * {
+.blog-post header {
+    margin-block-end: var(--space-md);
+}
+
+.blog-post header h1 {
+    margin-block-end: var(--space-sm);
+}
+
+.blog-meta {
     color: var(--dark-grey);
 }
 

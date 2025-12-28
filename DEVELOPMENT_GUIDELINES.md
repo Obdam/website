@@ -77,6 +77,105 @@ This is a personal website and blog for a developer from the Netherlands. The to
 - Forms must have associated `<label>` elements (use `for` attribute, not implicit wrapping).
 - Tables are for tabular data only; include `<thead>`, `<tbody>`, and `scope` attributes on headers.
 
+## Typography and Readability Standards
+
+These standards are based on research from Baymard Institute, WCAG guidelines, and established typographic best practices.
+
+### Line Length (Measure)
+
+- **Optimal range**: 45–75 characters per line for body text.
+- Use `ch` units for content containers: `max-width: 65ch` is a safe default.
+- Narrower measure (45–55ch) suits mobile; wider (65–75ch) suits desktop.
+- Never exceed 80 characters; readability drops significantly beyond this.
+
+### Line Height (Leading)
+
+- **Body text**: 1.4–1.6 (unitless). Use `1.5` as a sensible default.
+- **Headings**: 1.1–1.3 (tighter leading for large text).
+- **Small text** (captions, metadata): 1.4–1.5.
+- Scale line height inversely with font size: larger text needs less leading.
+
+### Font Size
+
+- **Minimum body text**: 16px (1rem). This is a WCAG accessibility baseline.
+- Use a responsive scale: slightly smaller on mobile (16px), larger on desktop (18–20px).
+- Define sizes using `rem` units to respect user preferences.
+
+### Type Scale (Modular Scale)
+
+Use a consistent ratio for heading sizes. Recommended scales:
+
+| Scale Name     | Ratio  | Use Case                     |
+|----------------|--------|------------------------------|
+| Minor Second   | 1.067  | Dense interfaces             |
+| Major Second   | 1.125  | Compact, technical content   |
+| Minor Third    | 1.2    | General purpose (default)    |
+| Major Third    | 1.25   | Blogs, editorial             |
+| Perfect Fourth | 1.333  | Marketing, large displays    |
+
+Example using Minor Third (1.2):
+```css
+--scale-ratio: 1.2;
+--font-size-sm: calc(1rem / var(--scale-ratio));        /* ~0.833rem */
+--font-size-base: 1rem;                                  /* 16px */
+--font-size-lg: calc(1rem * var(--scale-ratio));        /* ~1.2rem */
+--font-size-xl: calc(1rem * var(--scale-ratio) * var(--scale-ratio)); /* ~1.44rem */
+/* Continue pattern for h1–h6 */
+```
+
+### Paragraph Spacing
+
+- Space between paragraphs should approximate line height (creates visual "paragraph").
+- Use `margin-block: 1em` or `margin-block: 1.5rem` for consistent vertical rhythm.
+- First paragraph after heading: consider reducing or removing top margin.
+
+### Letter Spacing (Tracking)
+
+- **Body text**: Leave at default (0) or very slightly positive (0.01em).
+- **Headings**: Slightly negative for large sizes (-0.01em to -0.02em).
+- **All caps/small caps**: Add positive tracking (+0.05em to +0.1em).
+- Never track body text negatively; it harms readability.
+
+### Text Alignment
+
+- **Left-aligned** (ragged right) is optimal for readability.
+- Avoid justified text on the web—it creates uneven word spacing ("rivers").
+- Centered text only for short headings or decorative elements, never for body copy.
+
+### Vertical Rhythm
+
+- Establish a baseline unit (e.g., `0.25rem` or `4px`).
+- All vertical spacing should be multiples of this unit.
+- Margins, padding, and line heights should align to the rhythm.
+
+### Contrast Requirements (WCAG 2.1 AA)
+
+- **Normal text** (under 18px or under 14px bold): minimum 4.5:1 contrast ratio.
+- **Large text** (18px+ or 14px+ bold): minimum 3:1 contrast ratio.
+- **UI components and graphical objects**: minimum 3:1 contrast ratio.
+
+### Reading-Optimised Prose Class
+
+For long-form content (articles, blog posts), apply these combined settings:
+```css
+.prose {
+  max-width: 65ch;
+  line-height: 1.6;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+```
+
+### Dark Mode Considerations
+
+- Reduce font weight slightly in dark mode (light text appears heavier).
+- Consider `font-weight: 350` or `font-synthesis: none` for variable fonts.
+- Ensure contrast ratios remain compliant in both themes.
+
 ## CSS Standards
 
 ### Architecture

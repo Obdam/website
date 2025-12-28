@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Google Cloud Plaform (GCP) on Cas Obdam</title>
-    <link>http://localhost:1313/tags/google-cloud-plaform-gcp/</link>
+    <link>https://cas.obdam.xyz/tags/google-cloud-plaform-gcp/</link>
     <description>Recent content in Google Cloud Plaform (GCP) on Cas Obdam</description>
     <generator>Hugo</generator>
     <language>en-uk</language>
     <lastBuildDate>Mon, 30 Dec 2024 15:00:00 +0200</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/google-cloud-plaform-gcp/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://cas.obdam.xyz/tags/google-cloud-plaform-gcp/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Using DBT on Cloud Run Jobs: A Secure Terraform Approach</title>
-      <link>http://localhost:1313/articles/terraform_dbt_gcp_jobs/</link>
+      <link>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</link>
       <pubDate>Tue, 22 Oct 2024 09:26:23 +0200</pubDate>
-      <guid>http://localhost:1313/articles/terraform_dbt_gcp_jobs/</guid>
+      <guid>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;⚠️ This post was originally published on &lt;a href=&#34;https://www.huntandhackett.com/blog/using-dbt-on-cloud-run-jobs&#34;&gt;Hunt &amp;amp; Hackett&amp;rsquo;s blog&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;When we started to build a Data Warehouse (DWH) at Hunt &amp;amp; Hackett, the goal was to use it for training Artificial Intelligence (AI) models and empowering comprehensive data analytics. But as any data engineer knows, the path from raw data to AI-ready insights is paved with ETL pipelines and data transformations.&lt;/p&gt;&#xA;&lt;p&gt;Enter data build tool (dbt) - our SQL-implementation of choice for our AI-based Data Warehouses. But how do you deploy dbt in a cloud environment? In this blog post, we&amp;rsquo;ll dive into how to secure your secrets, how you can implement the principle of least privilege with fine-grained IAM policies, and how you can easily add a new dbt SQL model with one pull request. This is all done using Terraform - no web browser is needed.&lt;/p&gt;</description>
     </item>
   </channel>
