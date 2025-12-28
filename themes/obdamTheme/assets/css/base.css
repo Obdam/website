@@ -106,6 +106,8 @@
     /* Basic colours */
     --black: #000000;
     --black-charcoal: #1d1d1d;
+    --grey-dark: #252525;
+    --grey-darker: #1a1a1a;
     --white: #ffffff;
     --broken-white: #F2F3F4;
     --dark-grey: rgba(110, 105, 105, 0.6);
@@ -127,9 +129,12 @@
     --border-radius-sm: 0.25rem;
     --border-radius-md: 0.5rem;
 
-    /* Transitions */
-    --transition-fast: 0.15s ease;
-    --transition-normal: 0.3s ease;
+    /* Transitions - using refined easing for natural motion */
+    --ease-out: cubic-bezier(0.25, 0, 0.5, 1);
+    --ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+    --transition-fast: 0.18s var(--ease-out);
+    --transition-normal: 0.28s var(--ease-out);
+    --transition-slow: 0.45s var(--ease-in-out);
 
     /* Light theme */
     --light-theme-text: var(--black);
@@ -140,11 +145,10 @@
 
     /* Dark theme */
     --dark-theme-text: var(--white);
-    --dark-theme-background: var(--black);
-    --dark-theme-background-secondary: var(--black-charcoal);
-    --dark-theme-shadow: rgba(242, 243, 244, 0.4);
+    --dark-theme-background: var(--grey-darker);
+    --dark-theme-background-secondary: var(--grey-dark);
+    --dark-theme-shadow: rgba(255, 255, 255, 0.1);
     --dark-theme-font-weight: 350;
-    /* Slightly lighter for dark mode */
 
     /* Style defaults */
     --text-color: var(--light-theme-text);
@@ -152,26 +156,6 @@
     --background-color-secondary: var(--light-theme-background-secondary);
     --shadow-accent-color: var(--light-theme-shadow);
     --body-font-weight: var(--light-theme-font-weight);
-}
-
-@media (prefers-color-scheme: dark) {
-    body {
-        --text-color: var(--dark-theme-text);
-        --background-color: var(--dark-theme-background);
-        --background-color-secondary: var(--dark-theme-background-secondary);
-        --shadow-accent-color: var(--dark-theme-shadow);
-        --body-font-weight: var(--dark-theme-font-weight);
-    }
-}
-
-@media (prefers-color-scheme: light) {
-    body {
-        --text-color: var(--light-theme-text);
-        --background-color: var(--light-theme-background);
-        --background-color-secondary: var(--light-theme-background-secondary);
-        --shadow-accent-color: var(--light-theme-shadow);
-        --body-font-weight: var(--light-theme-font-weight);
-    }
 }
 
 /* Tablet and up: larger font size for improved readability */
@@ -211,23 +195,15 @@ body {
     background-color: var(--background-color);
     color: var(--text-color);
 
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color var(--transition-slow), color var(--transition-slow);
 }
 
-.dark-theme {
+:root.dark-theme {
     --text-color: var(--dark-theme-text);
     --background-color: var(--dark-theme-background);
     --background-color-secondary: var(--dark-theme-background-secondary);
     --shadow-accent-color: var(--dark-theme-shadow);
     --body-font-weight: var(--dark-theme-font-weight);
-}
-
-.light-theme {
-    --text-color: var(--light-theme-text);
-    --background-color: var(--light-theme-background);
-    --background-color-secondary: var(--light-theme-background-secondary);
-    --shadow-accent-color: var(--light-theme-shadow);
-    --body-font-weight: var(--light-theme-font-weight);
 }
 
 /* Typography - Headings */
@@ -276,6 +252,15 @@ a {
     color: var(--secondary-color);
     text-decoration-thickness: 0.05rem;
     text-underline-offset: 0.2em;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-color-light);
+}
+
+header a:hover {
+    color: inherit;
 }
 
 hr {

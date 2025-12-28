@@ -1,15 +1,14 @@
-const themeToggle = document.getElementById("theme-toggle");
-// Check for stored theme preference, otherwise use OS theme preference
-const preferredTheme = localStorage.getItem('theme') || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+var toggle = document.getElementById('theme-toggle');
+var root = document.documentElement;
 
-if (preferredTheme) {
-    document.body.classList.add(preferredTheme + "-theme");
-    themeToggle.checked = preferredTheme === "dark";
-}
+// Sync checkbox with current theme
+toggle.checked = root.classList.contains('dark-theme');
 
-themeToggle.addEventListener('change', () => {
-    const isDarkMode = themeToggle.checked;
-    document.body.classList.toggle("dark-theme", isDarkMode);
-    document.body.classList.toggle("light-theme", !isDarkMode);
-    localStorage.setItem('theme', isDarkMode ? "dark" : "light");
+toggle.addEventListener('change', function() {
+    var isDark = toggle.checked;
+    root.classList.replace(
+        isDark ? 'light-theme' : 'dark-theme',
+        isDark ? 'dark-theme' : 'light-theme'
+    );
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
 });
