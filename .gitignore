@@ -9,3 +9,6 @@ Thumbs.db
 # Python related ignores
 /venv
 __pycache__
+
+# Hugo generated output
+/public/

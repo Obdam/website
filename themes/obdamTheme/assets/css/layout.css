@@ -1,0 +1,86 @@
+/* Layout: page structure, containers */
+
+body {
+    max-width: var(--measure-base);
+    margin-inline: auto;
+    padding: var(--space-md);
+}
+
+/* Prose: optimised for long-form reading */
+.prose {
+    max-width: var(--measure-base);
+    line-height: var(--line-height-normal);
+    word-spacing: 0.05em;
+}
+
+.prose>*+* {
+    margin-block-start: var(--space-md);
+}
+
+.prose p {
+    text-align: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+.prose li {
+    margin-block: var(--space-sm);
+}
+
+.prose li>ul,
+.prose li>ol {
+    margin-block: var(--space-xs);
+}
+
+/* Site header (direct child of body) */
+body>header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding-block: var(--space-md);
+    margin-block-end: var(--space-md);
+}
+
+/* Article/content headers retain block layout */
+article header {
+    display: block;
+    padding-block: 0;
+    margin-block-end: var(--space-md);
+}
+
+footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    margin-block-start: var(--space-2xl);
+}
+
+footer span {
+    margin: 0rem 0.125rem;
+    color: var(--dark-grey);
+}
+
+footer a {
+    color: var(--dark-grey);
+    margin-inline: 0.35rem;
+    transition: color var(--transition-fast);
+}
+
+footer a:hover {
+    color: var(--primary-color);
+}
+
+footer .icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+}
+
+footer .copyright {
+    margin-left: 0;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.80rem;
+}

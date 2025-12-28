@@ -1,0 +1,275 @@
+/* Base: fonts, variables, resets, typography */
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("/fonts/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: 'Noto Sans Mono';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("/fonts/noto-sans-mono.woff2") format("woff2");
+}
+
+/* Focus states - ensure visible focus indicators */
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+:root {
+    /* Text-based properties and variables. */
+    text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    /* Mobile-first: base font size for small screens */
+    font-size: 100%;
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'Noto Sans Mono', monospace;
+
+    /* Typography Scale (Minor Third - 1.2) */
+    --scale-ratio: 1.2;
+    --font-size-sm: 0.833rem;
+    /* ~13.3px - captions, metadata */
+    --font-size-base: 1rem;
+    /* 16px - body text */
+    --font-size-lg: 1.2rem;
+    /* ~19.2px - lead paragraphs */
+    --font-size-xl: 1.44rem;
+    /* ~23px - h4 */
+    --font-size-2xl: 1.728rem;
+    /* ~27.6px - h3 */
+    --font-size-3xl: 2.074rem;
+    /* ~33.2px - h2 */
+    --font-size-4xl: 2.488rem;
+    /* ~39.8px - h1 */
+
+    /* Line Heights */
+    --line-height-tight: 1.2;
+    /* headings */
+    --line-height-snug: 1.4;
+    /* subheadings, large text */
+    --line-height-normal: 1.6;
+    /* body text - optimal readability */
+    --line-height-relaxed: 1.7;
+    /* small text, captions */
+
+    /* Letter Spacing */
+    --tracking-tight: -0.02em;
+    /* large headings */
+    --tracking-normal: 0;
+    /* body text */
+    --tracking-wide: 0.01em;
+    /* small text, improved legibility */
+
+    /* Spacing Scale (4px baseline rhythm) */
+    --space-unit: 0.25rem;
+    --space-xs: 0.25rem;
+    /* 4px */
+    --space-sm: 0.5rem;
+    /* 8px */
+    --space-md: 1rem;
+    /* 16px */
+    --space-lg: 1.5rem;
+    /* 24px */
+    --space-xl: 2rem;
+    /* 32px */
+    --space-2xl: 3rem;
+    /* 48px */
+
+    /* Measure (line length) */
+    --measure-base: 40rem;
+
+    /* Font weights */
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Basic colours */
+    --black: #000000;
+    --black-charcoal: #1d1d1d;
+    --grey-dark: #252525;
+    --grey-darker: #1a1a1a;
+    --white: #ffffff;
+    --broken-white: #F2F3F4;
+    --dark-grey: rgba(110, 105, 105, 0.6);
+
+    /* Colour palette */
+    --primary-color: #2c29cc;
+    --primary-color-light: #5754d9;
+    --primary-color-alpha: rgba(44, 41, 204, 0.2);
+    --secondary-color: #3043EC;
+    --secondary-color-light: #5a6bf0;
+    --link-hover-color: var(--secondary-color-light);
+    --color-accent-1: #345660;
+    --color-accent-2: #CB7417;
+    --color-accent-3: #91072a;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+
+    /* Border colors */
+    --border-color: rgba(128, 128, 128, 0.2);
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+
+    /* Transitions - using refined easing for natural motion */
+    --ease-out: cubic-bezier(0.25, 0, 0.5, 1);
+    --ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+    --transition-fast: 0.18s var(--ease-out);
+    --transition-normal: 0.28s var(--ease-out);
+    --transition-slow: 0.45s var(--ease-in-out);
+
+    /* Light theme */
+    --light-theme-text: var(--black);
+    --light-theme-background: var(--broken-white);
+    --light-theme-background-secondary: var(--white);
+    --light-theme-shadow: var(--shadow-color);
+    --light-theme-font-weight: var(--font-weight-normal);
+
+    /* Dark theme */
+    --dark-theme-text: var(--white);
+    --dark-theme-background: var(--grey-darker);
+    --dark-theme-background-secondary: var(--grey-dark);
+    --dark-theme-shadow: rgba(255, 255, 255, 0.1);
+    --dark-theme-font-weight: 350;
+
+    /* Style defaults */
+    --text-color: var(--light-theme-text);
+    --background-color: var(--light-theme-background);
+    --background-color-secondary: var(--light-theme-background-secondary);
+    --shadow-accent-color: var(--light-theme-shadow);
+    --body-font-weight: var(--light-theme-font-weight);
+}
+
+/* Tablet and up: larger font size for improved readability */
+@media (min-width: 48em) {
+    :root {
+        font-size: 125%;
+    }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: var(--font-size-base);
+    font-weight: var(--body-font-weight);
+    line-height: var(--line-height-normal);
+    letter-spacing: var(--tracking-normal);
+    tab-size: 2;
+
+    /* Font rendering optimisation */
+    font-feature-settings: 'liga'1, 'calt'1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+:root.dark-theme {
+    --text-color: var(--dark-theme-text);
+    --background-color: var(--dark-theme-background);
+    --background-color-secondary: var(--dark-theme-background-secondary);
+    --shadow-accent-color: var(--dark-theme-shadow);
+    --body-font-weight: var(--dark-theme-font-weight);
+}
+
+/* Typography - Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 1rem 0;
+    font-family: var(--font-mono);
+}
+
+/* Typography - Body elements */
+p,
+ul,
+ol {
+    margin-block: var(--space-md);
+}
+
+/* Remove top margin when following a heading */
+h1+p,
+h2+p,
+h3+p,
+h4+p,
+h5+p,
+h6+p {
+    margin-block-start: 0;
+}
+
+/* Small text */
+small {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    letter-spacing: var(--tracking-wide);
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration-thickness: 0.05rem;
+    text-underline-offset: 0.2em;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-color-light);
+}
+
+header a:hover {
+    color: inherit;
+}
+
+hr {
+    width: 76%;
+    border: none;
+    margin: 2rem auto;
+    height: 0.02rem;
+    background-color: var(--dark-grey);
+}
+
+/* Screen reader only - accessible hidden text */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* External link icon styling */
+.external-link-icon {
+    width: 0.75em;
+    height: 0.75em;
+    opacity: 0.7;
+    margin-left: 0.15em;
+    vertical-align: baseline;
+}

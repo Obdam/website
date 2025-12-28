@@ -77,6 +77,107 @@ This is a personal website and blog for a developer from the Netherlands. The to
 - Forms must have associated `<label>` elements (use `for` attribute, not implicit wrapping).
 - Tables are for tabular data only; include `<thead>`, `<tbody>`, and `scope` attributes on headers.
 
+## Typography and Readability Standards
+
+These standards are based on research from Baymard Institute, WCAG guidelines, and established typographic best practices.
+
+### Line Length (Measure)
+
+- **Optimal range**: 45–75 characters per line for body text.
+- Use `ch` units for content containers: `max-width: 65ch` is a safe default.
+- Narrower measure (45–55ch) suits mobile; wider (65–75ch) suits desktop.
+- Never exceed 80 characters; readability drops significantly beyond this.
+
+### Line Height (Leading)
+
+- **Body text**: 1.4–1.6 (unitless). Use `1.5` as a sensible default.
+- **Headings**: 1.1–1.3 (tighter leading for large text).
+- **Small text** (captions, metadata): 1.4–1.5.
+- Scale line height inversely with font size: larger text needs less leading.
+
+### Font Size
+
+- **Minimum body text**: 16px (1rem). This is a WCAG accessibility baseline.
+- Use a responsive scale: slightly smaller on mobile (16px), larger on desktop (18–20px).
+- Define sizes using `rem` units to respect user preferences.
+
+### Type Scale (Modular Scale)
+
+Use a consistent ratio for heading sizes. Recommended scales:
+
+| Scale Name     | Ratio  | Use Case                     |
+|----------------|--------|------------------------------|
+| Minor Second   | 1.067  | Dense interfaces             |
+| Major Second   | 1.125  | Compact, technical content   |
+| Minor Third    | 1.2    | General purpose (default)    |
+| Major Third    | 1.25   | Blogs, editorial             |
+| Perfect Fourth | 1.333  | Marketing, large displays    |
+
+Example using Minor Third (1.2):
+```css
+--scale-ratio: 1.2;
+--font-size-sm: calc(1rem / var(--scale-ratio));        /* ~0.833rem */
+--font-size-base: 1rem;                                  /* 16px */
+--font-size-lg: calc(1rem * var(--scale-ratio));        /* ~1.2rem */
+--font-size-xl: calc(1rem * var(--scale-ratio) * var(--scale-ratio)); /* ~1.44rem */
+/* Continue pattern for h1–h6 */
+```
+
+### Paragraph Spacing
+
+- Space between paragraphs should approximate line height (creates visual "paragraph").
+- Use `margin-block: 1em` or `margin-block: 1.5rem` for consistent vertical rhythm.
+- First paragraph after heading: consider reducing or removing top margin.
+
+### Letter Spacing (Tracking)
+
+- **Body text**: Leave at default (0) or very slightly positive (0.01em).
+- **Headings**: Slightly negative for large sizes (-0.01em to -0.02em).
+- **All caps/small caps**: Add positive tracking (+0.05em to +0.1em).
+- Never track body text negatively; it harms readability.
+
+### Text Alignment
+
+- **Left-aligned** (ragged right) is optimal for readability.
+- Avoid justified text on the web—it creates uneven word spacing ("rivers").
+- Centered text only for short headings or decorative elements, never for body copy.
+
+### Vertical Rhythm
+
+- Establish a baseline unit (e.g., `0.25rem` or `4px`).
+- All vertical spacing should be multiples of this unit.
+- Margins, padding, and line heights should align to the rhythm.
+
+### Contrast Requirements (WCAG 2.1 AA)
+
+- **Normal text** (under 18px or under 14px bold): minimum 4.5:1 contrast ratio.
+- **Large text** (18px+ or 14px+ bold): minimum 3:1 contrast ratio.
+- **UI components and graphical objects**: minimum 3:1 contrast ratio.
+
+### Reading-Optimised Prose Class
+
+For long-form content (articles, blog posts), apply these combined settings:
+```css
+.prose {
+  max-width: 65ch;
+  line-height: 1.6;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+```
+
+### Dark Mode Considerations
+
+- Dark mode uses class-based theming (`:root.dark-theme`) rather than `@media (prefers-color-scheme)` to avoid flash on page load.
+- An inline script in `<head>` applies the theme class before CSS loads, checking localStorage first, then OS preference.
+- Reduce font weight slightly in dark mode (light text appears heavier); use `font-weight: 350` for variable fonts.
+- Use softer dark greys (#1a1a1a) rather than pure black for reduced eye strain.
+- Ensure contrast ratios remain compliant in both themes.
+
 ## CSS Standards
 
 ### Architecture
@@ -84,11 +185,11 @@ This is a personal website and blog for a developer from the Netherlands. The to
 - Organise stylesheets by concern:
 ```
   assets/css/
-  ├── base.css        /* resets, variables, typography */
-  ├── layout.css      /* page structure, grid, containers */
-  ├── components.css  /* buttons, cards, navigation */
-  └── utilities.css   /* spacing, visibility helpers */
+  ├── base.css        /* variables, fonts, resets, typography */
+  ├── layout.css      /* page structure, containers, spacing */
+  └── components.css  /* navigation, cards, blog elements */
 ```
+- CSS is processed through Hugo Pipes: concatenated, minified, and fingerprinted.
 - Use CSS custom properties for theming (colours, spacing, typography scales).
 - Scope component styles narrowly; avoid deep descendant selectors.
 
@@ -116,6 +217,60 @@ This is a personal website and blog for a developer from the Netherlands. The to
 - Avoid `@import` in CSS; let Hugo concatenate files.
 - Minimise repaints: avoid animating layout properties (`width`, `height`, `top`, `left`); prefer `transform` and `opacity`.
 - Inline critical CSS for above-the-fold content if render-blocking becomes an issue.
+
+## Icons
+
+This project uses **inline SVG icons** rather than icon fonts (Font Awesome, etc.) for performance and simplicity.
+
+### Why Inline SVGs
+
+- **No external dependencies**: No additional CSS/font files to load
+- **Smaller payload**: Only include icons actually used (~5KB total vs ~700KB for Font Awesome)
+- **No FOUT**: Icons render immediately with no flash of unstyled content
+- **Styleable**: Icons inherit `currentColor` and respond to CSS transitions
+
+### Adding New Icons
+
+1. Source SVG icons from [Font Awesome Free](https://fontawesome.com/search?o=r&m=free) or similar open-source icon sets
+2. Copy the SVG path data (the `d` attribute from the `<path>` element)
+3. Use this template in your HTML:
+```html
+<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <path fill="currentColor" d="[PATH_DATA_HERE]"/>
+</svg>
+```
+4. Adjust the `viewBox` to match the icon's original dimensions
+5. Add appropriate CSS class for sizing (see below)
+
+### Icon CSS Classes
+
+| Class | Size | Use Case |
+|-------|------|----------|
+| `.icon` | 1em × 1em | Default size, inherits from parent font-size |
+| `.icon-meta` | 0.9em × 0.9em | Blog metadata icons (date, reading time) |
+| `.external-link-icon` | 0.75em × 0.75em | External link indicator |
+
+### Styling Icons
+
+Icons use `fill="currentColor"` to inherit text colour. Style them via CSS:
+```css
+.my-icon {
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: -0.125em;  /* Align with text baseline */
+    color: var(--primary-color);
+    transition: color var(--transition-fast);
+}
+```
+
+### Accessibility
+
+- Always include `aria-hidden="true"` on decorative icons
+- For icons that convey meaning, add visually hidden text:
+```html
+<svg class="icon" aria-hidden="true">...</svg>
+<span class="sr-only">Description of action</span>
+```
 
 ## JavaScript Standards
 
@@ -257,7 +412,7 @@ Before committing changes, verify:
 │   ├── css/
 │   └── js/
 ├── content/              # Markdown content
-│   ├── posts/
+│   ├── articles/         # Blog posts (page bundles)
 │   └── pages/
 ├── data/                 # Data files (YAML, JSON, TOML)
 ├── layouts/
@@ -265,6 +420,6 @@ Before committing changes, verify:
 │   ├── partials/         # Reusable components
 │   └── shortcodes/       # Content shortcodes
 ├── static/               # Files copied directly to public/
-├── hugo.toml             # Site configuration
+├── config.toml           # Site configuration
 └── DEVELOPMENT_GUIDELINES.md
 ```
