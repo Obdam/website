@@ -1,12 +1,12 @@
 {{ define "main" }}
-<main>
-    <section class="blog_post">
+<main id="main-content">
+    <section class="blog-post">
         <h1>{{ .Title }}</h1>
         <i>
             <span>Published: {{ .Date.Format "02-01-2006" }}</span> &#x00B7; <span>Modified: {{ .Lastmod.Format
                 "02-01-2006" }}</span> &#x00B7; <span>Time to read: {{ .ReadingTime }} minute(s)</span>
         </i>
-        <ul class="blog_tags">
+        <ul class="blog-tags">
             {{ range .Params.tags }}
             <li><a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a></li>
             {{ end }}

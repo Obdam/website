@@ -1,9 +1,9 @@
 {{ define "main" }}
-<main>
+<main id="main-content">
     {{ .Content }}
     <hr>
     <h2>Latest Articles</h2>
-    <section class="latest_articles">
+    <section class="latest-articles">
         {{ $articles := where .Site.RegularPages "Section" "articles" }}
         {{ if gt (len $articles) 0 }}
         <ul>

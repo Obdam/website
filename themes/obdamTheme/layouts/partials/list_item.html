@@ -1,8 +1,10 @@
 <li>
-    <a href="{{ .Permalink }}" class="card">
-        <article>
-            <h3>{{ .Title }}</h3>
-            <span><i>{{ .Date.Format "02-01-2006" }}</i></span> &#x00B7; <span>{{ .Description }}</span>
-        </article>
-    </a>
+    <article class="card">
+        <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+        <p class="card-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time>
+            <span aria-hidden="true">&#x00B7;</span>
+            <span>{{ .Description }}</span>
+        </p>
+    </article>
 </li>

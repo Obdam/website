@@ -12,6 +12,29 @@
     src: url("/fonts/NotoSansMono-SemiBold.ttf") format("truetype");
 }
 
+/* Skip link for keyboard accessibility */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+    text-decoration: none;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Focus states - ensure visible focus indicators */
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
 :root {
     /* Text-based properties and variables. */
     text-size-adjust: none;
@@ -269,34 +292,36 @@ blockquote p {
 }
 
 .card {
-    /* Ensure the link fills the card: */
     display: block;
-    /* Keep text color consistent: */
-    color: inherit;
-    /* Remove underline from links: */
-    text-decoration: none;
     background-color: var(--background-color-secondary);
     border: 1px solid #ccc;
     border-radius: 5px;
     padding: 1em;
     box-shadow: 0 2px 5px var(--shadow-accent-color);
-    /* Smooth transition for hover effect: */
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
     margin-bottom: 1rem;
-}
-
-.card:hover,
-.card:focus {
-    /* Lift card on hover/focus: */
-    transform: translateY(-2px);
-    /* Increase shadow: */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .card h3 {
     margin-top: 0;
     margin-bottom: 0.5rem;
+}
+
+.card h3 a {
     color: var(--primary-color);
+    text-decoration: none;
+    transition: text-decoration-color 0.3s ease;
+}
+
+.card h3 a:hover,
+.card h3 a:focus {
+    text-decoration: underline;
+    text-decoration-color: var(--primary-color);
+    text-underline-offset: 0.2em;
+}
+
+.card-meta {
+    margin: 0;
+    color: var(--dark-grey);
 }
 
 .blog_post i * {

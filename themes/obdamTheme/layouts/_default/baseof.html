@@ -3,10 +3,12 @@
 {{- partial "head.html" . -}}
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     {{- partial "header.html" . -}}
     {{- block "main" . }}{{- end }}
     {{- partial "footer.html" . -}}
-    <script src="/js/theme_toggle.js"></script>
+    {{ $js := resources.Get "js/theme_toggle.js" | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>
 
 </html>

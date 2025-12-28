@@ -22,10 +22,18 @@
     {{ else }}
     <link rel="canonical" href="{{ .Permalink }}">{{ end }}
     <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "/sitemap.xml" | absURL }}">
-    <link rel="stylesheet" type="text/css" href="/css/stylesheet.css">
-    <link href="/font_awesome/css/fontawesome.css" rel="stylesheet">
-    <link href="/font_awesome/css/brands.css" rel="stylesheet">
-    <link href="/font_awesome/css/solid.css" rel="stylesheet">
+
+    <!-- Font preloading -->
+    <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+    <!-- Hugo Pipes: concatenate, minify, and fingerprint CSS -->
+    {{ $base := resources.Get "css/base.css" }}
+    {{ $layout := resources.Get "css/layout.css" }}
+    {{ $components := resources.Get "css/components.css" }}
+    {{ $css := slice $base $layout $components | resources.Concat "css/main.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+    <link href="/font_awesome/css/all.min.css" rel="stylesheet">
 
     <link rel="icon" sizes="16x16" href="/favicon/favicon-16x16.png" type="image/png">
     <link rel="icon" sizes="32x32" href="/favicon/favicon-32x32.png" type="image/png">
@@ -35,4 +43,6 @@
     <link rel="shortcut icon" href="/favicon/favicon.ico" type="image/x-icon">
 
     <title>{{ if .Title }}{{ .Title }} &#x00B7; {{ end }}{{ .Site.Title }}</title>
+
+    {{- partial "json-ld.html" . -}}
 </head>

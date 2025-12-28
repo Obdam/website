@@ -1,0 +1,162 @@
+/* Base: fonts, variables, resets, typography */
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-display: swap;
+    src: url("/fonts/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: 'Noto Sans Mono';
+    font-style: normal;
+    font-display: swap;
+    src: url("/fonts/NotoSansMono-SemiBold.ttf") format("truetype");
+}
+
+/* Focus states - ensure visible focus indicators */
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+:root {
+    /* Text-based properties and variables. */
+    text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    /* Mobile-first: base font size for small screens */
+    font-size: 110%;
+    --line-height: 1.5;
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'Noto Sans Mono', monospace;
+
+    /* Basic colours */
+    --black: #000000;
+    --black-charcoal: #1d1d1d;
+    --white: #ffffff;
+    --broken-white: #F2F3F4;
+    --dark-grey: rgba(110, 105, 105, 0.6);
+
+    /* Colour palette */
+    --primary-color: #2c29cc;
+    --primary-color-alpha: rgba(44, 41, 204, 0.2);
+    --secondary-color: #3043EC;
+    --color-accent-1: #345660;
+    --color-accent-2: #CB7417;
+    --color-accent-3: #91072a;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+
+    /* Light theme */
+    --light-theme-text: var(--black);
+    --light-theme-background: var(--broken-white);
+    --light-theme-background-secondary: var(--white);
+    --light-theme-shadow: var(--shadow-color);
+
+    /* Dark theme */
+    --dark-theme-text: var(--white);
+    --dark-theme-background: var(--black);
+    --dark-theme-background-secondary: var(--black-charcoal);
+    --dark-theme-shadow: rgba(242, 243, 244, 0.4);
+
+    /* Style defaults */
+    --text-color: var(--light-theme-text);
+    --background-color: var(--light-theme-background);
+    --background-color-secondary: var(--light-theme-background-secondary);
+    --shadow-accent-color: var(--light-theme-shadow)
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        --text-color: var(--dark-theme-text);
+        --background-color: var(--dark-theme-background);
+        --background-color-secondary: var(--dark-theme-background-secondary);
+        --shadow-accent-color: var(--dark-theme-shadow)
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    body {
+        --text-color: var(--light-theme-text);
+        --background-color: var(--light-theme-background);
+        --background-color-secondary: var(--light-theme-background-secondary);
+        --shadow-accent-color: var(--light-theme-shadow)
+    }
+}
+
+/* Tablet and up: larger font size */
+@media (min-width: 48em) {
+    :root {
+        font-size: 125%;
+    }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+body {
+    font-family: var(--font-main);
+    /* Fix for the Inter font in Chrome: */
+    font-feature-settings: 'liga' 1, 'calt' 1;
+    font-weight: 375;
+    line-height: var(--line-height);
+    tab-size: 2;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark-theme {
+    --text-color: var(--dark-theme-text);
+    --background-color: var(--dark-theme-background);
+    --background-color-secondary: var(--dark-theme-background-secondary);
+    --shadow-accent-color: var(--dark-theme-shadow)
+}
+
+.light-theme {
+    --text-color: var(--light-theme-text);
+    --background-color: var(--light-theme-background);
+    --background-color-secondary: var(--light-theme-background-secondary);
+    --shadow-accent-color: var(--light-theme-shadow)
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 1rem 0;
+    font-family: var(--font-mono);
+}
+
+p,
+ul,
+ol {
+    margin-block: 0.75rem;
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration-thickness: 0.05rem;
+    text-underline-offset: 0.2em;
+}
+
+hr {
+    width: 76%;
+    border: none;
+    margin: 2rem auto;
+    height: 0.02rem;
+    background-color: var(--dark-grey);
+}
