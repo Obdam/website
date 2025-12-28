@@ -1,0 +1,270 @@
+# Development Guidelines for https://cas.obdam.xyz/
+
+## Project Overview
+
+This is a personal website and blog for a developer from the Netherlands. The tone is technical and opinionated—think Hacker News sensibility with a European/Dutch perspective. The site is built with Hugo using a custom theme, prioritising control, learning, and adherence to web standards.
+
+## Philosophy
+
+- Follow the Unix philosophy: do one thing well, prefer composability, keep things simple and transparent.
+- Avoid dependencies unless they provide substantial value.
+- Prefer progressive enhancement: core content must work without JavaScript.
+- Optimise for readers on slow connections and old devices.
+
+## Technology Stack
+
+- **Static site generator**: Hugo
+- **Templating**: Go templates (Hugo's native templating)
+- **Styling**: Plain CSS (no preprocessors unless complexity demands it)
+- **JavaScript**: Minimal, only where CSS cannot solve the problem
+- **Build output**: Static HTML, CSS, JS served from `/public`
+
+## Hugo Conventions
+
+### Templates
+
+- Use partials for reusable components (`layouts/partials/`).
+- Pass explicit context to partials using `dict` rather than the full page context.
+- Keep logic minimal in templates; derive values in frontmatter or data files where possible.
+- Use `baseof.html` as the single layout foundation; extend with `block` definitions.
+
+### Content Organisation
+
+- Use page bundles for posts with associated assets:
+```
+  content/posts/my-post/
+  ├── index.md
+  ├── cover.jpg
+  └── diagram.svg
+```
+- Define archetypes in `archetypes/` for consistent frontmatter across content types.
+- Use taxonomies (tags, categories) consistently; define them in `config.toml`.
+
+### Asset Pipeline
+
+- Process assets through Hugo Pipes:
+```go-html-template
+  {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+```
+- Always fingerprint production assets for cache busting.
+- Use Hugo's image processing for responsive images:
+```go-html-template
+  {{ $img := .Resources.GetMatch "cover.*" }}
+  {{ $small := $img.Resize "400x webp" }}
+  {{ $large := $img.Resize "800x webp" }}
+  <img 
+    src="{{ $large.RelPermalink }}" 
+    srcset="{{ $small.RelPermalink }} 400w, {{ $large.RelPermalink }} 800w"
+    sizes="(max-width: 600px) 400px, 800px"
+    alt="{{ .Params.cover_alt }}"
+    loading="lazy"
+  >
+```
+
+### Build Commands
+
+- Development: `hugo server --buildDrafts --buildFuture`
+- Production: `hugo --minify`
+- Diagnostics: `hugo --templateMetrics --templateMetricsHints`
+
+## HTML Standards
+
+- Use semantic HTML5 elements: `<header>`, `<main>`, `<article>`, `<section>`, `<aside>`, `<nav>`, `<footer>`.
+- One `<h1>` per page, representing the page's primary topic.
+- Maintain logical heading hierarchy (no skipping levels).
+- Use `<button>` for actions, `<a>` for navigation.
+- Forms must have associated `<label>` elements (use `for` attribute, not implicit wrapping).
+- Tables are for tabular data only; include `<thead>`, `<tbody>`, and `scope` attributes on headers.
+
+## CSS Standards
+
+### Architecture
+
+- Organise stylesheets by concern:
+```
+  assets/css/
+  ├── base.css        /* resets, variables, typography */
+  ├── layout.css      /* page structure, grid, containers */
+  ├── components.css  /* buttons, cards, navigation */
+  └── utilities.css   /* spacing, visibility helpers */
+```
+- Use CSS custom properties for theming (colours, spacing, typography scales).
+- Scope component styles narrowly; avoid deep descendant selectors.
+
+### Naming
+
+- Use kebab-case for class names: `.post-header`, `.nav-link`.
+- Prefer descriptive, content-agnostic names: `.card` not `.blue-box`.
+- Avoid overly generic names that risk collisions: `.container` is fine, `.wrapper` everywhere is not.
+
+### Responsive Design
+
+- Mobile-first: base styles for small screens, use `min-width` media queries to enhance.
+- Breakpoints (adjust to your design):
+```css
+  /* Tablet */
+  @media (min-width: 768px) { }
+  /* Desktop */
+  @media (min-width: 1024px) { }
+```
+- Use relative units (`rem`, `em`, `%`, `vw`) over fixed pixels where appropriate.
+- Test layouts at 320px minimum width.
+
+### Performance
+
+- Avoid `@import` in CSS; let Hugo concatenate files.
+- Minimise repaints: avoid animating layout properties (`width`, `height`, `top`, `left`); prefer `transform` and `opacity`.
+- Inline critical CSS for above-the-fold content if render-blocking becomes an issue.
+
+## JavaScript Standards
+
+JavaScript is permitted only when HTML and CSS cannot achieve the required functionality.
+
+### Current Exceptions
+
+- Theme toggle (light/dark mode): requires persisting user preference across sessions.
+
+### When Adding JavaScript
+
+- Write vanilla ES6+; avoid frameworks unless complexity justifies them.
+- Use `defer` attribute on script tags to avoid blocking parsing.
+- Keep scripts small and focused (single responsibility).
+- Ensure core content remains accessible with JavaScript disabled.
+
+### Code Style
+
+- Use `const` by default, `let` when reassignment is necessary, never `var`.
+- Use strict equality (`===`, `!==`).
+- Handle errors explicitly; don't swallow exceptions silently.
+- Document non-obvious logic with brief comments.
+
+## Accessibility (WCAG 2.1 AA Target)
+
+### Essential Requirements
+
+- **Colour contrast**: minimum 4.5:1 for normal text, 3:1 for large text (18px+ bold or 24px+ regular) and UI components.
+- **Focus states**: all interactive elements must have visible focus indicators; never use `outline: none` without a replacement.
+- **Keyboard navigation**: all functionality available via keyboard; logical tab order following DOM sequence.
+- **Alt text**: all images require `alt` attributes; decorative images use `alt=""`.
+- **Link text**: links must be descriptive out of context; avoid "click here" or "read more" alone.
+- **Skip links**: provide "skip to main content" link as first focusable element.
+- **Motion**: respect `prefers-reduced-motion`; disable animations when set.
+- **Language**: set `lang` attribute on `<html>` element (`lang="en"` or `lang="nl"` as appropriate).
+
+### Testing
+
+- Run axe DevTools or Lighthouse accessibility audit.
+- Navigate entire site using keyboard only.
+- Test with a screen reader (VoiceOver on macOS, NVDA on Windows).
+- Verify colour contrast with a tool like WebAIM Contrast Checker.
+
+## SEO
+
+### Metadata (Every Page)
+
+- Unique `<title>` under 60 characters, primary keyword near the beginning.
+- Unique `<meta name="description">` under 160 characters.
+- Canonical URL: `<link rel="canonical" href="{{ .Permalink }}">`.
+- Open Graph tags: `og:title`, `og:description`, `og:image`, `og:url`, `og:type`.
+- Twitter Card tags: `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`.
+
+### Structure
+
+- Logical heading hierarchy reflecting content structure.
+- Descriptive URLs derived from content titles (Hugo's default behaviour).
+- Internal linking between related posts.
+
+### Technical SEO
+
+- Generate XML sitemap (Hugo's built-in `sitemap.xml`).
+- Provide `robots.txt` allowing crawling of public content.
+- Implement structured data (JSON-LD) for articles:
+```html
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{ .Title }}",
+    "datePublished": "{{ .Date.Format "2006-01-02" }}",
+    "author": {
+      "@type": "Person",
+      "name": "Cas Obdam"
+    }
+  }
+  </script>
+```
+- Validate with Google Rich Results Test.
+
+## Performance Targets
+
+- **Lighthouse scores**: 90+ across Performance, Accessibility, Best Practices, SEO.
+- **Largest Contentful Paint (LCP)**: under 2.5 seconds.
+- **Cumulative Layout Shift (CLS)**: under 0.1.
+- **First Input Delay (FID)**: under 100ms.
+
+### Optimisation Checklist
+
+- Minify HTML, CSS, JS in production builds.
+- Serve images in modern formats (WebP, AVIF) with fallbacks.
+- Implement responsive images with `srcset` and `sizes`.
+- Lazy-load images below the fold.
+- Self-host fonts with `font-display: swap`; prefer system font stack where possible.
+- Preload critical assets (hero images, primary font files).
+- Configure caching headers on deployment platform (1 year for fingerprinted assets).
+- Enable Brotli or gzip compression at the server/CDN level.
+
+## Code Quality Principles
+
+### DRY (Don't Repeat Yourself)
+
+- Extract repeated template fragments into partials.
+- Use CSS custom properties instead of repeating values.
+- Create Hugo shortcodes for repeated content patterns.
+
+### SOLID (Applied to Frontend)
+
+- **Single responsibility**: each partial, component, or function does one thing.
+- **Open-closed**: design components to be extended (via parameters, CSS custom properties) rather than modified.
+- **Liskov substitution**: interchangeable components should behave consistently (e.g., all button variants respond to the same interactions).
+- **Interface segregation**: partials should accept only the parameters they need.
+- **Dependency inversion**: templates depend on abstractions (partials, shortcodes) rather than inline implementation.
+
+## Git principles
+
+- You're never allowed to commit to main, master, or any branch which is the upstream configured main branch.
+- You're never allowed to pull and resolve git conflicts.
+- You're only allowed to check the Git history, current local and remote branches, and current (un)staged changes for reference in writing context-driven code.
+
+### Code Review Checklist
+
+Before committing changes, verify:
+
+- [ ] HTML validates (W3C validator).
+- [ ] No accessibility errors in axe DevTools.
+- [ ] Page works without JavaScript (core content accessible).
+- [ ] Mobile layout tested at 320px width.
+- [ ] Lighthouse scores meet targets.
+- [ ] New images processed through Hugo Pipes with responsive variants.
+- [ ] No hardcoded values that should be variables.
+- [ ] Commit message describes what and why.
+
+## File Structure Reference
+```
+.
+├── archetypes/           # Content templates
+├── assets/               # Source files processed by Hugo Pipes
+│   ├── css/
+│   └── js/
+├── content/              # Markdown content
+│   ├── posts/
+│   └── pages/
+├── data/                 # Data files (YAML, JSON, TOML)
+├── layouts/
+│   ├── _default/         # Base templates
+│   ├── partials/         # Reusable components
+│   └── shortcodes/       # Content shortcodes
+├── static/               # Files copied directly to public/
+├── hugo.toml             # Site configuration
+└── DEVELOPMENT_GUIDELINES.md
+```
