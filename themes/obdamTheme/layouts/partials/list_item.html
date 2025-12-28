@@ -2,9 +2,9 @@
     <article class="card">
         <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
         <p class="card-meta">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time>
+            <b><time datetime="{{ .Date.Format " 2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time></b>
             <span aria-hidden="true">&#x00B7;</span>
-            <span>{{ .ReadingTime }} min read</span>
+            <b><span>{{ .ReadingTime }} min read</span></b>
             <span aria-hidden="true">&#x00B7;</span>
             <span>{{ .Description }}</span>
         </p>

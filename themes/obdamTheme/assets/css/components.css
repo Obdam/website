@@ -156,6 +156,7 @@ blockquote p {
     margin-top: 0;
     margin-bottom: 0.5rem;
     color: var(--primary-color);
+    font-weight: var(--font-weight-bold);
 }
 
 .card h3 a {

@@ -80,6 +80,7 @@ footer .icon {
 
 footer .copyright {
     margin-left: 0;
+    margin-inline: 0.35rem;
     font-family: var(--font-mono);
     font-weight: 600;
     font-size: 0.80rem;
