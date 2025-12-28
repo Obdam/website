@@ -2,41 +2,41 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://cas.obdam.xyz/articles/</loc>
+    <loc>http://localhost:40199/articles/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/</loc>
+    <loc>http://localhost:40199/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/tags/music/</loc>
+    <loc>http://localhost:40199/tags/music/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/tags/</loc>
+    <loc>http://localhost:40199/tags/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/articles/best_albums_of_2025/</loc>
+    <loc>http://localhost:40199/articles/best_albums_of_2025/</loc>
     <lastmod>2025-12-28T13:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/articles/best_albums_of_2024/</loc>
+    <loc>http://localhost:40199/articles/best_albums_of_2024/</loc>
     <lastmod>2024-12-31T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/tags/data-build-tool-dbt/</loc>
+    <loc>http://localhost:40199/tags/data-build-tool-dbt/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/tags/data-engineering/</loc>
+    <loc>http://localhost:40199/tags/data-engineering/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/tags/google-cloud-plaform-gcp/</loc>
+    <loc>http://localhost:40199/tags/google-cloud-plaform-gcp/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/tags/terraform/</loc>
+    <loc>http://localhost:40199/tags/terraform/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</loc>
+    <loc>http://localhost:40199/articles/terraform_dbt_gcp_jobs/</loc>
     <lastmod>2024-12-30T15:00:00+02:00</lastmod>
   </url><url>
-    <loc>https://cas.obdam.xyz/about/</loc>
+    <loc>http://localhost:40199/about/</loc>
   </url><url>
-    <loc>https://cas.obdam.xyz/categories/</loc>
+    <loc>http://localhost:40199/categories/</loc>
   </url>
 </urlset>

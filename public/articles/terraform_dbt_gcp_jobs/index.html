@@ -1,26 +1,36 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=40199&amp;path=livereload" data-no-instant defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    
+    
+    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' ws://localhost:* wss://localhost:*; base-uri 'self'; form-action 'self';">
+    
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+
     <meta name="robots" content="index, follow">
     <meta name="author" content="Cas Obdam">
-    <meta name="description" content="At Hunt &amp; Hackett, I developed a secure, cost-efficient implementation of dbt on Google Cloud Platform using Cloud Run Jobs and Terraform. The architecture separates concerns between SQL models and containerization while enforcing the principle of least privilege through role-based access control.">
+    <meta name="description" content="A secure, cost-efficient implementation of dbt on GCP using Cloud Run Jobs and Terraform.">
     <meta name="keywords" content="Terraform, Google Cloud Plaform (GCP), Data Build Tool (dbt), Data Engineering">
     <meta property="og:title" content="Using DBT on Cloud Run Jobs: A Secure Terraform Approach">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/">
-    <meta property="og:image" content="https://cas.obdam.xyz/">
-    <meta property="og:description" content="At Hunt &amp; Hackett, I developed a secure, cost-efficient implementation of dbt on Google Cloud Platform using Cloud Run Jobs and Terraform. The architecture separates concerns between SQL models and containerization while enforcing the principle of least privilege through role-based access control.">
+    <meta property="og:url" content="http://localhost:40199/articles/terraform_dbt_gcp_jobs/">
+    <meta property="og:image" content="http://localhost:40199/">
+    <meta property="og:description" content="A secure, cost-efficient implementation of dbt on GCP using Cloud Run Jobs and Terraform.">
     <meta property="og:site_name" content="Cas Obdam">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@Cas710">
     <meta name="twitter:title" content="Using DBT on Cloud Run Jobs: A Secure Terraform Approach">
-    <meta name="twitter:description" content="At Hunt &amp; Hackett, I developed a secure, cost-efficient implementation of dbt on Google Cloud Platform using Cloud Run Jobs and Terraform. The architecture separates concerns between SQL models and containerization while enforcing the principle of least privilege through role-based access control.">
-    <meta name="twitter:image" content="https://cas.obdam.xyz/">
+    <meta name="twitter:description" content="A secure, cost-efficient implementation of dbt on GCP using Cloud Run Jobs and Terraform.">
+    <meta name="twitter:image" content="http://localhost:40199/">
     
-    <link rel="canonical" href="https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/">
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://cas.obdam.xyz/sitemap.xml">
+    <link rel="canonical" href="http://localhost:40199/articles/terraform_dbt_gcp_jobs/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="http://localhost:40199/sitemap.xml">
 
     
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
@@ -30,7 +40,7 @@
     
     
     
-    <link rel="stylesheet" href="/css/main.min.4929902f94e01c150152e10d4fd9bdee68faa7e52213d800bb4ad0d3eccbed54.css" integrity="sha256-SSmQL5TgHBUBUuENT9m97mj6p&#43;UiE9gAu0rQ0&#43;zL7VQ=">
+    <link rel="stylesheet" href="/css/main.min.a612dc97cb6f4deb50d4fe517df096d85b0b061ee43e03dc6d1452373eafb024.css" integrity="sha256-phLcl8tvTetQ1P5RffCW2FsLBh7kPgPcbRRSNz6vsCQ=">
 
     <link href="/font_awesome/css/all.min.css" rel="stylesheet">
 
@@ -47,7 +57,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Using DBT on Cloud Run Jobs: A Secure Terraform Approach",
-    "description": "At Hunt \u0026 Hackett, I developed a secure, cost-efficient implementation of dbt on Google Cloud Platform using Cloud Run Jobs and Terraform. The architecture separates concerns between SQL models and containerization while enforcing the principle of least privilege through role-based access control.",
+    "description": "A secure, cost-efficient implementation of dbt on GCP using Cloud Run Jobs and Terraform.",
     "datePublished": "2024-10-22",
     "dateModified": "2024-12-30",
     "author": {
@@ -61,7 +71,7 @@
     },
     "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https:\/\/cas.obdam.xyz\/articles\/terraform_dbt_gcp_jobs\/"
+        "@id": "http:\/\/localhost:40199\/articles\/terraform_dbt_gcp_jobs\/"
     }
     
 }
@@ -70,7 +80,7 @@
 </head><body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 <header>
-    <nav><a class="logo" href="/">Cas Obdam</a><span>&#x00B7;</span><a href="/about">About</a><span>&#x00B7;</span><a href="/articles">Articles</a><span>&#x00B7;</span><input type="checkbox" id="theme-toggle" class="theme-toggle"><label for="theme-toggle" class="theme-toggle-label"><span class="fas fa-moon"></span><span class="fas fa-sun"></span></label></nav>
+    <nav><a class="logo" href="/">Cas Obdam</a><span>&#x00B7;</span><a href="/about">About</a><span>&#x00B7;</span><a href="/articles" class="active" aria-current="page">Articles</a><span>&#x00B7;</span><input type="checkbox" id="theme-toggle" class="theme-toggle"><label for="theme-toggle" class="theme-toggle-label"><span class="fas fa-moon"></span><span class="fas fa-sun"></span></label></nav>
 </header>
 <main id="main-content">
     <article class="blog-post">
@@ -99,29 +109,29 @@
         <hr>
         <div class="prose">
             <blockquote>
-<p>⚠️ This post was originally published on <a href="https://www.huntandhackett.com/blog/using-dbt-on-cloud-run-jobs">Hunt &amp; Hackett&rsquo;s blog</a>.</p>
+<p>⚠️ This post was originally published on <a href="https://www.huntandhackett.com/blog/using-dbt-on-cloud-run-jobs" target="_blank" rel="noopener noreferrer">Hunt &amp; Hackett&rsquo;s blog<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>.</p>
 </blockquote>
 <p>When we started to build a Data Warehouse (DWH) at Hunt &amp; Hackett, the goal was to use it for training Artificial Intelligence (AI) models and empowering comprehensive data analytics. But as any data engineer knows, the path from raw data to AI-ready insights is paved with ETL pipelines and data transformations.</p>
 <p>Enter data build tool (dbt) - our SQL-implementation of choice for our AI-based Data Warehouses. But how do you deploy dbt in a cloud environment? In this blog post, we&rsquo;ll dive into how to secure your secrets, how you can implement the principle of least privilege with fine-grained IAM policies, and how you can easily add a new dbt SQL model with one pull request. This is all done using Terraform - no web browser is needed.</p>
-<p>To tackle this challenge, the data team devised a data management strategy. Because our precise AI and analytics use cases were not clear yet at the time of development, we settled on the <a href="https://www.databricks.com/glossary/medallion-architecture">Medallion Architecture</a> to organise our DWH. Initially coined by Databricks, the Medaillon Architecture organises data into a raw section (&lsquo;bronze&rsquo;), a filtered/cleaned section (&lsquo;silver&rsquo;), and a production section (&lsquo;gold&rsquo;). We found this approach of data management both flexible and relatively organised, making it a perfect start for our DWH&rsquo;s data organisation.</p>
+<p>To tackle this challenge, the data team devised a data management strategy. Because our precise AI and analytics use cases were not clear yet at the time of development, we settled on the <a href="https://www.databricks.com/glossary/medallion-architecture" target="_blank" rel="noopener noreferrer">Medallion Architecture<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> to organise our DWH. Initially coined by Databricks, the Medaillon Architecture organises data into a raw section (&lsquo;bronze&rsquo;), a filtered/cleaned section (&lsquo;silver&rsquo;), and a production section (&lsquo;gold&rsquo;). We found this approach of data management both flexible and relatively organised, making it a perfect start for our DWH&rsquo;s data organisation.</p>
 <p><img src="https://www.huntandhackett.com/hs-fs/hubfs/image-20240621-085612.png" alt="image-20240621-085612"></p>
 <p>To implement such data architecture into our DWH of choice (Google BigQuery), we searched for several solutions. Our main requirement was that the data is manageable with a mainstream programming language, preferably Python or SQL. Also, we wanted to store our source code in Git and either maintain the tool as a container, or as a fully-managed solution.</p>
-<p>Based on this, we eventually narrowed down our search into two options: <a href="https://cloud.google.com/dataform/docs/overview">Google Dataform</a> and <a href="https://docs.getdbt.com/docs/introduction">data build tool</a> (dbt). Both enable an user to use a modularised approach to writing SQL to manage data in both DWHs and traditional RDBMS systems.</p>
+<p>Based on this, we eventually narrowed down our search into two options: <a href="https://cloud.google.com/dataform/docs/overview" target="_blank" rel="noopener noreferrer">Google Dataform<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> and <a href="https://docs.getdbt.com/docs/introduction" target="_blank" rel="noopener noreferrer">data build tool<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> (dbt). Both enable an user to use a modularised approach to writing SQL to manage data in both DWHs and traditional RDBMS systems.</p>
 <p>Eventually, we settled on dbt. Despite being a managed solution with great integration with BigQuery, Dataform couldn&rsquo;t handle an extensive schema of more than 1.000 columns (which was part of our initial use cases). Dbt could handle large schemas and provided more authentication options. Also, the documentation and community support of dbt were more mature in comparison with Dataform, giving it the last reason to go for dbt as the data management tool for our DWH.</p>
 <h2 id="the-challenge">The Challenge</h2>
 <p>Despite the data management benefits of dbt, deploying it in production environments can be challenging. First, how do you deploy dbt? Since dbt is a Python-based command-line tool, should you use it with an API-like interface? Or, alternatively, should you set up a VPS to host dbt with predefined SQL jobs?</p>
 <p>On the other hand, we already had an existing DWH on Google Cloud Platform (GCP). How could we interface dbt to our DWH in a secure way? And how could we do that both efficiently and relatively cheaply? We had the following requirements for our dbt deployment:</p>
 <ul>
 <li>The dbt deployment should be on a controllable environment (preferably on Google Cloud Platform);</li>
-<li>The deployment can be managed as a <a href="https://developer.hashicorp.com/terraform/language/modules">Terraform module</a>;</li>
-<li>It can run dbt &lsquo;jobs&rsquo;, e.g. specific <a href="https://docs.getdbt.com/docs/build/sql-models">SQL models</a>;</li>
+<li>The deployment can be managed as a <a href="https://developer.hashicorp.com/terraform/language/modules" target="_blank" rel="noopener noreferrer">Terraform module<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>;</li>
+<li>It can run dbt &lsquo;jobs&rsquo;, e.g. specific <a href="https://docs.getdbt.com/docs/build/sql-models" target="_blank" rel="noopener noreferrer">SQL models<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>;</li>
 <li>The deployment and accompanying dbt jobs have dedicated role-based access control (RBAC) within our DWH project;</li>
 <li>The RBAC implementation follows the Principle of Least Privilege (POLP), meaning that a dbt job only can access the data it needs to interact with.</li>
 </ul>
-<p>After defining our requirements, we started researching <a href="https://docs.getdbt.com/docs/deploy/deployments">dbt&rsquo;s documentation about deployments.</a> We discovered that there are two ways to do it. You can go with dbt&rsquo;s proprietary <a href="https://www.getdbt.com/product/dbt-cloud">dbt Cloud</a> managed solution, or use the open-source <a href="https://github.com/dbt-labs/dbt-core">dbt Core</a> variant. Because dbt Cloud only offers <a href="https://www.getdbt.com/pricing">RBAC features</a> and the <a href="https://docs.getdbt.com/docs/cloud/about-cloud/access-regions-ip-addresses">EMEA deployment region</a> for Enterprise plans (which has &lsquo;custom pricing&rsquo;), we opted for the open-source variant. With dbt Core, we could configure our RBAC with POLP, deploy it in Europe, and directly control the costs in our environments.</p>
-<p>Also, we did a little experiment. We attempted to deploy dbt Core, which operates as a Python application, as an API-based service. We <a href="https://docs.getdbt.com/reference/commands/init">initialised a dbt project</a>, created a Python script to handle API calls, and manually deployed it on <a href="https://cloud.google.com/run/docs/overview/what-is-cloud-run">GCP&rsquo;s Cloud Run</a> service. However, this setup led to unforeseen issues: the service ran 24/7 which incurred unnecessary costs, and required redeployment for every SQL model change, making it an inefficient solution both technically and financially.</p>
+<p>After defining our requirements, we started researching <a href="https://docs.getdbt.com/docs/deploy/deployments" target="_blank" rel="noopener noreferrer">dbt&rsquo;s documentation about deployments.<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> We discovered that there are two ways to do it. You can go with dbt&rsquo;s proprietary <a href="https://www.getdbt.com/product/dbt-cloud" target="_blank" rel="noopener noreferrer">dbt Cloud<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> managed solution, or use the open-source <a href="https://github.com/dbt-labs/dbt-core" target="_blank" rel="noopener noreferrer">dbt Core<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> variant. Because dbt Cloud only offers <a href="https://www.getdbt.com/pricing" target="_blank" rel="noopener noreferrer">RBAC features<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> and the <a href="https://docs.getdbt.com/docs/cloud/about-cloud/access-regions-ip-addresses" target="_blank" rel="noopener noreferrer">EMEA deployment region<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> for Enterprise plans (which has &lsquo;custom pricing&rsquo;), we opted for the open-source variant. With dbt Core, we could configure our RBAC with POLP, deploy it in Europe, and directly control the costs in our environments.</p>
+<p>Also, we did a little experiment. We attempted to deploy dbt Core, which operates as a Python application, as an API-based service. We <a href="https://docs.getdbt.com/reference/commands/init" target="_blank" rel="noopener noreferrer">initialised a dbt project<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>, created a Python script to handle API calls, and manually deployed it on <a href="https://cloud.google.com/run/docs/overview/what-is-cloud-run" target="_blank" rel="noopener noreferrer">GCP&rsquo;s Cloud Run<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> service. However, this setup led to unforeseen issues: the service ran 24/7 which incurred unnecessary costs, and required redeployment for every SQL model change, making it an inefficient solution both technically and financially.</p>
 <h2 id="solving-the-challenge">Solving the Challenge</h2>
-<p>During our experiment, running dbt on Cloud Run offered various benefits. It can run containerised front- and backend applications without the need for maintaining its hardware infrastructure. To not run dbt as an 24/7 API (and therefore costing us more money) we opted for the <a href="https://cloud.google.com/run/docs/overview/what-is-cloud-run#jobs" title="https://cloud.google.com/run/docs/overview/what-is-cloud-run#jobs">&lsquo;Jobs&rsquo; feature</a> of Cloud Run. Jobs use the same managed-hardware features as a Cloud Run Service, but a Job only <a href="https://cloud.google.com/run/docs/create-jobs" title="https://cloud.google.com/run/docs/create-jobs">runs a defined task and quits when done</a>.</p>
+<p>During our experiment, running dbt on Cloud Run offered various benefits. It can run containerised front- and backend applications without the need for maintaining its hardware infrastructure. To not run dbt as an 24/7 API (and therefore costing us more money) we opted for the <a href="https://cloud.google.com/run/docs/overview/what-is-cloud-run#jobs" title="https://cloud.google.com/run/docs/overview/what-is-cloud-run#jobs" target="_blank" rel="noopener noreferrer">&lsquo;Jobs&rsquo; feature<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> of Cloud Run. Jobs use the same managed-hardware features as a Cloud Run Service, but a Job only <a href="https://cloud.google.com/run/docs/create-jobs" title="https://cloud.google.com/run/docs/create-jobs" target="_blank" rel="noopener noreferrer">runs a defined task and quits when done<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>.</p>
 <p>To adhere to our requirements and implement dbt on Cloud Run Jobs, we went back to our literal drawing board. Here we designed a cloud architecture which enables us to develop with dbt locally, and deploy our dbt SQL models as Cloud Run Jobs:</p>
 <p><img src="https://www.huntandhackett.com/hs-fs/hubfs/dbt_cloud_run_jobs-20240430-131952.png" alt="dbt_cloud_run_jobs-20240430-131952"></p>
 <p>Step-by-step explanation:</p>
@@ -132,7 +142,7 @@
 <li>A Cloud Run Job and an accompanying Cloud Scheduler cron job is created based upon the stored dbt image.</li>
 <li>A dbt job runs when the Cloud Run Job gets triggered by the Cloud Scheduler.<br>
 a. The dbt job will retrieve its SQL models from a dedicated dbt SQL models repository.<br>
-b. The dbt job project will first install the SQL models as a <a href="https://docs.getdbt.com/docs/build/packages">dbt package</a>.<br>
+b. The dbt job project will first install the SQL models as a <a href="https://docs.getdbt.com/docs/build/packages" target="_blank" rel="noopener noreferrer">dbt package<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>.<br>
 c. The dbt job will specifically select the to-be run SQL model from an environment argument.</li>
 </ol>
 <p>All the elements of the solution are build with Terraform where possible.</p>
@@ -149,7 +159,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 <p>Cron schedule</p>
 </li>
 <li>
-<p>BigQuery dataset roles - Per BigQuery dataset, one of the <a href="https://cloud.google.com/bigquery/docs/access-control" title="https://cloud.google.com/bigquery/docs/access-control">following roles</a> is defined: data_editor, data_viewer, data_owner, or admin.  </p>
+<p>BigQuery dataset roles - Per BigQuery dataset, one of the <a href="https://cloud.google.com/bigquery/docs/access-control" title="https://cloud.google.com/bigquery/docs/access-control" target="_blank" rel="noopener noreferrer">following roles<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> is defined: data_editor, data_viewer, data_owner, or admin.  </p>
 </li>
 </ol>
 </li>
@@ -157,13 +167,13 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 <p>Terraform loops over the configuration, and creates a Cloud Run Job per dbt model. For every job, a unique service account is created.</p>
 </li>
 <li>
-<p>In the <a href="https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset" title="https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset">BigQuery Terraform resource</a>, the respective service accounts are assigned to their dataset roles, which are assigned to the specific dataset via a <a href="https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/bigquery_dataset_iam_policy" title="https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/bigquery_dataset_iam_policy">dataset IAM policy.</a></p>
+<p>In the <a href="https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset" title="https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset" target="_blank" rel="noopener noreferrer">BigQuery Terraform resource<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>, the respective service accounts are assigned to their dataset roles, which are assigned to the specific dataset via a <a href="https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/bigquery_dataset_iam_policy" title="https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/bigquery_dataset_iam_policy" target="_blank" rel="noopener noreferrer">dataset IAM policy.<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a></p>
 </li>
 </ol>
 <h2 id="implementing-dbt-on-cloud-run-jobs">Implementing dbt on Cloud Run Jobs</h2>
 <h3 id="creating-the-dbt-repositories">Creating the dbt repositories</h3>
-<p>The discussion on how to set up a dbt project in a git repository has had lots of debate on your favourite coding forum. As always, the answer is <em>it depends</em> and the developers at dbt Labs have written a <a href="https://discourse.getdbt.com/t/how-to-configure-your-dbt-repository-one-or-many/2121" title="https://discourse.getdbt.com/t/how-to-configure-your-dbt-repository-one-or-many/2121">very good piece</a> about it. Despite the presented options by dbt, we decided to go for a two-repository approach.</p>
-<p>One repository (or &lsquo;image&rsquo; repository) will contain a Dockerfile which containerises the project and in turn installs the other repository as a <a href="https://docs.getdbt.com/docs/build/packages" title="https://docs.getdbt.com/docs/build/packages">dbt package</a>. The second repository (or &lsquo;model&rsquo; repository) will function as a regular dbt project, containing all the SQL models and the project configuration.</p>
+<p>The discussion on how to set up a dbt project in a git repository has had lots of debate on your favourite coding forum. As always, the answer is <em>it depends</em> and the developers at dbt Labs have written a <a href="https://discourse.getdbt.com/t/how-to-configure-your-dbt-repository-one-or-many/2121" title="https://discourse.getdbt.com/t/how-to-configure-your-dbt-repository-one-or-many/2121" target="_blank" rel="noopener noreferrer">very good piece<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> about it. Despite the presented options by dbt, we decided to go for a two-repository approach.</p>
+<p>One repository (or &lsquo;image&rsquo; repository) will contain a Dockerfile which containerises the project and in turn installs the other repository as a <a href="https://docs.getdbt.com/docs/build/packages" title="https://docs.getdbt.com/docs/build/packages" target="_blank" rel="noopener noreferrer">dbt package<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>. The second repository (or &lsquo;model&rsquo; repository) will function as a regular dbt project, containing all the SQL models and the project configuration.</p>
 <p>The reason why we&rsquo;re separating the SQL models from the containerisation is that it allows us to independently manage development cycles and dependencies for both the container and the SQL models. Managing our dbt SQL models in one repository enables focused version control and isolated testing environments for the dbt models themselves.</p>
 <p>On the other hand, maintaining an optimised Dockerfile in a separate repository ensures that our image builds and deployment processes can be refined without interfering with SQL model development. This separation enhances overall maintainability, simplifies code updates, and reduces the complexity associated with combined repositories.</p>
 <p>In our Terraform configuration, we create both repositories as follows:</p>
@@ -249,11 +259,11 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>Also, you can add branch protection and configure further user and team permissions. More on the GitHub Terraform provider can <a href="https://registry.terraform.io/providers/integrations/github/latest/docs" title="https://registry.terraform.io/providers/integrations/github/latest/docs">be found here</a>.</p>
+</div><p>Also, you can add branch protection and configure further user and team permissions. More on the GitHub Terraform provider can <a href="https://registry.terraform.io/providers/integrations/github/latest/docs" title="https://registry.terraform.io/providers/integrations/github/latest/docs" target="_blank" rel="noopener noreferrer">be found here<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>.</p>
 <h3 id="configuring-the-dbt-repositories">Configuring the dbt repositories</h3>
 <p>With the repositories in place, we can configure them to work with our Terraform design. Let&rsquo;s configure the SQL models repository first.</p>
 <h4 id="sql-models-repository-setup">SQL Models repository setup</h4>
-<p>The dbt SQL model repository setup is rather simple. We start with initialising a <a href="https://python-poetry.org/docs/basic-usage/" title="https://python-poetry.org/docs/basic-usage/">Python Poetry project</a>:</p>
+<p>The dbt SQL model repository setup is rather simple. We start with initialising a <a href="https://python-poetry.org/docs/basic-usage/" title="https://python-poetry.org/docs/basic-usage/" target="_blank" rel="noopener noreferrer">Python Poetry project<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>:</p>
 <div class="highlight"><div style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#737679" id="hl-1-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-1">1</a>
@@ -311,7 +321,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">            </span><span style="color:#7ee787">retries</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span><span style="color:#6e7681">
 </span></span></span></code></pre></td></tr></table>
 </div>
-</div><p>The only change we added is the <code>GCP_PROJECT_ID</code>. This is an environment variable which will be set during the runtime of the Cloud Run Job. With the use of this variable, we&rsquo;re able to deploy our SQL models in any containerised dbt environment independent from the Google Cloud project where the data is living. More on the workings of the <code>env_var</code> function can be <a href="https://docs.getdbt.com/reference/dbt-jinja-functions/env_var" title="https://docs.getdbt.com/reference/dbt-jinja-functions/env_var">found here</a>.</p>
+</div><p>The only change we added is the <code>GCP_PROJECT_ID</code>. This is an environment variable which will be set during the runtime of the Cloud Run Job. With the use of this variable, we&rsquo;re able to deploy our SQL models in any containerised dbt environment independent from the Google Cloud project where the data is living. More on the workings of the <code>env_var</code> function can be <a href="https://docs.getdbt.com/reference/dbt-jinja-functions/env_var" title="https://docs.getdbt.com/reference/dbt-jinja-functions/env_var" target="_blank" rel="noopener noreferrer">found here<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>.</p>
 <p>Another change we&rsquo;ll make to the &lsquo;vanilla&rsquo; dbt project is the addition of the <code>properties.yml</code> file. The file is created inside the &lsquo;models&rsquo; folder. This file has two goals: documenting our SQL models and describing our DWH sources. This is done as follows:</p>
 <div class="highlight"><div style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
@@ -390,7 +400,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#7ee787">version</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">1.1.1</span><span style="color:#6e7681">
 </span></span></span></code></pre></td></tr></table>
 </div>
-</div><p>We use the <a href="https://docs.getdbt.com/docs/build/packages" title="https://docs.getdbt.com/docs/build/packages">dbt packages feature</a> to include our SQL model repository in our Docker image repository, which will be the Cloud Run Job. We&rsquo;re importing our dbt SQL project as a Git package, as explained in the <a href="https://docs.getdbt.com/docs/build/packages#git-packages" title="https://docs.getdbt.com/docs/build/packages#git-packages">dbt documentation</a>. The package configuration uses three environment variables:</p>
+</div><p>We use the <a href="https://docs.getdbt.com/docs/build/packages" title="https://docs.getdbt.com/docs/build/packages" target="_blank" rel="noopener noreferrer">dbt packages feature<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a> to include our SQL model repository in our Docker image repository, which will be the Cloud Run Job. We&rsquo;re importing our dbt SQL project as a Git package, as explained in the <a href="https://docs.getdbt.com/docs/build/packages#git-packages" title="https://docs.getdbt.com/docs/build/packages#git-packages" target="_blank" rel="noopener noreferrer">dbt documentation<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>. The package configuration uses three environment variables:</p>
 <ul>
 <li>
 <p><code>GITHUB_USERNAME</code> - the username of a dedicated &lsquo;service account&rsquo; which provides access to GitHub. This account is a non-human user which is used to control access independent from team fluctuations.</p>
@@ -404,7 +414,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </ul>
 <p>A small difference with the SQL models repository is the configuration of the <code>dbt_project.yml</code> file. We do not include anything underneath the <code>models:</code> part. This should be configured in the SQL models repository.</p>
 <h4 id="dockerfile">Dockerfile</h4>
-<p>The Dockerfile will represent the &lsquo;job&rsquo; which essentially runs the <code>dbt run --select {insert dbt model name}</code> command on GCP&rsquo;s Cloud Run. The Dockerfile is set up as a <a href="https://docs.docker.com/build/building/multi-stage/" title="https://docs.docker.com/build/building/multi-stage/">multi-stage build</a>: a &lsquo;builder&rsquo; part and a &lsquo;runtime&rsquo; part.</p>
+<p>The Dockerfile will represent the &lsquo;job&rsquo; which essentially runs the <code>dbt run --select {insert dbt model name}</code> command on GCP&rsquo;s Cloud Run. The Dockerfile is set up as a <a href="https://docs.docker.com/build/building/multi-stage/" title="https://docs.docker.com/build/building/multi-stage/" target="_blank" rel="noopener noreferrer">multi-stage build<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>: a &lsquo;builder&rsquo; part and a &lsquo;runtime&rsquo; part.</p>
 <div class="highlight"><div style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#737679" id="hl-7-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-1"> 1</a>
@@ -517,7 +527,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </div>
 </div><p>The &lsquo;builder&rsquo; part will create a virtual environment with Poetry and installs all the necessary dependencies. The environment variables seen in the &lsquo;builder&rsquo; part are used to optimise the Poetry virtual environment (see the accompanying comments). A similar thing happens when the <code>rm -rf $POETRY_CACHE_DIR</code> command is run, which will delete the unnecessary cache of the virtual environment.</p>
 <p>The &lsquo;runtime&rsquo; part consists of the job itself. It updates the existing packages, installs git (needed for importing the dbt project as a package), and runs a dbt model. The bash commands managing the image will create a dedicated user called dbt to execute the job. This a non-root user who only has ownership of the working directory. The creation of a non-root user is done in line with our Principle of Least Privilege (POLP) requirement.</p>
-<p>At the end of the Dockerfile, the <code>USER</code> step will change the context where subsequent commands are run. This starts with the <code>ENTRYPOINT</code>.  The <code>ENTRYPOINT</code> installs the SQL model project as a dbt package with <code>dbt deps</code>. The image ends with the <code>dbt run</code> command, followed by the <code>--select</code> flag, enabling the <a href="https://docs.getdbt.com/reference/node-selection/syntax#specifying-resources">selection of a specific dbt SQL model</a>.</p>
+<p>At the end of the Dockerfile, the <code>USER</code> step will change the context where subsequent commands are run. This starts with the <code>ENTRYPOINT</code>.  The <code>ENTRYPOINT</code> installs the SQL model project as a dbt package with <code>dbt deps</code>. The image ends with the <code>dbt run</code> command, followed by the <code>--select</code> flag, enabling the <a href="https://docs.getdbt.com/reference/node-selection/syntax#specifying-resources" target="_blank" rel="noopener noreferrer">selection of a specific dbt SQL model<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>.</p>
 <p>By importing our SQL dbt project and running it during the <code>ENTRYPOINT</code> and <code>CMD</code> instructions in the Dockerfile, we achieve two goals: we can reproduce and run our dbt &lsquo;job&rsquo; everywhere and do that in line with our POLP principles. The last measures to secure our dbt setup are done in our Terraform setup.</p>
 <h2 id="creating-the-cicd-project">Creating the CI/CD project</h2>
 <p>To build the Dockerfile and use it as a container on Cloud Run Jobs, we are going to setup a CI/CD project. A dedicated CI/CD GCP project enables us to control the development and maintenance cycles of the Docker image repository without the interference of the SQL model development cycles.</p>
@@ -1078,8 +1088,8 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </main>
 <footer>
     <nav>
-        <span class="copyright">&#169; 2024</span><span>&#x00B7;</span><a href="https://bsky.app/profile/obdam.bsky.social" target="_blank"
-            aria-label="Social link for Bluesky" rel="noopener noreferrer"><span class="fa-brands fa-twitter"></span></a><span>&#x00B7;</span><a rel="me" href="https://mstdn.social/@obdam" target="_blank" aria-label="Social link for Mastodon"><span class="fa-brands fa-mastodon"></span></a><span>&#x00B7;</span><a href="https://www.threads.net/@obdamn" target="_blank" aria-label="Social link for Meta Threads"
+        <span class="copyright">&#169; 2025</span><span>&#x00B7;</span><a href="https://bsky.app/profile/obdam.bsky.social" target="_blank"
+            aria-label="Social link for Bluesky" rel="noopener noreferrer"><span class="fa-brands fa-bluesky"></span></a><span>&#x00B7;</span><a rel="me" href="https://mstdn.social/@obdam" target="_blank" aria-label="Social link for Mastodon"><span class="fa-brands fa-mastodon"></span></a><span>&#x00B7;</span><a href="https://www.threads.net/@obdamn" target="_blank" aria-label="Social link for Meta Threads"
             rel="noopener noreferrer"><span class="fa-brands fa-threads"></span></a><span>&#x00B7;</span><a href="https://www.linkedin.com/in/cas-obdam/" target="_blank" aria-label="Social link for LinkedIn"
             rel="noopener noreferrer"><span class="fa-brands fa-linkedin"></span></a><span>&#x00B7;</span><a href="https://github.com/Obdam" target="_blank" aria-label="Social link for GitHub"
             rel="noopener noreferrer"><span class="fa-brands fa-github"></span></a>

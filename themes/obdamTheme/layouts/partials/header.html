@@ -3,9 +3,9 @@
     <nav><!--
         --><a class="logo" href="/">Cas Obdam</a><!--
         --><span>&#x00B7;</span><!--
-        --><a href="/about">About</a><!--
+        --><a href="/about"{{ if eq .RelPermalink "/about/" }} class="active" aria-current="page"{{ end }}>About</a><!--
         --><span>&#x00B7;</span><!--
-        --><a href="/articles">Articles</a><!--
+        --><a href="/articles"{{ if or (eq .RelPermalink "/articles/") (hasPrefix .RelPermalink "/articles/") }} class="active" aria-current="page"{{ end }}>Articles</a><!--
         --><span>&#x00B7;</span><!--
         --><input type="checkbox" id="theme-toggle" class="theme-toggle"><!--
         --><label for="theme-toggle" class="theme-toggle-label"><!--

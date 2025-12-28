@@ -2,32 +2,32 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Articles on Cas Obdam</title>
-    <link>https://cas.obdam.xyz/articles/</link>
+    <link>http://localhost:40199/articles/</link>
     <description>Recent content in Articles on Cas Obdam</description>
     <generator>Hugo</generator>
     <language>en-uk</language>
     <lastBuildDate>Sun, 28 Dec 2025 13:00:00 +0200</lastBuildDate>
-    <atom:link href="https://cas.obdam.xyz/articles/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:40199/articles/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Top Albums of 2025</title>
-      <link>https://cas.obdam.xyz/articles/best_albums_of_2025/</link>
+      <link>http://localhost:40199/articles/best_albums_of_2025/</link>
       <pubDate>Sun, 28 Dec 2025 13:00:00 +0200</pubDate>
-      <guid>https://cas.obdam.xyz/articles/best_albums_of_2025/</guid>
-      <description>&lt;p&gt;&lt;img src=&#34;getting_killed.jpg&#34; alt=&#34;Album cover of the album Getting Killed by Geese.&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;It&amp;rsquo;s the last week of the year! That means I can make my favourite list again: a top ten of my beloved albums released this year. As tradition prescribes (&lt;a href=&#34;https://cas.obdam.xyz/articles/best_albums_of_2024/&#34;&gt;invented last year&lt;/a&gt;), I am allowing myself a strict top ten and a non-exhaustive honourable mentions-list of albums, singles, or artists which impressed me in 2025. Let&amp;rsquo;s go!&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-top-ten&#34;&gt;The Top Ten&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;strong&gt;Geese - Getting Killed&lt;/strong&gt; - In my opinion, Geese is the only indie band in the scene that tries to shake up the mainstream. I already loved their 2023 album &lt;em&gt;3D Country&lt;/em&gt;, but they go an extra mile on &lt;em&gt;Getting Killed&lt;/em&gt;. Their songs feel chaotic and all over the place, yet they&amp;rsquo;re catchy and very thought-out. The lyrics have a bit of a freaky edge to them, but after a couple of listens, you&amp;rsquo;ll sing along with sentences like &amp;ldquo;THERE&amp;rsquo;S A BOMB IN MY CAR&amp;rdquo;. I love how Geese challenges you as a listener and tries to do things differently. Forget the &amp;lsquo;same old&amp;rsquo;-ness of MJ Lenderman: Geese is where it&amp;rsquo;s at.&lt;/p&gt;</description>
+      <guid>http://localhost:40199/articles/best_albums_of_2025/</guid>
+      <description>&lt;p&gt;&lt;img src=&#34;getting_killed.jpg&#34; alt=&#34;Album cover of the album Getting Killed by Geese.&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;It&amp;rsquo;s the last week of the year! That means I can make my favourite list again: a top ten of my beloved albums released this year. As tradition prescribes (&lt;a href=&#34;https://cas.obdam.xyz/articles/best_albums_of_2024/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;invented last year&lt;span class=&#34;external-link-icon&#34; aria-hidden=&#34;true&#34;&gt; &lt;i class=&#34;fa-solid fa-arrow-up-right-from-square fa-xs&#34;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&#34;sr-only&#34;&gt; (opens in new tab)&lt;/span&gt;&lt;/a&gt;), I am allowing myself a strict top ten and a non-exhaustive honourable mentions-list of albums, singles, or artists which impressed me in 2025. Let&amp;rsquo;s go!&lt;/p&gt;</description>
     </item>
     <item>
       <title>Top Albums of 2024</title>
-      <link>https://cas.obdam.xyz/articles/best_albums_of_2024/</link>
+      <link>http://localhost:40199/articles/best_albums_of_2024/</link>
       <pubDate>Tue, 31 Dec 2024 15:00:00 +0200</pubDate>
-      <guid>https://cas.obdam.xyz/articles/best_albums_of_2024/</guid>
+      <guid>http://localhost:40199/articles/best_albums_of_2024/</guid>
       <description>&lt;p&gt;&lt;img src=&#34;imaginal_disk.jpg&#34; alt=&#34;Album cover of Magdalena Bay&amp;rsquo;s Imaginal Disk.&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;For years, I have been posting the list of my favourite albums of that year in the last days of December on my preferred microblogging platform. But after all the drama this year on my former microblogging preference, I thought it was a good idea to write an accompanying macroblogging post for it as well.&lt;/p&gt;&#xA;&lt;p&gt;Now with more characters at my disposal, I&amp;rsquo;ll change my list-making a little. Every year, I present my favourite albums in a top-five format. Instead of a top five, I will present a top ten. For albums and/or artists who didn&amp;rsquo;t make it to this top ten, I also wrote an exhaustive list of my honourable mentions.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Using DBT on Cloud Run Jobs: A Secure Terraform Approach</title>
-      <link>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</link>
+      <link>http://localhost:40199/articles/terraform_dbt_gcp_jobs/</link>
       <pubDate>Tue, 22 Oct 2024 09:26:23 +0200</pubDate>
-      <guid>https://cas.obdam.xyz/articles/terraform_dbt_gcp_jobs/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;⚠️ This post was originally published on &lt;a href=&#34;https://www.huntandhackett.com/blog/using-dbt-on-cloud-run-jobs&#34;&gt;Hunt &amp;amp; Hackett&amp;rsquo;s blog&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;When we started to build a Data Warehouse (DWH) at Hunt &amp;amp; Hackett, the goal was to use it for training Artificial Intelligence (AI) models and empowering comprehensive data analytics. But as any data engineer knows, the path from raw data to AI-ready insights is paved with ETL pipelines and data transformations.&lt;/p&gt;&#xA;&lt;p&gt;Enter data build tool (dbt) - our SQL-implementation of choice for our AI-based Data Warehouses. But how do you deploy dbt in a cloud environment? In this blog post, we&amp;rsquo;ll dive into how to secure your secrets, how you can implement the principle of least privilege with fine-grained IAM policies, and how you can easily add a new dbt SQL model with one pull request. This is all done using Terraform - no web browser is needed.&lt;/p&gt;</description>
+      <guid>http://localhost:40199/articles/terraform_dbt_gcp_jobs/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;⚠️ This post was originally published on &lt;a href=&#34;https://www.huntandhackett.com/blog/using-dbt-on-cloud-run-jobs&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;Hunt &amp;amp; Hackett&amp;rsquo;s blog&lt;span class=&#34;external-link-icon&#34; aria-hidden=&#34;true&#34;&gt; &lt;i class=&#34;fa-solid fa-arrow-up-right-from-square fa-xs&#34;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&#34;sr-only&#34;&gt; (opens in new tab)&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;When we started to build a Data Warehouse (DWH) at Hunt &amp;amp; Hackett, the goal was to use it for training Artificial Intelligence (AI) models and empowering comprehensive data analytics. But as any data engineer knows, the path from raw data to AI-ready insights is paved with ETL pipelines and data transformations.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

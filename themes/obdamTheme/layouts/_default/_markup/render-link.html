@@ -1,0 +1,10 @@
+{{- $isExternal := or (hasPrefix .Destination "http://") (hasPrefix .Destination "https://") -}}
+{{- $isInternal := hasPrefix .Destination "/" -}}
+{{- $isMail := hasPrefix .Destination "mailto:" -}}
+{{- $isAnchor := hasPrefix .Destination "#" -}}
+
+{{- if $isExternal -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }} target="_blank" rel="noopener noreferrer">{{ .Text | safeHTML }}<span class="external-link-icon" aria-hidden="true"> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span><span class="sr-only"> (opens in new tab)</span></a>
+{{- else -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}
