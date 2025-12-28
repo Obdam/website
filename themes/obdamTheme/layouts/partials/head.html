@@ -52,15 +52,16 @@
     <link rel="canonical" href="{{ .Permalink }}">{{ end }}
     <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "/sitemap.xml" | absURL }}">
 
-    <!-- Font preloading -->
+    <!-- Font preloading - preload both fonts to avoid critical chain delays -->
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/noto-sans-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 
-    <!-- Hugo Pipes: concatenate, minify, and fingerprint CSS -->
+    <!-- Inline CSS to eliminate render-blocking -->
     {{ $base := resources.Get "css/base.css" }}
     {{ $layout := resources.Get "css/layout.css" }}
     {{ $components := resources.Get "css/components.css" }}
-    {{ $css := slice $base $layout $components | resources.Concat "css/main.css" | minify | fingerprint }}
-    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+    {{ $css := slice $base $layout $components | resources.Concat "css/main.css" | minify }}
+    <style>{{ $css.Content | safeCSS }}</style>
 
     <link rel="icon" sizes="16x16" href="/favicon/favicon-16x16.png" type="image/png">
     <link rel="icon" sizes="32x32" href="/favicon/favicon-32x32.png" type="image/png">
