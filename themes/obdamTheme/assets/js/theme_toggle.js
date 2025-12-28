@@ -1,11 +1,11 @@
-var toggle = document.getElementById('theme-toggle');
-var root = document.documentElement;
+const toggle = document.getElementById('theme-toggle');
+const root = document.documentElement;
 
 // Sync checkbox with current theme
 toggle.checked = root.classList.contains('dark-theme');
 
-toggle.addEventListener('change', function() {
-    var isDark = toggle.checked;
+toggle.addEventListener('change', () => {
+    const isDark = toggle.checked;
     root.classList.replace(
         isDark ? 'light-theme' : 'dark-theme',
         isDark ? 'dark-theme' : 'light-theme'

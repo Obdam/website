@@ -52,15 +52,15 @@ hugo new content/page-name.md
 │       ├── _index.md
 │       └── */index.md      # Individual posts with page bundles
 ├── themes/obdamTheme/      # Custom theme
+│   ├── assets/
+│   │   ├── css/            # Theme stylesheets (base.css, layout.css, components.css)
+│   │   └── js/             # Theme scripts (theme_toggle.js)
 │   ├── layouts/
 │   │   ├── _default/       # Base templates (baseof.html, single.html, list.html, etc.)
 │   │   ├── articles/       # Article-specific layouts
 │   │   └── partials/       # Reusable components (head.html, header.html, footer.html)
 │   └── static/
-│       ├── css/            # Theme stylesheet (stylesheet.css)
-│       ├── js/             # Theme scripts (theme_toggle.js)
-│       ├── fonts/          # Custom fonts (Inter, Noto Sans Mono)
-│       └── font_awesome/   # Font Awesome icons
+│       └── fonts/          # Custom fonts (Inter, Noto Sans Mono)
 ├── layouts/                # Project-level layout overrides
 ├── static/                 # Static assets copied to output
 └── public/                 # Generated site (git-ignored, deployed via Actions)
@@ -71,26 +71,29 @@ hugo new content/page-name.md
 The custom theme (`obdamTheme`) is structured around:
 
 1. **Base Template**: `layouts/_default/baseof.html` defines the HTML structure and includes partials for head, header, footer, and theme_toggle.js script
-2. **Partials**: Modular components in `layouts/partials/` for head (meta tags, SEO, favicons), header (navigation, logo, theme toggle), footer (copyright, social links), and list items
+2. **Partials**: Modular components in `layouts/partials/` for head (meta tags, SEO, favicons, inline theme script), header (navigation, logo, theme toggle), footer (copyright, social links), and list items
 3. **Content Types**: Different layouts for homepage, single pages, article posts, list pages, and taxonomy pages
-4. **Styling**: CSS custom properties for theming in `static/css/stylesheet.css` with light/dark mode support via CSS variables and JavaScript toggle
-5. **Theme Toggle**: JavaScript-based dark/light mode switcher (`theme_toggle.js`) that respects OS preferences and stores user preference in localStorage
+4. **Styling**: Modular CSS in `assets/css/` (base.css, layout.css, components.css) processed through Hugo Pipes with concatenation, minification, and fingerprinting
+5. **Theme Toggle**: Class-based dark/light mode with inline script in `<head>` for flash-free loading, checkbox toggle, and localStorage persistence
 
 ### Styling System
 
 The theme uses CSS custom properties with:
-- Light theme as default
-- Dark theme activated via `@media (prefers-color-scheme: dark)` or `.dark-theme` class
-- Manual theme switching via checkbox toggle with Font Awesome icons (moon/sun)
-- Smooth transitions for theme changes (0.3s ease)
+- Light theme as default (variables defined in `:root`)
+- Dark theme activated via `:root.dark-theme` class (no media queries)
+- Inline script in `<head>` detects OS preference or saved preference before CSS loads
+- Manual theme switching via checkbox toggle with inline SVG icons (moon/sun)
+- Refined transitions using custom cubic-bezier easing (`--transition-fast`, `--transition-normal`, `--transition-slow`)
 - Primary colors: `--primary-color` (#2c29cc), `--secondary-color` (#3043EC)
+- Dark mode uses softer greys (`--grey-darker`: #1a1a1a, `--grey-dark`: #252525)
 - Custom fonts: Inter (main), Noto Sans Mono (headings/mono)
 - Responsive design with max-width: 40rem, centered layout
 
 ### Content Organization
 
 - Blog posts use **page bundles** (content/articles/post-name/index.md) to keep post content and assets together
-- Front matter includes: title, description, date, lastmod, tags, draft status
+- Front matter includes: title, description, date, lastmod, tags, image, draft status
+- The `image` field is used for Open Graph/Twitter Card link previews (place image in same folder, reference by filename)
 - Articles support tags taxonomy for categorization
 - Images and resources can be placed alongside index.md in the same directory
 

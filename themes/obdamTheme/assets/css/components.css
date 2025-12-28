@@ -48,7 +48,8 @@ header nav a:first-of-type {
     margin-left: 0;
 }
 
-header nav span {
+header nav span,
+header nav .theme-toggle-label {
     display: inline-block;
     margin-left: 0.5rem;
 }
@@ -85,28 +86,31 @@ header .logo {
     cursor: pointer;
 }
 
-.theme-toggle-label .fas {
+.theme-toggle-label .icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
     transition: color var(--transition-fast);
 }
 
-.theme-toggle-label .fas:hover,
-.theme-toggle-label .fas:focus {
+.theme-toggle-label:hover .icon,
+.theme-toggle-label:focus .icon {
     color: var(--primary-color);
 }
 
-.fas.fa-moon {
+.icon-moon {
     display: inline-block;
 }
 
-.fas.fa-sun {
+.icon-sun {
     display: none;
 }
 
-.theme-toggle:checked~.theme-toggle-label .fas.fa-sun {
+.theme-toggle:checked~.theme-toggle-label .icon-sun {
     display: inline-block;
 }
 
-.theme-toggle:checked~.theme-toggle-label .fas.fa-moon {
+.theme-toggle:checked~.theme-toggle-label .icon-moon {
     display: none;
 }
 
@@ -120,8 +124,8 @@ header .logo {
 /* Blockquote */
 blockquote {
     background-color: var(--background-color-secondary);
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
     padding: 1rem;
 }
 
@@ -135,8 +139,8 @@ blockquote p {
     display: block;
     color: var(--text-color);
     background-color: var(--background-color-secondary);
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    border: 1px solid var(--white);
+    border-radius: var(--border-radius-md);
     padding: 1em;
     box-shadow: 0 2px 5px var(--shadow-accent-color);
     margin-bottom: 1rem;
@@ -145,7 +149,7 @@ blockquote p {
 
 .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 8px var(--shadow-accent-color);
 }
 
 .card h3 {
@@ -195,9 +199,10 @@ blockquote p {
     gap: 0.4em;
 }
 
-.blog-meta-item i {
+.blog-meta-item .icon-meta {
+    width: 0.9em;
+    height: 0.9em;
     color: var(--primary-color);
-    font-size: 0.9em;
     opacity: 0.8;
 }
 

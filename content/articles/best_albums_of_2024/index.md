@@ -4,7 +4,7 @@ title: "Top Albums of 2024"
 description: "My top albums and other great music I listened to in 2024."
 date: 2024-12-31T15:00:00+02:00
 tags: ["Music"]
-image: "images/imaginal_disk.jpg"
+image: "imaginal_disk.jpg"
 draft: false
 ---
 

@@ -12,16 +12,8 @@
     font-family: 'Noto Sans Mono';
     font-style: normal;
     font-display: swap;
-    font-weight: 400;
-    src: url("/fonts/NotoSansMono-Regular.ttf") format("truetype");
-}
-
-@font-face {
-    font-family: 'Noto Sans Mono';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 600;
-    src: url("/fonts/NotoSansMono-SemiBold.ttf") format("truetype");
+    font-weight: 100 900;
+    src: url("/fonts/noto-sans-mono.woff2") format("woff2");
 }
 
 /* Focus states - ensure visible focus indicators */
@@ -73,8 +65,6 @@
     /* body text */
     --tracking-wide: 0.01em;
     /* small text, improved legibility */
-    --tracking-wider: 0.05em;
-    /* all caps, small caps */
 
     /* Spacing Scale (4px baseline rhythm) */
     --space-unit: 0.25rem;
@@ -92,9 +82,7 @@
     /* 48px */
 
     /* Measure (line length) */
-    --measure-narrow: 45ch;
     --measure-base: 40rem;
-    --measure-wide: 75ch;
 
     /* Font weights */
     --font-weight-light: 300;
@@ -235,17 +223,10 @@ h6+p {
 }
 
 /* Small text */
-small,
-.text-sm {
+small {
     font-size: var(--font-size-sm);
     line-height: var(--line-height-relaxed);
     letter-spacing: var(--tracking-wide);
-}
-
-/* Lead paragraph */
-.text-lead {
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-snug);
 }
 
 a {
@@ -286,7 +267,9 @@ hr {
 
 /* External link icon styling */
 .external-link-icon {
-    font-size: 0.75em;
+    width: 0.75em;
+    height: 0.75em;
     opacity: 0.7;
     margin-left: 0.15em;
+    vertical-align: baseline;
 }

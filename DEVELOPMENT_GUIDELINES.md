@@ -172,8 +172,10 @@ For long-form content (articles, blog posts), apply these combined settings:
 
 ### Dark Mode Considerations
 
-- Reduce font weight slightly in dark mode (light text appears heavier).
-- Consider `font-weight: 350` or `font-synthesis: none` for variable fonts.
+- Dark mode uses class-based theming (`:root.dark-theme`) rather than `@media (prefers-color-scheme)` to avoid flash on page load.
+- An inline script in `<head>` applies the theme class before CSS loads, checking localStorage first, then OS preference.
+- Reduce font weight slightly in dark mode (light text appears heavier); use `font-weight: 350` for variable fonts.
+- Use softer dark greys (#1a1a1a) rather than pure black for reduced eye strain.
 - Ensure contrast ratios remain compliant in both themes.
 
 ## CSS Standards
@@ -183,11 +185,11 @@ For long-form content (articles, blog posts), apply these combined settings:
 - Organise stylesheets by concern:
 ```
   assets/css/
-  ├── base.css        /* resets, variables, typography */
-  ├── layout.css      /* page structure, grid, containers */
-  ├── components.css  /* buttons, cards, navigation */
-  └── utilities.css   /* spacing, visibility helpers */
+  ├── base.css        /* variables, fonts, resets, typography */
+  ├── layout.css      /* page structure, containers, spacing */
+  └── components.css  /* navigation, cards, blog elements */
 ```
+- CSS is processed through Hugo Pipes: concatenated, minified, and fingerprinted.
 - Use CSS custom properties for theming (colours, spacing, typography scales).
 - Scope component styles narrowly; avoid deep descendant selectors.
 
@@ -215,6 +217,60 @@ For long-form content (articles, blog posts), apply these combined settings:
 - Avoid `@import` in CSS; let Hugo concatenate files.
 - Minimise repaints: avoid animating layout properties (`width`, `height`, `top`, `left`); prefer `transform` and `opacity`.
 - Inline critical CSS for above-the-fold content if render-blocking becomes an issue.
+
+## Icons
+
+This project uses **inline SVG icons** rather than icon fonts (Font Awesome, etc.) for performance and simplicity.
+
+### Why Inline SVGs
+
+- **No external dependencies**: No additional CSS/font files to load
+- **Smaller payload**: Only include icons actually used (~5KB total vs ~700KB for Font Awesome)
+- **No FOUT**: Icons render immediately with no flash of unstyled content
+- **Styleable**: Icons inherit `currentColor` and respond to CSS transitions
+
+### Adding New Icons
+
+1. Source SVG icons from [Font Awesome Free](https://fontawesome.com/search?o=r&m=free) or similar open-source icon sets
+2. Copy the SVG path data (the `d` attribute from the `<path>` element)
+3. Use this template in your HTML:
+```html
+<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <path fill="currentColor" d="[PATH_DATA_HERE]"/>
+</svg>
+```
+4. Adjust the `viewBox` to match the icon's original dimensions
+5. Add appropriate CSS class for sizing (see below)
+
+### Icon CSS Classes
+
+| Class | Size | Use Case |
+|-------|------|----------|
+| `.icon` | 1em × 1em | Default size, inherits from parent font-size |
+| `.icon-meta` | 0.9em × 0.9em | Blog metadata icons (date, reading time) |
+| `.external-link-icon` | 0.75em × 0.75em | External link indicator |
+
+### Styling Icons
+
+Icons use `fill="currentColor"` to inherit text colour. Style them via CSS:
+```css
+.my-icon {
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: -0.125em;  /* Align with text baseline */
+    color: var(--primary-color);
+    transition: color var(--transition-fast);
+}
+```
+
+### Accessibility
+
+- Always include `aria-hidden="true"` on decorative icons
+- For icons that convey meaning, add visually hidden text:
+```html
+<svg class="icon" aria-hidden="true">...</svg>
+<span class="sr-only">Description of action</span>
+```
 
 ## JavaScript Standards
 
@@ -356,7 +412,7 @@ Before committing changes, verify:
 │   ├── css/
 │   └── js/
 ├── content/              # Markdown content
-│   ├── posts/
+│   ├── articles/         # Blog posts (page bundles)
 │   └── pages/
 ├── data/                 # Data files (YAML, JSON, TOML)
 ├── layouts/
@@ -364,6 +420,6 @@ Before committing changes, verify:
 │   ├── partials/         # Reusable components
 │   └── shortcodes/       # Content shortcodes
 ├── static/               # Files copied directly to public/
-├── hugo.toml             # Site configuration
+├── config.toml           # Site configuration
 └── DEVELOPMENT_GUIDELINES.md
 ```

@@ -30,16 +30,24 @@
     <meta property="og:title" content="{{ .Title }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ .Permalink }}">
-    <meta property="og:image" content="{{ .Params.image | absURL }}">
+    {{- $image := "" -}}
+    {{- with .Params.image -}}
+        {{- with $.Resources.Get . -}}
+            {{- $image = .Permalink -}}
+        {{- else -}}
+            {{- $image = . | absURL -}}
+        {{- end -}}
+    {{- end -}}
+    <meta property="og:image" content="{{ $image }}">
     <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
     <meta property="og:site_name" content="{{ .Site.Title }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@Cas710">
     <meta name="twitter:title" content="{{ .Title }}">
     <meta name="twitter:description" content="{{ .Description | default .Site.Params.description }}">
-    <meta name="twitter:image" content="{{ .Params.image | absURL }}">
-    {{ if isset .Params "canonical" }}
-    <link rel="canonical" href="{{ .Params.baseURL }}">
+    <meta name="twitter:image" content="{{ $image }}">
+    {{ with .Params.canonical }}
+    <link rel="canonical" href="{{ . }}">
     {{ else }}
     <link rel="canonical" href="{{ .Permalink }}">{{ end }}
     <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "/sitemap.xml" | absURL }}">
@@ -53,8 +61,6 @@
     {{ $components := resources.Get "css/components.css" }}
     {{ $css := slice $base $layout $components | resources.Concat "css/main.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-
-    <link href="/font_awesome/css/all.min.css" rel="stylesheet">
 
     <link rel="icon" sizes="16x16" href="/favicon/favicon-16x16.png" type="image/png">
     <link rel="icon" sizes="32x32" href="/favicon/favicon-32x32.png" type="image/png">
