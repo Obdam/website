@@ -169,32 +169,32 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-terraform" data-lang="terraform"><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;github_repository&#34;</span> <span style="color:#a5d6ff">&#34;github_repo&#34;</span> {
-</span></span><span style="display:flex;"><span>  name                 = var.name
-</span></span><span style="display:flex;"><span>  description          = var.description
-</span></span><span style="display:flex;"><span>  homepage_url         = <span style="color:#a5d6ff">&#34;https://github.com/</span><span style="color:#a5d6ff">${</span>var.managed_from_org<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">/</span><span style="color:#a5d6ff">${</span>var.managed_from_repository<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
-</span></span><span style="display:flex;"><span>  visibility           = var.visibility
-</span></span><span style="display:flex;"><span>  vulnerability_alerts = var.vulnerability_alerts
-</span></span><span style="display:flex;"><span>  auto_init            = var.auto_init
+</span></span><span style="display:flex;"><span>  name                 <span style="color:#ff7b72;font-weight:bold">=</span> var.name
+</span></span><span style="display:flex;"><span>  description          <span style="color:#ff7b72;font-weight:bold">=</span> var.description
+</span></span><span style="display:flex;"><span>  homepage_url         <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;https://github.com/</span><span style="color:#a5d6ff">${</span>var.managed_from_org<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">/</span><span style="color:#a5d6ff">${</span>var.managed_from_repository<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex;"><span>  visibility           <span style="color:#ff7b72;font-weight:bold">=</span> var.visibility
+</span></span><span style="display:flex;"><span>  vulnerability_alerts <span style="color:#ff7b72;font-weight:bold">=</span> var.vulnerability_alerts
+</span></span><span style="display:flex;"><span>  auto_init            <span style="color:#ff7b72;font-weight:bold">=</span> var.auto_init
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  has_downloads        = var.has_downloads
-</span></span><span style="display:flex;"><span>  has_issues           = var.has_issues
-</span></span><span style="display:flex;"><span>  has_projects         = var.has_projects
-</span></span><span style="display:flex;"><span>  has_wiki             = var.has_wiki
+</span></span><span style="display:flex;"><span>  has_downloads        <span style="color:#ff7b72;font-weight:bold">=</span> var.has_downloads
+</span></span><span style="display:flex;"><span>  has_issues           <span style="color:#ff7b72;font-weight:bold">=</span> var.has_issues
+</span></span><span style="display:flex;"><span>  has_projects         <span style="color:#ff7b72;font-weight:bold">=</span> var.has_projects
+</span></span><span style="display:flex;"><span>  has_wiki             <span style="color:#ff7b72;font-weight:bold">=</span> var.has_wiki
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  allow_rebase_merge   = var.allow_rebase_merge
-</span></span><span style="display:flex;"><span>  allow_squash_merge   = var.allow_squash_merge
-</span></span><span style="display:flex;"><span>  allow_merge_commit   = var.allow_merge_commit
-</span></span><span style="display:flex;"><span>  allow_auto_merge     = var.allow_auto_merge
-</span></span><span style="display:flex;"><span>  allow_update_branch  = var.allow_update_branch
+</span></span><span style="display:flex;"><span>  allow_rebase_merge   <span style="color:#ff7b72;font-weight:bold">=</span> var.allow_rebase_merge
+</span></span><span style="display:flex;"><span>  allow_squash_merge   <span style="color:#ff7b72;font-weight:bold">=</span> var.allow_squash_merge
+</span></span><span style="display:flex;"><span>  allow_merge_commit   <span style="color:#ff7b72;font-weight:bold">=</span> var.allow_merge_commit
+</span></span><span style="display:flex;"><span>  allow_auto_merge     <span style="color:#ff7b72;font-weight:bold">=</span> var.allow_auto_merge
+</span></span><span style="display:flex;"><span>  allow_update_branch  <span style="color:#ff7b72;font-weight:bold">=</span> var.allow_update_branch
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  squash_merge_commit_title   = var.squash_merge_commit_title
-</span></span><span style="display:flex;"><span>  squash_merge_commit_message = var.squash_merge_commit_message
+</span></span><span style="display:flex;"><span>  squash_merge_commit_title   <span style="color:#ff7b72;font-weight:bold">=</span> var.squash_merge_commit_title
+</span></span><span style="display:flex;"><span>  squash_merge_commit_message <span style="color:#ff7b72;font-weight:bold">=</span> var.squash_merge_commit_message
 </span></span><span style="display:flex;"><span>  
-</span></span><span style="display:flex;"><span>  delete_branch_on_merge = var.delete_branch_on_merge
+</span></span><span style="display:flex;"><span>  delete_branch_on_merge <span style="color:#ff7b72;font-weight:bold">=</span> var.delete_branch_on_merge
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  archive_on_destroy = <span style="color:#79c0ff">true</span>
+</span></span><span style="display:flex;"><span>  archive_on_destroy <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">true</span>
 </span></span><span style="display:flex;"><span>  lifecycle {
-</span></span><span style="display:flex;"><span>    ignore_changes = [
+</span></span><span style="display:flex;"><span>    ignore_changes <span style="color:#ff7b72;font-weight:bold">=</span> [
 </span></span><span style="display:flex;"><span>      allow_squash_merge,
 </span></span><span style="display:flex;"><span>      allow_update_branch,
 </span></span><span style="display:flex;"><span>      delete_branch_on_merge,
@@ -304,7 +304,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#7ee787">version</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">2</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681"></span><span style="color:#7ee787">sources</span>:<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#7ee787">sources</span>:<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span>- <span style="color:#7ee787">name</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#34;raw_trainings_data&#34;</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#7ee787">project</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#7ee787">dataset</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#34;raw_data&#34;</span><span style="color:#6e7681">
@@ -322,7 +322,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">      </span>- <span style="color:#7ee787">name</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#34;table_2&#34;</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">        </span><span style="color:#7ee787">identifier</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#34;table_2&#34;</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">
-</span></span></span><span style="display:flex;"><span><span style="color:#6e7681"></span><span style="color:#7ee787">models</span>:<span style="color:#6e7681">
+</span></span></span><span style="display:flex;"><span><span style="color:#7ee787">models</span>:<span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">  </span>- <span style="color:#7ee787">name</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">raw_trainings_data.source_1</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#7ee787">description</span>:<span style="color:#6e7681"> </span><span style="color:#a5d6ff">&#34;Unprocessed data from source 1.&#34;</span><span style="color:#6e7681">
 </span></span></span><span style="display:flex;"><span><span style="color:#6e7681">    </span><span style="color:#7ee787">columns</span>:<span style="color:#6e7681">
@@ -420,58 +420,58 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#737679" id="hl-7-52"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-52">52</a>
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Dockerfile" data-lang="Dockerfile"><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#a5d6ff"> python:3.11-slim-buster AS builder</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">ARG</span> <span style="color:#79c0ff">POETRY_VERSION</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>.6.1<span style="color:#f85149">
+<pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Dockerfile" data-lang="Dockerfile"><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">python:3.11-slim-buster</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">AS</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">builder</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ARG</span> <span style="color:#79c0ff">POETRY_VERSION</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span>.6.1<span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">ENV</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#8b949e;font-style:italic"># Python doesn&#39;t create .pyc files.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">PYTHONDONTWRITEBYTECODE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\ </span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#8b949e;font-style:italic"># Python prints application output/logs to the terminal.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">PYTHONUNBUFFERED</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#8b949e;font-style:italic"># Python prints tracebacks of error to the terminal.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">PYTHONFAULTHANDLER</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#8b949e;font-style:italic"># Turn off pip&#39;s cache.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">PIP_NO_CACHE_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#8b949e;font-style:italic"># Disable pip&#39;s version check to fasten the build.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">PIP_DISABLE_PIP_VERSION_CHECK</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#8b949e;font-style:italic"># Increase the timeout seconds for slow package downloads.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">PIP_DEFAULT_TIMEOUT</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">100</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#8b949e;font-style:italic"># Poetry will not ask config questions.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">POETRY_NO_INTERACTION</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#8b949e;font-style:italic"># Create Poetry virtualenv which mimics the local virtualenv</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#8b949e;font-style:italic"># and is a caching strategy.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">POETRY_VIRTUALENVS_IN_PROJECT</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#79c0ff">POETRY_VIRTUALENVS_CREATE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#8b949e;font-style:italic"># Specify Poetry&#39;s caching directory.</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    <span style="color:#79c0ff">POETRY_CACHE_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span>/tmp/poetry_cache<span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ENV</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Python doesn&#39;t create .pyc files.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">PYTHONDONTWRITEBYTECODE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\ </span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Python prints application output/logs to the terminal.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">PYTHONUNBUFFERED</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Python prints tracebacks of error to the terminal.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">PYTHONFAULTHANDLER</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Turn off pip&#39;s cache.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">PIP_NO_CACHE_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Disable pip&#39;s version check to fasten the build.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">PIP_DISABLE_PIP_VERSION_CHECK</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Increase the timeout seconds for slow package downloads.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">PIP_DEFAULT_TIMEOUT</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">100</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Poetry will not ask config questions.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">POETRY_NO_INTERACTION</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Create Poetry virtualenv which mimics the local virtualenv</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># and is a caching strategy.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">POETRY_VIRTUALENVS_IN_PROJECT</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">POETRY_VIRTUALENVS_CREATE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">1</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Specify Poetry&#39;s caching directory.</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">POETRY_CACHE_DIR</span><span style="color:#ff7b72;font-weight:bold">=</span>/tmp/poetry_cache<span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">COPY</span> pyproject.toml poetry.lock ./<span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">RUN</span> pip install <span style="color:#79c0ff">poetry</span><span style="color:#ff7b72;font-weight:bold">==</span><span style="color:#a5d6ff">${</span><span style="color:#79c0ff">POETRY_VERSION</span><span style="color:#a5d6ff">}</span> <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\ </span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    poetry install <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\ </span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    rm -rf <span style="color:#79c0ff">$POETRY_CACHE_DIR</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">COPY</span> pyproject.toml poetry.lock ./<span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">RUN</span> pip install <span style="color:#79c0ff">poetry</span><span style="color:#ff7b72;font-weight:bold">==</span><span style="color:#a5d6ff">${</span><span style="color:#79c0ff">POETRY_VERSION</span><span style="color:#a5d6ff">}</span> <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\ </span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    poetry install <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\ </span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    rm -rf <span style="color:#79c0ff">$POETRY_CACHE_DIR</span><span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">FROM</span><span style="color:#a5d6ff"> python:3.11-slim-buster as runtime</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">FROM</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">python:3.11-slim-buster</span><span style="color:#6e7681"> </span><span style="color:#ff7b72">as</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">runtime</span><span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">ENV</span> <span style="color:#79c0ff">VIRTUAL_ENV</span><span style="color:#ff7b72;font-weight:bold">=</span>/.venv <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#79c0ff">PATH</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;/.venv/bin:</span><span style="color:#79c0ff">$PATH</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    <span style="color:#79c0ff">DBT_ENV_SECRET_PAT</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ENV</span> <span style="color:#79c0ff">VIRTUAL_ENV</span><span style="color:#ff7b72;font-weight:bold">=</span>/.venv <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">PATH</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;/.venv/bin:</span><span style="color:#79c0ff">$PATH</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">DBT_ENV_SECRET_PAT</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;&#34;</span><span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">RUN</span> apt-get -y update <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\ </span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span>    apt-get install --no-install-recommends --yes git <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    apt-get clean <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    rm -rf /var/lib/apt/lists/* <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>    useradd -r dbt<span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">RUN</span> apt-get -y update <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\ </span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span>    apt-get install --no-install-recommends --yes git <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    apt-get clean <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    rm -rf /var/lib/apt/lists/* <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>    useradd -r dbt<span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">WORKDIR</span><span style="color:#a5d6ff"> /h2_data_warehouse</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">RUN</span> chown dbt /h2_data_warehouse<span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">WORKDIR</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">/h2_data_warehouse</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">RUN</span> chown dbt /h2_data_warehouse<span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">COPY</span> --from<span style="color:#ff7b72;font-weight:bold">=</span>builder <span style="color:#a5d6ff">${</span><span style="color:#79c0ff">VIRTUAL_ENV</span><span style="color:#a5d6ff">}</span> <span style="color:#a5d6ff">${</span><span style="color:#79c0ff">VIRTUAL_ENV</span><span style="color:#a5d6ff">}</span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">COPY</span> --chown<span style="color:#ff7b72;font-weight:bold">=</span>dbt h2_data_warehouse vault.py /h2_data_warehouse/<span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">COPY</span> --from<span style="color:#ff7b72;font-weight:bold">=</span>builder <span style="color:#a5d6ff">${</span><span style="color:#79c0ff">VIRTUAL_ENV</span><span style="color:#a5d6ff">}</span> <span style="color:#a5d6ff">${</span><span style="color:#79c0ff">VIRTUAL_ENV</span><span style="color:#a5d6ff">}</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">COPY</span> --chown<span style="color:#ff7b72;font-weight:bold">=</span>dbt h2_data_warehouse vault.py /h2_data_warehouse/<span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">USER</span><span style="color:#a5d6ff"> dbt</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">USER</span><span style="color:#6e7681"> </span><span style="color:#a5d6ff">dbt</span><span style="color:#f85149">
 </span></span></span><span style="display:flex;"><span><span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">ENTRYPOINT</span> dbt deps <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> dbt run<span style="color:#f85149">
-</span></span></span><span style="display:flex;"><span><span style="color:#f85149"></span><span style="color:#ff7b72">CMD</span> <span style="color:#a5d6ff">&#34;--select&#34;</span><span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">ENTRYPOINT</span> dbt deps <span style="color:#ff7b72;font-weight:bold">&amp;&amp;</span> dbt run<span style="color:#f85149">
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">CMD</span> <span style="color:#a5d6ff">&#34;--select&#34;</span><span style="color:#f85149">
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>The &lsquo;builder&rsquo; part will create a virtual environment with Poetry and installs all the necessary dependencies. The environment variables seen in the &lsquo;builder&rsquo; part are used to optimise the Poetry virtual environment (see the accompanying comments). A similar thing happens when the <code>rm -rf $POETRY_CACHE_DIR</code> command is run, which will delete the unnecessary cache of the virtual environment.</p>
@@ -538,56 +538,56 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-terraform" data-lang="terraform"><span style="display:flex;"><span>locals {
-</span></span><span style="display:flex;"><span>  gcp_project_apis = [
+</span></span><span style="display:flex;"><span>  gcp_project_apis <span style="color:#ff7b72;font-weight:bold">=</span> [
 </span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;cloudbuild.googleapis.com&#34;</span>,
 </span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;artifactregistry.googleapis.com&#34;</span>,
 </span></span><span style="display:flex;"><span>    <span style="color:#a5d6ff">&#34;iam.googleapis.com&#34;</span>
 </span></span><span style="display:flex;"><span>  ]
 </span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_project&#34;</span> <span style="color:#a5d6ff">&#34;project&#34;</span> {
-</span></span><span style="display:flex;"><span>  name                = var.name
-</span></span><span style="display:flex;"><span>  project_id          = var.project_id
-</span></span><span style="display:flex;"><span>  org_id              = var.org_id
-</span></span><span style="display:flex;"><span>  folder_id           = var.folder_id
-</span></span><span style="display:flex;"><span>  billing_account     = var.billing_account
-</span></span><span style="display:flex;"><span>  deletion_policy     = var.deletion_policy
-</span></span><span style="display:flex;"><span>  labels              = var.labels
-</span></span><span style="display:flex;"><span>  auto_create_network = var.auto_create_network
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_project&#34;</span> <span style="color:#a5d6ff">&#34;project&#34;</span> {
+</span></span><span style="display:flex;"><span>  name                <span style="color:#ff7b72;font-weight:bold">=</span> var.name
+</span></span><span style="display:flex;"><span>  project_id          <span style="color:#ff7b72;font-weight:bold">=</span> var.project_id
+</span></span><span style="display:flex;"><span>  org_id              <span style="color:#ff7b72;font-weight:bold">=</span> var.org_id
+</span></span><span style="display:flex;"><span>  folder_id           <span style="color:#ff7b72;font-weight:bold">=</span> var.folder_id
+</span></span><span style="display:flex;"><span>  billing_account     <span style="color:#ff7b72;font-weight:bold">=</span> var.billing_account
+</span></span><span style="display:flex;"><span>  deletion_policy     <span style="color:#ff7b72;font-weight:bold">=</span> var.deletion_policy
+</span></span><span style="display:flex;"><span>  labels              <span style="color:#ff7b72;font-weight:bold">=</span> var.labels
+</span></span><span style="display:flex;"><span>  auto_create_network <span style="color:#ff7b72;font-weight:bold">=</span> var.auto_create_network
 </span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_project_service&#34;</span> <span style="color:#a5d6ff">&#34;activate_apis&#34;</span> {
-</span></span><span style="display:flex;"><span>  for_each                   = toset(local.gcp_project_apis)
-</span></span><span style="display:flex;"><span>  project                    = google_project.project.project_id
-</span></span><span style="display:flex;"><span>  service                    = each.value
-</span></span><span style="display:flex;"><span>  disable_on_destroy         = <span style="color:#79c0ff">false</span>
-</span></span><span style="display:flex;"><span>  disable_dependent_services = <span style="color:#79c0ff">false</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_project_service&#34;</span> <span style="color:#a5d6ff">&#34;activate_apis&#34;</span> {
+</span></span><span style="display:flex;"><span>  for_each                   <span style="color:#ff7b72;font-weight:bold">=</span> toset(local.gcp_project_apis)
+</span></span><span style="display:flex;"><span>  project                    <span style="color:#ff7b72;font-weight:bold">=</span> google_project.project.project_id
+</span></span><span style="display:flex;"><span>  service                    <span style="color:#ff7b72;font-weight:bold">=</span> each.value
+</span></span><span style="display:flex;"><span>  disable_on_destroy         <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">false</span>
+</span></span><span style="display:flex;"><span>  disable_dependent_services <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">false</span>
 </span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_service_account&#34;</span> <span style="color:#a5d6ff">&#34;dbt_image_builder&#34;</span> {
-</span></span><span style="display:flex;"><span>  project     = google_project.project.project_id
-</span></span><span style="display:flex;"><span>  account_id  = <span style="color:#a5d6ff">&#34;dbt-image-builder&#34;</span>
-</span></span><span style="display:flex;"><span>  description = <span style="color:#a5d6ff">&#34;Service account to build the DBT image within the Cloud Build CI/CD&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_service_account&#34;</span> <span style="color:#a5d6ff">&#34;dbt_image_builder&#34;</span> {
+</span></span><span style="display:flex;"><span>  project     <span style="color:#ff7b72;font-weight:bold">=</span> google_project.project.project_id
+</span></span><span style="display:flex;"><span>  account_id  <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;dbt-image-builder&#34;</span>
+</span></span><span style="display:flex;"><span>  description <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Service account to build the DBT image within the Cloud Build CI/CD&#34;</span>
 </span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_project_iam_policy&#34;</span> <span style="color:#a5d6ff">&#34;project_policy&#34;</span> {
-</span></span><span style="display:flex;"><span>  policy_data = jsonencode({
-</span></span><span style="display:flex;"><span>    bindings = concat(var.global_project_iam_members, [
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_project_iam_policy&#34;</span> <span style="color:#a5d6ff">&#34;project_policy&#34;</span> {
+</span></span><span style="display:flex;"><span>  policy_data <span style="color:#ff7b72;font-weight:bold">=</span> jsonencode({
+</span></span><span style="display:flex;"><span>    bindings <span style="color:#ff7b72;font-weight:bold">=</span> concat(var.global_project_iam_members, [
 </span></span><span style="display:flex;"><span>      {
-</span></span><span style="display:flex;"><span>        members = [<span style="color:#a5d6ff">&#34;serviceAccount:</span><span style="color:#a5d6ff">${</span>google_service_account.dbt_image_builder.email<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>]
-</span></span><span style="display:flex;"><span>        role    = <span style="color:#a5d6ff">&#34;roles/artifactregistry.writer&#34;</span>
+</span></span><span style="display:flex;"><span>        members <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;serviceAccount:</span><span style="color:#a5d6ff">${</span>google_service_account.dbt_image_builder.email<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>]
+</span></span><span style="display:flex;"><span>        role    <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;roles/artifactregistry.writer&#34;</span>
 </span></span><span style="display:flex;"><span>      },
 </span></span><span style="display:flex;"><span>      {
-</span></span><span style="display:flex;"><span>        members = [<span style="color:#a5d6ff">&#34;serviceAccount:</span><span style="color:#a5d6ff">${</span>google_service_account.dbt_image_builder.email<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>]
-</span></span><span style="display:flex;"><span>        role    = <span style="color:#a5d6ff">&#34;roles/cloudbuild.builds.builder&#34;</span>
+</span></span><span style="display:flex;"><span>        members <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;serviceAccount:</span><span style="color:#a5d6ff">${</span>google_service_account.dbt_image_builder.email<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>]
+</span></span><span style="display:flex;"><span>        role    <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;roles/cloudbuild.builds.builder&#34;</span>
 </span></span><span style="display:flex;"><span>      },
 </span></span><span style="display:flex;"><span>      {
-</span></span><span style="display:flex;"><span>        members = [<span style="color:#a5d6ff">&#34;serviceAccount:</span><span style="color:#a5d6ff">${</span>google_service_account.dbt_image_builder.email<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>]
-</span></span><span style="display:flex;"><span>        role    = <span style="color:#a5d6ff">&#34;roles/logging.logWriter&#34;</span>
+</span></span><span style="display:flex;"><span>        members <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#34;serviceAccount:</span><span style="color:#a5d6ff">${</span>google_service_account.dbt_image_builder.email<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>]
+</span></span><span style="display:flex;"><span>        role    <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;roles/logging.logWriter&#34;</span>
 </span></span><span style="display:flex;"><span>      }
 </span></span><span style="display:flex;"><span>    ])
 </span></span><span style="display:flex;"><span>  })
-</span></span><span style="display:flex;"><span>  project = google_project.project.project_id
+</span></span><span style="display:flex;"><span>  project <span style="color:#ff7b72;font-weight:bold">=</span> google_project.project.project_id
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></td></tr></table>
 </div>
@@ -644,33 +644,33 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-terraform" data-lang="terraform"><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_artifact_registry_repository&#34;</span> <span style="color:#a5d6ff">&#34;dbt_job_image_repository&#34;</span> {
-</span></span><span style="display:flex;"><span>  project       = google_project.project.project_id
-</span></span><span style="display:flex;"><span>  location      = var.gcp_region
-</span></span><span style="display:flex;"><span>  repository_id = <span style="color:#a5d6ff">&#34;dbt-job-image-repository&#34;</span>
-</span></span><span style="display:flex;"><span>  description   = <span style="color:#a5d6ff">&#34;Repository for storing the Data Build Tool (dbt) job images&#34;</span>
-</span></span><span style="display:flex;"><span>  format        = <span style="color:#a5d6ff">&#34;DOCKER&#34;</span>
+</span></span><span style="display:flex;"><span>  project       <span style="color:#ff7b72;font-weight:bold">=</span> google_project.project.project_id
+</span></span><span style="display:flex;"><span>  location      <span style="color:#ff7b72;font-weight:bold">=</span> var.gcp_region
+</span></span><span style="display:flex;"><span>  repository_id <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;dbt-job-image-repository&#34;</span>
+</span></span><span style="display:flex;"><span>  description   <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Repository for storing the Data Build Tool (dbt) job images&#34;</span>
+</span></span><span style="display:flex;"><span>  format        <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;DOCKER&#34;</span>
 </span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_cloudbuild_trigger&#34;</span> <span style="color:#a5d6ff">&#34;dbt_job_image_builder&#34;</span> {
-</span></span><span style="display:flex;"><span>  name        = <span style="color:#a5d6ff">&#34;build-and-store-dbt-job-image&#34;</span>
-</span></span><span style="display:flex;"><span>  description = <span style="color:#a5d6ff">&#34;Building the DBT docker image used in cloud run jobs&#34;</span>
-</span></span><span style="display:flex;"><span>  project     = google_project.project.project_id
-</span></span><span style="display:flex;"><span>  location    = var.gcp_region<span style="color:#8b949e;font-style:italic">
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_cloudbuild_trigger&#34;</span> <span style="color:#a5d6ff">&#34;dbt_job_image_builder&#34;</span> {
+</span></span><span style="display:flex;"><span>  name        <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;build-and-store-dbt-job-image&#34;</span>
+</span></span><span style="display:flex;"><span>  description <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Building the DBT docker image used in cloud run jobs&#34;</span>
+</span></span><span style="display:flex;"><span>  project     <span style="color:#ff7b72;font-weight:bold">=</span> google_project.project.project_id
+</span></span><span style="display:flex;"><span>  location    <span style="color:#ff7b72;font-weight:bold">=</span> var.gcp_region<span style="color:#8b949e;font-style:italic">
 </span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">
 </span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">  # The repository is manually connected to the GCP project in the GCP Console UI due to a authentication limitation.
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"></span>  github {
-</span></span><span style="display:flex;"><span>    owner = <span style="color:#a5d6ff">&#34;hunt_&amp;_hackett&#34;</span>
-</span></span><span style="display:flex;"><span>    name  = <span style="color:#a5d6ff">&#34;data-warehouse-dbt&#34;</span>
+</span></span></span><span style="display:flex;"><span>  github {
+</span></span><span style="display:flex;"><span>    owner <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;hunt_&amp;_hackett&#34;</span>
+</span></span><span style="display:flex;"><span>    name  <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;data-warehouse-dbt&#34;</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    push {
-</span></span><span style="display:flex;"><span>      branch = <span style="color:#a5d6ff">&#34;^main$&#34;</span>
+</span></span><span style="display:flex;"><span>      branch <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;^main</span><span style="color:#f85149">$</span><span style="color:#a5d6ff">&#34;</span>
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  build {
 </span></span><span style="display:flex;"><span>    step {
-</span></span><span style="display:flex;"><span>      name = <span style="color:#a5d6ff">&#34;gcr.io/cloud-builders/docker&#34;</span>
-</span></span><span style="display:flex;"><span>      args = [
+</span></span><span style="display:flex;"><span>      name <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;gcr.io/cloud-builders/docker&#34;</span>
+</span></span><span style="display:flex;"><span>      args <span style="color:#ff7b72;font-weight:bold">=</span> [
 </span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;build&#34;</span>,
 </span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;-t&#34;</span>,
 </span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">${</span>var.gcp_region<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">-docker.pkg.dev/</span><span style="color:#a5d6ff">${</span>google_project.project.project_id<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">/</span><span style="color:#a5d6ff">${</span>google_artifact_registry_repository.dbt_job_image_repository.name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">/data_build_tool_job:latest&#34;</span>,
@@ -678,15 +678,15 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></span><span style="display:flex;"><span>      ]
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    images = [
+</span></span><span style="display:flex;"><span>    images <span style="color:#ff7b72;font-weight:bold">=</span> [
 </span></span><span style="display:flex;"><span>      <span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">${</span>var.gcp_region<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">-docker.pkg.dev/</span><span style="color:#a5d6ff">${</span>google_project.project.project_id<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">/</span><span style="color:#a5d6ff">${</span>google_artifact_registry_repository.dbt_job_image_repository.name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">/data_build_tool_job:latest&#34;</span>
 </span></span><span style="display:flex;"><span>    ]
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  service_account = google_service_account.dbt_image_builder.id
+</span></span><span style="display:flex;"><span>  service_account <span style="color:#ff7b72;font-weight:bold">=</span> google_service_account.dbt_image_builder.id
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  trigger_template {
-</span></span><span style="display:flex;"><span>    branch_name = <span style="color:#a5d6ff">&#34;main&#34;</span>
+</span></span><span style="display:flex;"><span>    branch_name <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;main&#34;</span>
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></td></tr></table>
@@ -706,7 +706,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-terraform" data-lang="terraform"><span style="display:flex;"><span>locals {
-</span></span><span style="display:flex;"><span>    cloud_run_job_environment_variables = {
+</span></span><span style="display:flex;"><span>    cloud_run_job_environment_variables <span style="color:#ff7b72;font-weight:bold">=</span> {
 </span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;GITHUB_USERNAME&#34;</span> <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;data-build-tool&#34;</span>
 </span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;GCP_PROJECT_ID&#34;</span> <span style="color:#ff7b72;font-weight:bold">=</span> var.google_project.id
 </span></span><span style="display:flex;"><span>        <span style="color:#a5d6ff">&#34;DBT_REVISION&#34;</span> <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;0.2.0&#34;</span>
@@ -740,21 +740,21 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-terraform" data-lang="terraform"><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_service_account&#34;</span> <span style="color:#a5d6ff">&#34;cloud_run_job_runtime_service_account&#34;</span> {
-</span></span><span style="display:flex;"><span>  project     = var.google_project.id
-</span></span><span style="display:flex;"><span>  account_id  = replace(<span style="color:#a5d6ff">&#34;dbt-job-</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>, <span style="color:#a5d6ff">&#34;_&#34;</span>, <span style="color:#a5d6ff">&#34;-&#34;</span>)
-</span></span><span style="display:flex;"><span>  description = <span style="color:#a5d6ff">&#34;Service account to be used for Cloud Scheduler to invoke Cloud Run Jobs&#39;</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#39;&#34;</span>
+</span></span><span style="display:flex;"><span>  project     <span style="color:#ff7b72;font-weight:bold">=</span> var.google_project.id
+</span></span><span style="display:flex;"><span>  account_id  <span style="color:#ff7b72;font-weight:bold">=</span> replace(<span style="color:#a5d6ff">&#34;dbt-job-</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>, <span style="color:#a5d6ff">&#34;_&#34;</span>, <span style="color:#a5d6ff">&#34;-&#34;</span>)
+</span></span><span style="display:flex;"><span>  description <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Service account to be used for Cloud Scheduler to invoke Cloud Run Jobs&#39;</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#39;&#34;</span>
 </span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_service_account&#34;</span> <span style="color:#a5d6ff">&#34;cloud_run_job_invoker_service_account&#34;</span> {
-</span></span><span style="display:flex;"><span>  project     = var.google_project.id
-</span></span><span style="display:flex;"><span>  account_id  = replace(<span style="color:#a5d6ff">&#34;dbt-invoke-</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>, <span style="color:#a5d6ff">&#34;_&#34;</span>, <span style="color:#a5d6ff">&#34;-&#34;</span>)
-</span></span><span style="display:flex;"><span>  description = <span style="color:#a5d6ff">&#34;Service account to be used for Cloud Scheduler to invoke Cloud Run Jobs&#39;</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#39;&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_service_account&#34;</span> <span style="color:#a5d6ff">&#34;cloud_run_job_invoker_service_account&#34;</span> {
+</span></span><span style="display:flex;"><span>  project     <span style="color:#ff7b72;font-weight:bold">=</span> var.google_project.id
+</span></span><span style="display:flex;"><span>  account_id  <span style="color:#ff7b72;font-weight:bold">=</span> replace(<span style="color:#a5d6ff">&#34;dbt-invoke-</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>, <span style="color:#a5d6ff">&#34;_&#34;</span>, <span style="color:#a5d6ff">&#34;-&#34;</span>)
+</span></span><span style="display:flex;"><span>  description <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Service account to be used for Cloud Scheduler to invoke Cloud Run Jobs&#39;</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#39;&#34;</span>
 </span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">data</span> <span style="color:#a5d6ff">&#34;google_iam_policy&#34;</span> <span style="color:#a5d6ff">&#34;cloud_scheduler_job_invoker&#34;</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">data</span> <span style="color:#a5d6ff">&#34;google_iam_policy&#34;</span> <span style="color:#a5d6ff">&#34;cloud_scheduler_job_invoker&#34;</span> {
 </span></span><span style="display:flex;"><span>  binding {
-</span></span><span style="display:flex;"><span>    role    = <span style="color:#a5d6ff">&#34;roles/run.invoker&#34;</span>
-</span></span><span style="display:flex;"><span>    members = [
+</span></span><span style="display:flex;"><span>    role    <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;roles/run.invoker&#34;</span>
+</span></span><span style="display:flex;"><span>    members <span style="color:#ff7b72;font-weight:bold">=</span> [
 </span></span><span style="display:flex;"><span>      <span style="color:#a5d6ff">&#34;serviceAccount:</span><span style="color:#a5d6ff">${</span>google_service_account.cloud_run_job_invoker_service_account.email<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
 </span></span><span style="display:flex;"><span>    ]
 </span></span><span style="display:flex;"><span>  }
@@ -798,24 +798,24 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-terraform" data-lang="terraform"><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_cloud_run_v2_job&#34;</span> <span style="color:#a5d6ff">&#34;cloud_run_job&#34;</span> {
-</span></span><span style="display:flex;"><span>  name     = replace(var.cloud_run_job_name, <span style="color:#a5d6ff">&#34;_&#34;</span>, <span style="color:#a5d6ff">&#34;-&#34;</span>)
-</span></span><span style="display:flex;"><span>  project  = var.google_project.id
-</span></span><span style="display:flex;"><span>  location = var.gcp_region
+</span></span><span style="display:flex;"><span>  name     <span style="color:#ff7b72;font-weight:bold">=</span> replace(var.cloud_run_job_name, <span style="color:#a5d6ff">&#34;_&#34;</span>, <span style="color:#a5d6ff">&#34;-&#34;</span>)
+</span></span><span style="display:flex;"><span>  project  <span style="color:#ff7b72;font-weight:bold">=</span> var.google_project.id
+</span></span><span style="display:flex;"><span>  location <span style="color:#ff7b72;font-weight:bold">=</span> var.gcp_region
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  template {
 </span></span><span style="display:flex;"><span>    template {
-</span></span><span style="display:flex;"><span>      service_account = google_service_account.cloud_run_job_runtime_service_account.email
+</span></span><span style="display:flex;"><span>      service_account <span style="color:#ff7b72;font-weight:bold">=</span> google_service_account.cloud_run_job_runtime_service_account.email
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>      containers {
-</span></span><span style="display:flex;"><span>        image = <span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_image_url<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">:latest&#34;</span>
-</span></span><span style="display:flex;"><span>        args  = [var.dbt_model_name]
+</span></span><span style="display:flex;"><span>        image <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">${</span>var.cloud_run_job_image_url<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">:latest&#34;</span>
+</span></span><span style="display:flex;"><span>        args  <span style="color:#ff7b72;font-weight:bold">=</span> [var.dbt_model_name]
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>        dynamic <span style="color:#a5d6ff">&#34;env&#34;</span> {
-</span></span><span style="display:flex;"><span>          for_each = local.cloud_run_job_environment_variables
+</span></span><span style="display:flex;"><span>          for_each <span style="color:#ff7b72;font-weight:bold">=</span> local.cloud_run_job_environment_variables
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>          content {
-</span></span><span style="display:flex;"><span>            name  = env.key
-</span></span><span style="display:flex;"><span>            value = env.value
+</span></span><span style="display:flex;"><span>            name  <span style="color:#ff7b72;font-weight:bold">=</span> env.key
+</span></span><span style="display:flex;"><span>            value <span style="color:#ff7b72;font-weight:bold">=</span> env.value
 </span></span><span style="display:flex;"><span>          }
 </span></span><span style="display:flex;"><span>        }
 </span></span><span style="display:flex;"><span>      }
@@ -823,7 +823,7 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  lifecycle {
-</span></span><span style="display:flex;"><span>    ignore_changes = [
+</span></span><span style="display:flex;"><span>    ignore_changes <span style="color:#ff7b72;font-weight:bold">=</span> [
 </span></span><span style="display:flex;"><span>      launch_stage,
 </span></span><span style="display:flex;"><span>    ]
 </span></span><span style="display:flex;"><span>  }
@@ -874,41 +874,41 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-terraform" data-lang="terraform"><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_cloud_run_v2_job_iam_policy&#34;</span> <span style="color:#a5d6ff">&#34;cloud_run_job_policy&#34;</span> {
-</span></span><span style="display:flex;"><span>  project     = google_cloud_run_v2_job.cloud_run_job.project
-</span></span><span style="display:flex;"><span>  location    = google_cloud_run_v2_job.cloud_run_job.location
-</span></span><span style="display:flex;"><span>  name        = google_cloud_run_v2_job.cloud_run_job.name
-</span></span><span style="display:flex;"><span>  policy_data = data.google_iam_policy.cloud_scheduler_job_invoker.policy_data
+</span></span><span style="display:flex;"><span>  project     <span style="color:#ff7b72;font-weight:bold">=</span> google_cloud_run_v2_job.cloud_run_job.project
+</span></span><span style="display:flex;"><span>  location    <span style="color:#ff7b72;font-weight:bold">=</span> google_cloud_run_v2_job.cloud_run_job.location
+</span></span><span style="display:flex;"><span>  name        <span style="color:#ff7b72;font-weight:bold">=</span> google_cloud_run_v2_job.cloud_run_job.name
+</span></span><span style="display:flex;"><span>  policy_data <span style="color:#ff7b72;font-weight:bold">=</span> data.google_iam_policy.cloud_scheduler_job_invoker.policy_data
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>locals {
-</span></span><span style="display:flex;"><span>  cloud_run_job_uri = <span style="color:#a5d6ff">&#34;https://</span><span style="color:#a5d6ff">${</span>google_cloud_run_v2_job.cloud_run_job.location<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/</span><span style="color:#a5d6ff">${</span>var.google_project.number<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">/jobs/</span><span style="color:#a5d6ff">${</span>google_cloud_run_v2_job.cloud_run_job.name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">:run&#34;</span>
+</span></span><span style="display:flex;"><span>  cloud_run_job_uri <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;https://</span><span style="color:#a5d6ff">${</span>google_cloud_run_v2_job.cloud_run_job.location<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/</span><span style="color:#a5d6ff">${</span>var.google_project.number<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">/jobs/</span><span style="color:#a5d6ff">${</span>google_cloud_run_v2_job.cloud_run_job.name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">:run&#34;</span>
 </span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">
-</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_cloud_scheduler_job&#34;</span> <span style="color:#a5d6ff">&#34;cloud_scheduler_job&#34;</span> {
-</span></span><span style="display:flex;"><span>  name        = var.cloud_run_job_name
-</span></span><span style="display:flex;"><span>  project     = var.google_project.id
-</span></span><span style="display:flex;"><span>  schedule    = var.schedule
-</span></span><span style="display:flex;"><span>  region      = coalesce(var.scheduler_region, var.gcp_region)
-</span></span><span style="display:flex;"><span>  description = <span style="color:#a5d6ff">&#34;trigger </span><span style="color:#a5d6ff">${</span>google_cloud_run_v2_job.cloud_run_job.name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
-</span></span><span style="display:flex;"><span>  paused      = var.scheduler_is_paused
-</span></span><span style="display:flex;"><span>  time_zone   = var.scheduler_time_zone
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">resource</span> <span style="color:#a5d6ff">&#34;google_cloud_scheduler_job&#34;</span> <span style="color:#a5d6ff">&#34;cloud_scheduler_job&#34;</span> {
+</span></span><span style="display:flex;"><span>  name        <span style="color:#ff7b72;font-weight:bold">=</span> var.cloud_run_job_name
+</span></span><span style="display:flex;"><span>  project     <span style="color:#ff7b72;font-weight:bold">=</span> var.google_project.id
+</span></span><span style="display:flex;"><span>  schedule    <span style="color:#ff7b72;font-weight:bold">=</span> var.schedule
+</span></span><span style="display:flex;"><span>  region      <span style="color:#ff7b72;font-weight:bold">=</span> coalesce(var.scheduler_region, var.gcp_region)
+</span></span><span style="display:flex;"><span>  description <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;trigger </span><span style="color:#a5d6ff">${</span>google_cloud_run_v2_job.cloud_run_job.name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex;"><span>  paused      <span style="color:#ff7b72;font-weight:bold">=</span> var.scheduler_is_paused
+</span></span><span style="display:flex;"><span>  time_zone   <span style="color:#ff7b72;font-weight:bold">=</span> var.scheduler_time_zone
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  retry_config {
-</span></span><span style="display:flex;"><span>    retry_count = var.scheduler_number_of_retries
+</span></span><span style="display:flex;"><span>    retry_count <span style="color:#ff7b72;font-weight:bold">=</span> var.scheduler_number_of_retries
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  http_target {
-</span></span><span style="display:flex;"><span>    http_method = <span style="color:#a5d6ff">&#34;POST&#34;</span>
-</span></span><span style="display:flex;"><span>    uri         = local.cloud_run_job_uri
+</span></span><span style="display:flex;"><span>    http_method <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;POST&#34;</span>
+</span></span><span style="display:flex;"><span>    uri         <span style="color:#ff7b72;font-weight:bold">=</span> local.cloud_run_job_uri
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    oauth_token {
-</span></span><span style="display:flex;"><span>      service_account_email = google_service_account.cloud_run_job_invoker_service_account.email
+</span></span><span style="display:flex;"><span>      service_account_email <span style="color:#ff7b72;font-weight:bold">=</span> google_service_account.cloud_run_job_invoker_service_account.email
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  depends_on = [
+</span></span><span style="display:flex;"><span>  depends_on <span style="color:#ff7b72;font-weight:bold">=</span> [
 </span></span><span style="display:flex;"><span>    google_cloud_run_v2_job_iam_policy.cloud_run_job_policy,<span style="color:#8b949e;font-style:italic"> # makes sure the service account can actually invoke the cloud run job
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"></span>  ]
+</span></span></span><span style="display:flex;"><span>  ]
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></td></tr></table>
 </div>
@@ -962,21 +962,21 @@ c. The dbt job will specifically select the to-be run SQL model from an environm
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-terraform" data-lang="terraform"><span style="display:flex;"><span><span style="color:#ff7b72">module</span> <span style="color:#a5d6ff">&#34;cloud_run_job&#34;</span> {
-</span></span><span style="display:flex;"><span>  source = <span style="color:#a5d6ff">&#34;../dbt_cloud_run_job&#34;</span>
-</span></span><span style="display:flex;"><span>  for_each = var.data<span style="color:#f85149">_</span>build_tool_jobs
-</span></span><span style="display:flex;"><span>  cloud_run_job_name = each.key
-</span></span><span style="display:flex;"><span>  dbt_model_name = each.value.dbt_model_name
-</span></span><span style="display:flex;"><span>  google_project = {
-</span></span><span style="display:flex;"><span>    id = module.google_project.gcp_project_id
-</span></span><span style="display:flex;"><span>    number = module.google_project.gcp_project_number
+</span></span><span style="display:flex;"><span>  source <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;../dbt_cloud_run_job&#34;</span>
+</span></span><span style="display:flex;"><span>  for_each <span style="color:#ff7b72;font-weight:bold">=</span> var.data_build_tool_jobs
+</span></span><span style="display:flex;"><span>  cloud_run_job_name <span style="color:#ff7b72;font-weight:bold">=</span> each.key
+</span></span><span style="display:flex;"><span>  dbt_model_name <span style="color:#ff7b72;font-weight:bold">=</span> each.value.dbt_model_name
+</span></span><span style="display:flex;"><span>  google_project <span style="color:#ff7b72;font-weight:bold">=</span> {
+</span></span><span style="display:flex;"><span>    id <span style="color:#ff7b72;font-weight:bold">=</span> module.google_project.gcp_project_id
+</span></span><span style="display:flex;"><span>    number <span style="color:#ff7b72;font-weight:bold">=</span> module.google_project.gcp_project_number
 </span></span><span style="display:flex;"><span>  }
-</span></span><span style="display:flex;"><span>  gcp_region = var.gcp_region
-</span></span><span style="display:flex;"><span>  cloud_run_job_image_url = var.dbt_docker_image_url
-</span></span><span style="display:flex;"><span>  schedule = each.value.schedule
-</span></span><span style="display:flex;"><span>  scheduler_region = <span style="color:#a5d6ff">&#34;europe-west1&#34;</span>
-</span></span><span style="display:flex;"><span>  vault_mount = var.vault_mount
-</span></span><span style="display:flex;"><span>  vault_parameters = var.vault_parameters
-</span></span><span style="display:flex;"><span>  vault_secret_key = <span style="color:#a5d6ff">&#34;personal_access_token&#34;</span>
+</span></span><span style="display:flex;"><span>  gcp_region <span style="color:#ff7b72;font-weight:bold">=</span> var.gcp_region
+</span></span><span style="display:flex;"><span>  cloud_run_job_image_url <span style="color:#ff7b72;font-weight:bold">=</span> var.dbt_docker_image_url
+</span></span><span style="display:flex;"><span>  schedule <span style="color:#ff7b72;font-weight:bold">=</span> each.value.schedule
+</span></span><span style="display:flex;"><span>  scheduler_region <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;europe-west1&#34;</span>
+</span></span><span style="display:flex;"><span>  vault_mount <span style="color:#ff7b72;font-weight:bold">=</span> var.vault_mount
+</span></span><span style="display:flex;"><span>  vault_parameters <span style="color:#ff7b72;font-weight:bold">=</span> var.vault_parameters
+</span></span><span style="display:flex;"><span>  vault_secret_key <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;personal_access_token&#34;</span>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></td></tr></table>
 </div>
