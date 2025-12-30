@@ -1,6 +1,6 @@
 <head>
     <script>
-        (function() {
+        (function () {
             var d = document.documentElement;
             var t = localStorage.getItem('theme') ||
                 (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -14,10 +14,12 @@
     <!-- Security Headers -->
     {{ if hugo.IsServer }}
     <!-- Development CSP - allows livereload WebSocket -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' ws://localhost:* wss://localhost:*; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' ws://localhost:* wss://localhost:*; base-uri 'self'; form-action 'self';">
     {{ else }}
     <!-- Production CSP -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';">
     {{ end }}
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -26,17 +28,18 @@
     <meta name="robots" content="index, follow">
     <meta name="author" content="Cas Obdam">
     <meta name="description" content="{{ .Description | default .Site.Params.description }}">
-    <meta name="keywords" content="{{ with .Params.tags }}{{ delimit . ", "}}{{ end }}">
+    <meta name="keywords" content="{{ with .Params.tags }}{{ delimit . " , "}}{{ end }}">
+    <meta name="fediverse:creator" content="@obdam@mstdn.social">
     <meta property="og:title" content="{{ .Title }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ .Permalink }}">
     {{- $image := "" -}}
     {{- with .Params.image -}}
-        {{- with $.Resources.Get . -}}
-            {{- $image = .Permalink -}}
-        {{- else -}}
-            {{- $image = . | absURL -}}
-        {{- end -}}
+    {{- with $.Resources.Get . -}}
+    {{- $image = .Permalink -}}
+    {{- else -}}
+    {{- $image = . | absURL -}}
+    {{- end -}}
     {{- end -}}
     <meta property="og:image" content="{{ $image }}">
     <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
@@ -50,7 +53,7 @@
     <link rel="canonical" href="{{ . }}">
     {{ else }}
     <link rel="canonical" href="{{ .Permalink }}">{{ end }}
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "/sitemap.xml" | absURL }}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ " /sitemap.xml" | absURL }}">
 
     <!-- Font preloading - preload both fonts to avoid critical chain delays -->
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
@@ -61,7 +64,13 @@
     {{ $layout := resources.Get "css/layout.css" }}
     {{ $components := resources.Get "css/components.css" }}
     {{ $css := slice $base $layout $components | resources.Concat "css/main.css" | minify }}
-    <style>{{ $css.Content | safeCSS }}</style>
+    <style>
+        {
+                {
+                $css.Content | safeCSS
+            }
+        }
+    </style>
 
     <link rel="icon" sizes="16x16" href="/favicon/favicon-16x16.png" type="image/png">
     <link rel="icon" sizes="32x32" href="/favicon/favicon-32x32.png" type="image/png">
