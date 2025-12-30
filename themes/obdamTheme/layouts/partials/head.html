@@ -35,11 +35,11 @@
     <meta property="og:url" content="{{ .Permalink }}">
     {{- $image := "" -}}
     {{- with .Params.image -}}
-        {{- with $.Resources.Get . -}}
-            {{- $image = .Permalink -}}
-        {{- else -}}
-            {{- $image = . | absURL -}}
-        {{- end -}}
+    {{- with $.Resources.Get . -}}
+    {{- $image = .Permalink -}}
+    {{- else -}}
+    {{- $image = . | absURL -}}
+    {{- end -}}
     {{- end -}}
     <meta property="og:image" content="{{ $image }}">
     <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
@@ -64,13 +64,7 @@
     {{ $layout := resources.Get "css/layout.css" }}
     {{ $components := resources.Get "css/components.css" }}
     {{ $css := slice $base $layout $components | resources.Concat "css/main.css" | minify }}
-    <style>
-        {
-                {
-                $css.Content | safeCSS
-            }
-        }
-    </style>
+    <style>{{ $css.Content | safeCSS }}</style>
 
     <link rel="icon" sizes="16x16" href="/favicon/favicon-16x16.png" type="image/png">
     <link rel="icon" sizes="32x32" href="/favicon/favicon-32x32.png" type="image/png">
