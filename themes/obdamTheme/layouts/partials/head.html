@@ -35,11 +35,11 @@
     <meta property="og:url" content="{{ .Permalink }}">
     {{- $image := "" -}}
     {{- with .Params.image -}}
-    {{- with $.Resources.Get . -}}
-    {{- $image = .Permalink -}}
-    {{- else -}}
-    {{- $image = . | absURL -}}
-    {{- end -}}
+        {{- with $.Resources.Get . -}}
+            {{- $image = .Permalink -}}
+        {{- else -}}
+            {{- $image = . | absURL -}}
+        {{- end -}}
     {{- end -}}
     <meta property="og:image" content="{{ $image }}">
     <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
