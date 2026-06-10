@@ -84,7 +84,7 @@ The theme uses CSS custom properties with:
 - Inline script in `<head>` detects OS preference or saved preference before CSS loads
 - Manual theme switching via checkbox toggle with inline SVG icons (moon/sun)
 - Refined transitions using custom cubic-bezier easing (`--transition-fast`, `--transition-normal`, `--transition-slow`)
-- Single primary accent: `--primary-color` (#2c29cc) with a light ramp (`--primary-color-light`) and a dark-mode ramp (`--link-color` #7a85f5) for contrast on dark backgrounds
+- Single primary accent: `--primary-color` (#2c29cc), consumed everywhere through the theme-aware `--accent-color`/`--accent-color-light` tokens (dark mode swaps in a lighter ramp, #7a85f5/#9aa3f8, for contrast)
 - Dark mode uses softer greys (`--grey-darker`: #1a1a1a, `--grey-dark`: #252525)
 - Custom fonts: Inter (main), Noto Sans Mono (headings/mono)
 - Responsive design with max-width: 40rem, centered layout

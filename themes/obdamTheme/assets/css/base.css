@@ -18,7 +18,7 @@
 
 /* Focus states - ensure visible focus indicators */
 :focus-visible {
-    outline: 2px solid var(--primary-color);
+    outline: 2px solid var(--accent-color);
     outline-offset: 2px;
 }
 
@@ -97,28 +97,38 @@
     /* Basic colours */
     --black: #000000;
     --black-charcoal: #1d1d1d;
-    --grey-dark: #252525;
     --grey-darker: #1a1a1a;
+    --grey-dark: #252525;
+    --grey-light: #a3a3a3;
+    /* Soft off-white: less glare than pure white on dark backgrounds, and it
+       counters perceived text weight by colour instead of font-weight, so
+       glyph widths stay identical and text never reflows on theme switch. */
+    --off-white: #e8e8e8;
     --white: #ffffff;
     --broken-white: #F2F3F4;
     --dark-grey: rgba(110, 105, 105, 0.6);
 
     /* Colour palette */
+    /* Brand colour: constant across themes (e.g. the tag-pill hover fill) */
     --primary-color: #2c29cc;
-    --primary-color-light: #5754d9;
     --primary-color-alpha: rgba(44, 41, 204, 0.2);
-    --link-color: var(--primary-color);
-    --link-hover-color: var(--primary-color-light);
+    /* Brighter brand ramp: WCAG AA on dark backgrounds */
+    --primary-color-bright: #7a85f5;
+    --primary-color-brighter: #9aa3f8;
+    /* Theme-aware accent: every accent-coloured element (links, logo, active
+       nav, card titles, icons, focus rings) uses these two tokens, so both
+       themes stay consistent. Dark mode swaps in the brighter ramp. */
+    --accent-color: var(--primary-color);
+    --accent-color-light: #5754d9;
     /* Muted text: meets WCAG AA 4.5:1 on both theme backgrounds */
     --text-muted: #5c5c5c;
-
-    /* Card accents */
-    --card-title-color: var(--primary-color);
     --card-hover-border: rgba(44, 41, 204, 0.45);
+    --card-hover-border-dark: rgba(122, 133, 245, 0.55);
     --color-accent-1: #345660;
     --color-accent-2: #CB7417;
     --color-accent-3: #91072a;
     --shadow-color: rgba(0, 0, 0, 0.1);
+    --shadow-color-inverted: rgba(255, 255, 255, 0.1);
 
     /* Border colors */
     --border-color: rgba(128, 128, 128, 0.2);
@@ -132,25 +142,13 @@
     --transition-normal: 0.28s var(--ease-out);
     --transition-slow: 0.45s var(--ease-in-out);
 
-    /* Light theme */
-    --light-theme-text: var(--black);
-    --light-theme-background: var(--broken-white);
-    --light-theme-background-secondary: var(--white);
-    --light-theme-shadow: var(--shadow-color);
-
-    /* Dark theme. Text is soft off-white: less glare than pure white, and it
-       solves perceived weight by colour instead of font-weight, so glyph
-       widths stay identical and text never reflows on theme switch. */
-    --dark-theme-text: #e8e8e8;
-    --dark-theme-background: var(--grey-darker);
-    --dark-theme-background-secondary: var(--grey-dark);
-    --dark-theme-shadow: rgba(255, 255, 255, 0.1);
-
-    /* Style defaults */
-    --text-color: var(--light-theme-text);
-    --background-color: var(--light-theme-background);
-    --background-color-secondary: var(--light-theme-background-secondary);
-    --shadow-accent-color: var(--light-theme-shadow);
+    /* Semantic theme tokens, light values by default. The dark-mode blocks
+       below remap them to raw palette colours, so every colour value is
+       written exactly once. */
+    --text-color: var(--black);
+    --background-color: var(--broken-white);
+    --background-color-secondary: var(--white);
+    --shadow-accent-color: var(--shadow-color);
 }
 
 /* Tablet and up: larger font size for improved readability */
@@ -192,34 +190,35 @@ body {
     transition: background-color var(--transition-slow), color var(--transition-slow);
 }
 
+/* Dark mode remaps the semantic tokens to raw palette colours. Two selectors
+   need the identical remap: the explicit class set by the toggle, and the
+   no-JS fallback that follows the OS preference. CSS cannot share one
+   declaration block between a plain selector and a media query, so these
+   lines repeat by necessity - but only as var() references; the colour
+   values themselves are defined once, in the palette above. */
 :root.dark-theme {
     color-scheme: dark;
-    --text-color: var(--dark-theme-text);
-    --background-color: var(--dark-theme-background);
-    --background-color-secondary: var(--dark-theme-background-secondary);
-    --shadow-accent-color: var(--dark-theme-shadow);
-    /* Lighter primary ramp and muted grey: WCAG AA on the dark background */
-    --link-color: #7a85f5;
-    --link-hover-color: #9aa3f8;
-    --text-muted: #a3a3a3;
-    --card-title-color: var(--link-color);
-    --card-hover-border: rgba(122, 133, 245, 0.55);
+    --text-color: var(--off-white);
+    --background-color: var(--grey-darker);
+    --background-color-secondary: var(--grey-dark);
+    --shadow-accent-color: var(--shadow-color-inverted);
+    --accent-color: var(--primary-color-bright);
+    --accent-color-light: var(--primary-color-brighter);
+    --text-muted: var(--grey-light);
+    --card-hover-border: var(--card-hover-border-dark);
 }
 
-/* No-JS fallback: without JavaScript no theme class is set, so follow the OS preference.
-   The values mirror :root.dark-theme above; keep both in sync. */
 @media (prefers-color-scheme: dark) {
     :root:not(.light-theme) {
         color-scheme: dark;
-        --text-color: var(--dark-theme-text);
-        --background-color: var(--dark-theme-background);
-        --background-color-secondary: var(--dark-theme-background-secondary);
-        --shadow-accent-color: var(--dark-theme-shadow);
-        --link-color: #7a85f5;
-        --link-hover-color: #9aa3f8;
-        --text-muted: #a3a3a3;
-        --card-title-color: var(--link-color);
-        --card-hover-border: rgba(122, 133, 245, 0.55);
+        --text-color: var(--off-white);
+        --background-color: var(--grey-darker);
+        --background-color-secondary: var(--grey-dark);
+        --shadow-accent-color: var(--shadow-color-inverted);
+        --accent-color: var(--primary-color-bright);
+        --accent-color-light: var(--primary-color-brighter);
+        --text-muted: var(--grey-light);
+        --card-hover-border: var(--card-hover-border-dark);
     }
 }
 
@@ -285,14 +284,14 @@ small {
 }
 
 a {
-    color: var(--link-color);
+    color: var(--accent-color);
     text-decoration-thickness: 0.05rem;
     text-underline-offset: 0.2em;
     transition: color var(--transition-fast);
 }
 
 a:hover {
-    color: var(--link-hover-color);
+    color: var(--accent-color-light);
 }
 
 header a:hover {
