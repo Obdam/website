@@ -1,5 +1,6 @@
 ---
 title: About
+description: "About Cas Obdam, a Data and DevOps Engineer based in Amsterdam, the Netherlands."
 layout: single
 ---
 Hey hey! My name is Cas and I am a Data & DevOps Engineer based in Amsterdam. Currently, I work as a Data & AI Engineer at [Wolk](https://www.wolk.work/).

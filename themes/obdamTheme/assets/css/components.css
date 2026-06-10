@@ -35,23 +35,19 @@
 }
 
 /* Navigation */
+/* Flex container: whitespace between items collapses, no markup hacks needed */
+header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
 header nav a {
-    display: inline-block;
-    margin-left: 0.5rem;
     color: var(--text-color);
     text-decoration-line: none;
     text-decoration-color: transparent;
     transition: text-decoration-color var(--transition-normal);
-}
-
-header nav a:first-of-type {
-    margin-left: 0;
-}
-
-header nav span,
-header nav .theme-toggle-label {
-    display: inline-block;
-    margin-left: 0.5rem;
 }
 
 header nav a:not(:first-of-type):hover,
@@ -77,24 +73,32 @@ header .logo {
     color: var(--primary-color);
 }
 
-/* Theme toggle */
+/* Theme toggle: a real button, focusable and keyboard-operable */
 .theme-toggle {
-    display: none;
-}
-
-.theme-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    color: var(--text-color);
     cursor: pointer;
 }
 
-.theme-toggle-label .icon {
+/* JavaScript removes the hidden attribute; without it the button stays gone */
+.theme-toggle[hidden] {
+    display: none;
+}
+
+.theme-toggle .icon {
     width: 1em;
     height: 1em;
     vertical-align: -0.125em;
     transition: color var(--transition-fast);
 }
 
-.theme-toggle-label:hover .icon,
-.theme-toggle-label:focus .icon {
+.theme-toggle:hover .icon,
+.theme-toggle:focus-visible .icon {
     color: var(--primary-color);
 }
 
@@ -106,11 +110,11 @@ header .logo {
     display: none;
 }
 
-.theme-toggle:checked~.theme-toggle-label .icon-sun {
+:root.dark-theme .icon-sun {
     display: inline-block;
 }
 
-.theme-toggle:checked~.theme-toggle-label .icon-moon {
+:root.dark-theme .icon-moon {
     display: none;
 }
 
@@ -119,6 +123,17 @@ header .logo {
     list-style: none;
     padding: 0;
     margin-bottom: 1rem;
+}
+
+/* 404 page ASCII art (decorative, aria-hidden in markup) */
+.ascii-404 {
+    margin-block: var(--space-xl) var(--space-lg);
+    font-family: var(--font-mono);
+    /* Scales down so the art fits a 320px viewport without wrapping */
+    font-size: clamp(0.6rem, 3.5vw, 1rem);
+    line-height: 1.2;
+    color: var(--link-color);
+    overflow-x: auto;
 }
 
 /* Blockquote */
@@ -139,45 +154,72 @@ blockquote p {
     display: block;
     color: var(--text-color);
     background-color: var(--background-color-secondary);
-    border: 1px solid var(--white);
+    border: 1px solid var(--border-color);
     border-radius: var(--border-radius-md);
     padding: 1em;
     box-shadow: 0 2px 5px var(--shadow-accent-color);
     margin-bottom: 1rem;
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    transition: border-color var(--transition-normal);
 }
 
-.card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px var(--shadow-accent-color);
+/* Hover highlights state, not position: the border tints to the accent and
+   the title underlines, marking where the click goes. Gated on hover-capable
+   pointers so touch devices don't get stuck in a sticky hover state. */
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        border-color: var(--card-hover-border);
+    }
+
+    .card:hover .card-title a {
+        text-decoration-color: var(--card-title-color);
+    }
 }
 
-.card h3 {
+/* Keyboard parity: focusing the title link highlights the whole card */
+.card:focus-within {
+    border-color: var(--card-hover-border);
+}
+
+.card:focus-within .card-title a {
+    text-decoration-color: var(--card-title-color);
+}
+
+/* Same visual size regardless of heading level (h2 on lists, h3 on the homepage) */
+.card .card-title {
     margin-top: 0;
     margin-bottom: 0.5rem;
-    color: var(--primary-color);
+    color: var(--card-title-color);
+    font-size: var(--font-size-lg);
     font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-normal);
 }
 
-.card h3 a {
+/* Underline is always present but transparent, so it can fade in smoothly */
+.card .card-title a {
     color: inherit;
-    text-decoration: none;
-}
-
-.card h3 a:hover,
-.card h3 a:focus {
-    text-decoration: underline;
-    text-decoration-color: var(--primary-color);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
     text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--transition-normal);
 }
 
-.card-meta {
+.card p {
     margin: 0;
 }
 
-/* Blog post */
+/* Blog post header: title, meta, and tags stacked, closed by a hairline */
 .blog-post header {
-    margin-block-end: var(--space-md);
+    margin-block-end: var(--space-lg);
+}
+
+/* Inset hairline, matching the site's hr proportions */
+.blog-post header::after {
+    content: "";
+    display: block;
+    width: 76%;
+    height: 1px;
+    margin: var(--space-md) auto 0;
+    background-color: var(--border-color);
 }
 
 .blog-post header h1 {
@@ -190,26 +232,23 @@ blockquote p {
     align-items: center;
     gap: var(--space-sm);
     margin: 0;
-    color: var(--dark-grey);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
     letter-spacing: var(--tracking-wide);
 }
 
-.blog-meta-item {
+.blog-meta > span {
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
 }
 
-.blog-meta-item .icon-meta {
+.blog-meta .icon-meta {
     width: 0.9em;
     height: 0.9em;
-    color: var(--primary-color);
+    color: var(--link-color);
     opacity: 0.8;
-}
-
-.blog-meta-separator::before {
-    content: "·";
-    font-weight: var(--font-weight-bold);
 }
 
 .blog-post img {
@@ -237,53 +276,8 @@ blockquote p {
     overflow-y: auto;
 }
 
-/* Code block with line numbers - table layout */
-.blog-post .highlight table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    border-collapse: collapse;
-    margin: 0;
-    max-height: 32rem;
-    overflow-y: auto;
-}
-
-.blog-post .highlight table pre {
-    padding: 0;
-    margin: 0;
-    max-height: none;
-}
-
-/* Line numbers column */
-.blog-post .highlight .lntd:first-child {
-    width: 1%;
-    min-width: 2.5rem;
-    padding-right: 0;
-    user-select: none;
-}
-
-.blog-post .highlight .lntd:first-child pre {
-    padding: var(--space-md) var(--space-sm);
-    background-color: rgba(0, 0, 0, 0.2);
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-    text-align: right;
-}
-
-/* Code content column */
-.blog-post .highlight .lntd:last-child {
-    width: 100%;
-}
-
-.blog-post .highlight .lntd:last-child pre {
-    padding: var(--space-md);
-}
-
-/* Line number styling */
-.blog-post .highlight .lnt,
-.blog-post .highlight .ln {
-    color: rgba(139, 148, 158, 0.6);
-    padding-right: var(--space-sm);
-}
+/* Line numbers render inline (lineNumbersInTable=false) with Chroma's own
+   non-selectable inline styling, so copy-paste yields clean code */
 
 /* Inline code */
 code:not([class*="language-"]):not(.highlight code) {
@@ -311,25 +305,21 @@ pre code {
 }
 
 /* Scrollbar styling for code blocks */
-.blog-post .highlight pre::-webkit-scrollbar,
-.blog-post .highlight table::-webkit-scrollbar {
+.blog-post .highlight pre::-webkit-scrollbar {
     height: 0.5rem;
     width: 0.5rem;
 }
 
-.blog-post .highlight pre::-webkit-scrollbar-track,
-.blog-post .highlight table::-webkit-scrollbar-track {
+.blog-post .highlight pre::-webkit-scrollbar-track {
     background: rgba(0, 0, 0, 0.2);
 }
 
-.blog-post .highlight pre::-webkit-scrollbar-thumb,
-.blog-post .highlight table::-webkit-scrollbar-thumb {
+.blog-post .highlight pre::-webkit-scrollbar-thumb {
     background: rgba(139, 148, 158, 0.4);
     border-radius: 0.25rem;
 }
 
-.blog-post .highlight pre::-webkit-scrollbar-thumb:hover,
-.blog-post .highlight table::-webkit-scrollbar-thumb:hover {
+.blog-post .highlight pre::-webkit-scrollbar-thumb:hover {
     background: rgba(139, 148, 158, 0.6);
 }
 
@@ -341,7 +331,7 @@ pre code {
     padding: 0;
     margin: 0;
     font-size: var(--font-size-sm);
-    color: var(--dark-grey);
+    color: var(--text-muted);
 }
 
 .blog-tags li:not(:last-child)::after {
@@ -351,7 +341,7 @@ pre code {
 
 .blog-tags li a {
     text-decoration: none;
-    color: var(--dark-grey);
+    color: var(--text-muted);
     transition: color var(--transition-fast);
 }
 
@@ -366,23 +356,19 @@ pre code {
     gap: var(--space-sm);
     list-style: none;
     padding: 0;
-    margin: var(--space-sm) 0 0 0;
+    margin: var(--space-md) 0 0 0;
 }
-
-.blog-tags-pills li {
-    margin: 0;
-}
-
 
 .blog-tags-pills li a {
     display: inline-block;
-    padding: 0.25rem 0.75rem;
+    padding: 0.15rem 0.6rem;
     background-color: var(--primary-color-alpha);
-    color: var(--primary-color);
+    color: var(--link-color);
+    font-family: var(--font-mono);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     text-decoration: none;
-    border-radius: 2rem;
+    border-radius: var(--border-radius-sm);
     border: 1px solid transparent;
     transition:
         background-color var(--transition-fast),

@@ -1,17 +1,15 @@
 baseURL = 'https://cas.obdam.xyz/'
-languageCode = 'en-uk'
+locale = 'en-GB'
 title = 'Cas Obdam'
 theme = "obdamTheme"
 sectionPagesMenu = "main"
 
 [markup.highlight]
 style = 'github-dark'
-anchorLineNos = true
 codeFences = true
 guessSyntax = false
-lineAnchors = ''
-lineNoStart = 1
 lineNos = true
+lineNumbersInTable = false
 
 [taxonomies]
 tag = "tags"

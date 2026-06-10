@@ -1,12 +1,15 @@
+{{- /* Expects a dict: "page" (the article page) and "level" (heading level, default 2) */ -}}
+{{- $page := .page -}}
+{{- $level := .level | default 2 -}}
 <li>
     <article class="card">
-        <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
-        <p class="card-meta">
-            <b><time datetime="{{ .Date.Format " 2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time></b>
+        {{ printf `<h%d class="card-title">` $level | safeHTML }}<a href="{{ $page.Permalink }}">{{ $page.Title }}</a>{{ printf "</h%d>" $level | safeHTML }}
+        <p>
+            <b><time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "02-01-2006" }}</time></b>
             <span aria-hidden="true">&#x00B7;</span>
-            <b><span>{{ .ReadingTime }} min read</span></b>
+            <b>{{ $page.ReadingTime }} min read</b>
             <span aria-hidden="true">&#x00B7;</span>
-            <span>{{ .Description }}</span>
+            {{ $page.Description }}
         </p>
     </article>
 </li>

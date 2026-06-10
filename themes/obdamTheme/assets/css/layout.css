@@ -57,14 +57,20 @@ footer {
     margin-block-start: var(--space-2xl);
 }
 
+/* Flex container: whitespace between items collapses, no markup hacks needed */
+footer nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
 footer span {
-    margin: 0rem 0.125rem;
-    color: var(--dark-grey);
+    color: var(--text-muted);
 }
 
 footer a {
-    color: var(--dark-grey);
-    margin-inline: 0.35rem;
+    color: var(--text-muted);
     transition: color var(--transition-fast);
 }
 
@@ -79,8 +85,6 @@ footer .icon {
 }
 
 footer .copyright {
-    margin-left: 0;
-    margin-inline: 0.35rem;
     font-family: var(--font-mono);
     font-weight: 600;
     font-size: 0.80rem;

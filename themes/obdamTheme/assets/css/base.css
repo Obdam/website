@@ -23,6 +23,9 @@
 }
 
 :root {
+    /* Native form controls and scrollbars follow the active theme */
+    color-scheme: light;
+
     /* Text-based properties and variables. */
     text-size-adjust: none;
     -webkit-text-size-adjust: none;
@@ -38,15 +41,15 @@
     --font-size-base: 1rem;
     /* 16px - body text */
     --font-size-lg: 1.2rem;
-    /* ~19.2px - lead paragraphs */
+    /* ~19.2px - h3, lead paragraphs */
     --font-size-xl: 1.44rem;
-    /* ~23px - h4 */
+    /* ~23px - h2 */
     --font-size-2xl: 1.728rem;
-    /* ~27.6px - h3 */
+    /* ~27.6px - unused, reserved for display text */
     --font-size-3xl: 2.074rem;
-    /* ~33.2px - h2 */
+    /* ~33.2px - h1 */
     --font-size-4xl: 2.488rem;
-    /* ~39.8px - h1 */
+    /* ~39.8px - unused, reserved for display text */
 
     /* Line Heights */
     --line-height-tight: 1.2;
@@ -104,9 +107,14 @@
     --primary-color: #2c29cc;
     --primary-color-light: #5754d9;
     --primary-color-alpha: rgba(44, 41, 204, 0.2);
-    --secondary-color: #3043EC;
-    --secondary-color-light: #5a6bf0;
-    --link-hover-color: var(--secondary-color-light);
+    --link-color: var(--primary-color);
+    --link-hover-color: var(--primary-color-light);
+    /* Muted text: meets WCAG AA 4.5:1 on both theme backgrounds */
+    --text-muted: #5c5c5c;
+
+    /* Card accents */
+    --card-title-color: var(--primary-color);
+    --card-hover-border: rgba(44, 41, 204, 0.45);
     --color-accent-1: #345660;
     --color-accent-2: #CB7417;
     --color-accent-3: #91072a;
@@ -129,21 +137,20 @@
     --light-theme-background: var(--broken-white);
     --light-theme-background-secondary: var(--white);
     --light-theme-shadow: var(--shadow-color);
-    --light-theme-font-weight: var(--font-weight-normal);
 
-    /* Dark theme */
-    --dark-theme-text: var(--white);
+    /* Dark theme. Text is soft off-white: less glare than pure white, and it
+       solves perceived weight by colour instead of font-weight, so glyph
+       widths stay identical and text never reflows on theme switch. */
+    --dark-theme-text: #e8e8e8;
     --dark-theme-background: var(--grey-darker);
     --dark-theme-background-secondary: var(--grey-dark);
     --dark-theme-shadow: rgba(255, 255, 255, 0.1);
-    --dark-theme-font-weight: 350;
 
     /* Style defaults */
     --text-color: var(--light-theme-text);
     --background-color: var(--light-theme-background);
     --background-color-secondary: var(--light-theme-background-secondary);
     --shadow-accent-color: var(--light-theme-shadow);
-    --body-font-weight: var(--light-theme-font-weight);
 }
 
 /* Tablet and up: larger font size for improved readability */
@@ -169,7 +176,6 @@
 body {
     font-family: var(--font-main);
     font-size: var(--font-size-base);
-    font-weight: var(--body-font-weight);
     line-height: var(--line-height-normal);
     letter-spacing: var(--tracking-normal);
     tab-size: 2;
@@ -187,14 +193,39 @@ body {
 }
 
 :root.dark-theme {
+    color-scheme: dark;
     --text-color: var(--dark-theme-text);
     --background-color: var(--dark-theme-background);
     --background-color-secondary: var(--dark-theme-background-secondary);
     --shadow-accent-color: var(--dark-theme-shadow);
-    --body-font-weight: var(--dark-theme-font-weight);
+    /* Lighter primary ramp and muted grey: WCAG AA on the dark background */
+    --link-color: #7a85f5;
+    --link-hover-color: #9aa3f8;
+    --text-muted: #a3a3a3;
+    --card-title-color: var(--link-color);
+    --card-hover-border: rgba(122, 133, 245, 0.55);
 }
 
-/* Typography - Headings */
+/* No-JS fallback: without JavaScript no theme class is set, so follow the OS preference.
+   The values mirror :root.dark-theme above; keep both in sync. */
+@media (prefers-color-scheme: dark) {
+    :root:not(.light-theme) {
+        color-scheme: dark;
+        --text-color: var(--dark-theme-text);
+        --background-color: var(--dark-theme-background);
+        --background-color-secondary: var(--dark-theme-background-secondary);
+        --shadow-accent-color: var(--dark-theme-shadow);
+        --link-color: #7a85f5;
+        --link-hover-color: #9aa3f8;
+        --text-muted: #a3a3a3;
+        --card-title-color: var(--link-color);
+        --card-hover-border: rgba(122, 133, 245, 0.55);
+    }
+}
+
+/* Typography - Headings (minor third scale, see variables above).
+   Sizes match the browser defaults the site was designed around,
+   pinned to scale tokens so they no longer depend on UA stylesheets. */
 h1,
 h2,
 h3,
@@ -203,6 +234,30 @@ h5,
 h6 {
     margin: 1rem 0;
     font-family: var(--font-mono);
+    line-height: var(--line-height-tight);
+}
+
+h1 {
+    font-size: var(--font-size-3xl);
+    letter-spacing: var(--tracking-tight);
+}
+
+h2 {
+    font-size: var(--font-size-xl);
+    letter-spacing: var(--tracking-tight);
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+}
+
+h4 {
+    font-size: var(--font-size-base);
+}
+
+h5,
+h6 {
+    font-size: var(--font-size-sm);
 }
 
 /* Typography - Body elements */
@@ -230,18 +285,23 @@ small {
 }
 
 a {
-    color: var(--secondary-color);
+    color: var(--link-color);
     text-decoration-thickness: 0.05rem;
     text-underline-offset: 0.2em;
     transition: color var(--transition-fast);
 }
 
 a:hover {
-    color: var(--primary-color-light);
+    color: var(--link-hover-color);
 }
 
 header a:hover {
     color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 hr {

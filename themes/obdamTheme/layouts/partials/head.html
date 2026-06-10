@@ -9,9 +9,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <!-- Security Headers -->
+    <!-- CSP is the only security policy browsers honour via <meta>; everything else must be an HTTP header -->
     {{ if hugo.IsServer }}
     <!-- Development CSP - allows livereload WebSocket -->
     <meta http-equiv="Content-Security-Policy"
@@ -21,18 +20,14 @@
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';">
     {{ end }}
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
 
-    <meta name="robots" content="index, follow">
     <meta name="author" content="Cas Obdam">
     <meta name="description" content="{{ .Description | default .Site.Params.description }}">
-    <meta name="keywords" content="{{ with .Params.tags }}{{ delimit . " , "}}{{ end }}">
     <meta name="fediverse:creator" content="@obdam@mstdn.social">
-    <meta property="og:title" content="{{ .Title }}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ .Permalink }}">
+
+    {{- $isArticle := and (eq .Type "articles") .IsPage }}
+    {{- $title := cond .IsHome .Site.Title .Title }}
     {{- $image := "" -}}
     {{- with .Params.image -}}
     {{- with $.Resources.Get . -}}
@@ -40,20 +35,44 @@
     {{- else -}}
     {{- $image = . | absURL -}}
     {{- end -}}
-    {{- end -}}
-    <meta property="og:image" content="{{ $image }}">
+    {{- end }}
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
     <meta property="og:site_name" content="{{ .Site.Title }}">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:locale" content="en_GB">
+    {{- with $image }}
+    <meta property="og:image" content="{{ . }}">
+    {{- end }}
+    {{- if $isArticle }}
+    <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+    <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+    {{- range .Params.tags }}
+    <meta property="article:tag" content="{{ . }}">
+    {{- end }}
+    {{- end }}
+    <meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}">
     <meta name="twitter:site" content="@Cas710">
-    <meta name="twitter:title" content="{{ .Title }}">
+    <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ .Description | default .Site.Params.description }}">
-    <meta name="twitter:image" content="{{ $image }}">
+    {{- with $image }}
+    <meta name="twitter:image" content="{{ . }}">
+    {{- end }}
+
     {{ with .Params.canonical }}
     <link rel="canonical" href="{{ . }}">
     {{ else }}
     <link rel="canonical" href="{{ .Permalink }}">{{ end }}
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ " /sitemap.xml" | absURL }}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "sitemap.xml" | absURL }}">
+
+    <!-- Feed discovery: site-wide feed everywhere, plus the page's own feed where one exists -->
+    {{ with .Site.Home.OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} (RSS)" href="{{ .Permalink }}">
+    {{ end }}
+    {{ if not .IsHome }}{{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ $.Title }} &#x00B7; {{ $.Site.Title }} (RSS)" href="{{ .Permalink }}">
+    {{ end }}{{ end }}
 
     <!-- Font preloading - preload both fonts to avoid critical chain delays -->
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
@@ -73,7 +92,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
     <link rel="shortcut icon" href="/favicon/favicon.ico" type="image/x-icon">
 
-    <title>{{ if .Title }}{{ .Title }} &#x00B7; {{ end }}{{ .Site.Title }}</title>
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} &#x00B7; {{ .Site.Title }}{{ end }}</title>
 
     {{- partial "json-ld.html" . -}}
 </head>
