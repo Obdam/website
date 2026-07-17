@@ -26,91 +26,67 @@
     /* Native form controls and scrollbars follow the active theme */
     color-scheme: dark;
 
-    /* Text-based properties and variables. */
     text-size-adjust: none;
     -webkit-text-size-adjust: none;
-    /* Mobile-first: base font size for small screens */
+    /* Mobile-first: 16px base, bumped to 125% on tablet+ below */
     font-size: 100%;
+
+    /* Typography (minor third scale, 1.2) */
     --font-main: 'Inter', sans-serif;
     --font-mono: 'Noto Sans Mono', monospace;
-
-    /* Typography Scale (Minor Third - 1.2) */
-    --font-size-sm: 0.833rem;
-    /* ~13.3px - captions, metadata */
-    --font-size-base: 1rem;
-    /* 16px - body text */
-    --font-size-lg: 1.2rem;
-    /* ~19.2px - h3, lead paragraphs */
-    --font-size-xl: 1.44rem;
-    /* ~23px - h2 */
-    --font-size-2xl: 1.728rem;
-    /* ~27.6px - unused, reserved for display text */
-    --font-size-3xl: 2.074rem;
-    /* ~33.2px - h1 */
-    --font-size-4xl: 2.488rem;
-    /* ~39.8px - unused, reserved for display text */
-
-    /* Line Heights */
-    --line-height-tight: 1.2;
-    /* headings */
-    --line-height-normal: 1.6;
-    /* body text - optimal readability */
-    --line-height-relaxed: 1.7;
-    /* small text, captions */
-
-    /* Letter Spacing */
-    --tracking-tight: -0.02em;
-    /* large headings */
-    --tracking-normal: 0;
-    /* body text */
-    --tracking-wide: 0.01em;
-    /* small text, improved legibility */
-
-    /* Spacing Scale (4px baseline rhythm) */
-    --space-xs: 0.25rem;
-    /* 4px */
-    --space-sm: 0.5rem;
-    /* 8px */
-    --space-md: 1rem;
-    /* 16px */
-    --space-lg: 1.5rem;
-    /* 24px */
-    --space-xl: 2rem;
-    /* 32px */
-    --space-2xl: 3rem;
-    /* 48px */
-
-    /* Measure (line length) */
-    --measure-base: 40rem;
-
-    /* Font weights */
+    --font-size-sm: 0.833rem;      /* captions, metadata */
+    --font-size-base: 1rem;        /* body text */
+    --font-size-lg: 1.2rem;        /* h3, lead paragraphs */
+    --font-size-xl: 1.44rem;       /* h2 */
+    --font-size-2xl: 1.728rem;     /* reserved for display text */
+    --font-size-3xl: 2.074rem;     /* h1 */
+    --font-size-4xl: 2.488rem;     /* reserved for display text */
+    --line-height-tight: 1.2;      /* headings */
+    --line-height-normal: 1.6;     /* body text */
+    --line-height-relaxed: 1.7;    /* small text */
+    --tracking-tight: -0.02em;     /* large headings */
+    --tracking-normal: 0;          /* body text */
+    --tracking-wide: 0.01em;       /* small text */
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
 
-    /* Neutral colours: shared by both palettes ("paper and ink").
-       Platinum is a soft blue-white: less glare than pure white on dark
-       backgrounds, and it counters perceived text weight by colour instead
-       of font-weight, so glyph widths stay identical and text never
-       reflows on theme switch. Near-black instead of pure #000 keeps
-       enough softness to avoid halation around light text. */
+    /* Spacing (4px rhythm), measure, radii */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --measure-base: 40rem;
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.25, 0, 0.5, 1);
+    --ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+    --transition-fast: 0.18s var(--ease-out);
+    --transition-normal: 0.28s var(--ease-out);
+    --transition-slow: 0.45s var(--ease-in-out);
+
+    /* Neutrals, shared by both palettes. Platinum (not pure white) cuts
+       glare on dark backgrounds and keeps glyph widths identical across
+       themes; near-black (not pure #000) avoids halation. */
     --platinum: #f5f7fa;
     --white: #ffffff;
     --near-black: #0d0d0d;
-    /* Dark card surface: a subtle lift over the page near-black */
     --surface-dark: #141414;
-    /* Muted text: >= 4.5:1 on page and card backgrounds of its theme */
     --text-muted-light: #5c5c5c;
     --text-muted-dark: #a3a3a3;
-    /* Stronger neutral hairline (hr) than --border-color */
     --hairline: rgba(128, 128, 128, 0.6);
+    --border-color: rgba(128, 128, 128, 0.2);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --shadow-color-inverted: rgba(255, 255, 255, 0.1);
 
-    /* Raw palette colours. Each palette has a main hue (green / blue)
-       with per-theme tints, and a secondary hue (brown / gold) that
-       appears only in hover states, text selection, and tag-pill fills.
-       Mid-tone accents are for light backgrounds only; the light tints
-       are their dark-background counterparts. Sunflower-gold is NEVER
-       text on light backgrounds (1.5:1). */
+    /* Raw palette colours: each palette pairs a main hue (green / blue,
+       one tint per theme) with a secondary hue (brown / gold) used only
+       for hover, text selection, and tag-pill fills. Sunflower-gold is
+       NEVER text on light backgrounds (1.5:1). */
     --fern: #537a5a;
     --deep-walnut: #593e2a;
     --fern-light: #8fbc95;
@@ -119,69 +95,45 @@
     --steel-azure: #174c91;
     --sky-blue: #8ab4e8;
     --sunflower-gold: #ffc145;
-    /* Palette-independent alert colour */
-    --brick-ember: #b80c09;
+    --brick-ember: #b80c09;        /* alert colour, reserved */
     --brick-ember-light: #f2695f;
 
-    --shadow-color: rgba(0, 0, 0, 0.1);
-    --shadow-color-inverted: rgba(255, 255, 255, 0.1);
-
-    /* Palette ramp: Ocean (site default). Each ramp carries both theme
-       variants, so palette blocks never multiply against theme blocks.
-       .palette-forest below overrides this whole set. */
+    /* Palette ramp: Ocean (site default); .palette-forest overrides the
+       whole set. Dark themes need no accent2 slots: the secondary doubles
+       as the dark hover colour, and ink on a light secondary fill is
+       always the page near-black. */
     --ramp-accent-light: var(--yale-blue);
     --ramp-accent-hover-light: var(--steel-azure);
     --ramp-accent-dark: var(--sky-blue);
     --ramp-accent-hover-dark: var(--sunflower-gold);
     --ramp-accent2-light: var(--sunflower-gold);
     --ramp-accent2-contrast-light: var(--near-black);
-    --ramp-accent2-dark: var(--sunflower-gold);
-    --ramp-accent2-contrast-dark: var(--near-black);
-    --ramp-accent2-alpha-light: rgba(255, 193, 69, 0.2);
-    --ramp-accent2-alpha-dark: rgba(255, 193, 69, 0.25);
-    --ramp-card-border-light: rgba(43, 65, 98, 0.45);
-    --ramp-card-border-dark: rgba(138, 180, 232, 0.55);
+    --ramp-accent2-alpha-light: rgb(from var(--sunflower-gold) r g b / 0.2);
+    --ramp-accent2-alpha-dark: rgb(from var(--sunflower-gold) r g b / 0.25);
+    --ramp-card-border-light: rgb(from var(--yale-blue) r g b / 0.45);
+    --ramp-card-border-dark: rgb(from var(--sky-blue) r g b / 0.55);
 
-    /* Border colors */
-    --border-color: rgba(128, 128, 128, 0.2);
-    --border-radius-sm: 0.25rem;
-    --border-radius-md: 0.5rem;
-
-    /* Transitions - using refined easing for natural motion */
-    --ease-out: cubic-bezier(0.25, 0, 0.5, 1);
-    --ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
-    --transition-fast: 0.18s var(--ease-out);
-    --transition-normal: 0.28s var(--ease-out);
-    --transition-slow: 0.45s var(--ease-in-out);
-
-    /* Semantic theme tokens, dark values by default: the site default is
-       dark + Ocean, with no OS-preference fallback - no-JS visitors and
-       first visits get exactly this. The light-theme block below remaps
-       them, and the palette ramp above feeds them, so every colour value
-       is written exactly once. Components consume ONLY these (plus
-       --border-color and the raw neutrals where deliberate). */
+    /* Semantic tokens, dark values by default: the site default is
+       dark + Ocean with no OS-preference fallback, so no-JS visitors and
+       first visits get exactly this. .light-theme below is the only
+       remap. Components consume only these. */
     --text-color: var(--platinum);
     --background-color: var(--near-black);
     --background-color-secondary: var(--surface-dark);
     --shadow-accent-color: var(--shadow-color-inverted);
     --accent-color: var(--ramp-accent-dark);
     --accent-hover: var(--ramp-accent-hover-dark);
-    --accent-2: var(--ramp-accent2-dark);
-    --accent-2-contrast: var(--ramp-accent2-contrast-dark);
+    --accent-2: var(--ramp-accent-hover-dark);
+    --accent-2-contrast: var(--near-black);
     --accent-2-alpha: var(--ramp-accent2-alpha-dark);
     --card-hover-border: var(--ramp-card-border-dark);
-    /* Selection showcases the secondary hue. Aliases resolve at use-time,
-       so the light block's --accent-2 remap carries them along - no
-       per-theme selection lines needed. */
-    --selection-bg: var(--accent-2);
-    --selection-fg: var(--accent-2-contrast);
     --alert-color: var(--brick-ember-light);
     --text-muted: var(--text-muted-dark);
 }
 
-/* Forest palette: overrides the Ocean ramp. Applied by the palette toggle
-   (persisted in localStorage) via the inline head script; absence of the
-   class = Ocean, so no-JS visitors and first visits need no mechanism. */
+/* Forest palette: applied by the palette toggle via the inline head
+   script; absence of the class = Ocean, so the default needs no
+   mechanism. */
 :root.palette-forest {
     --ramp-accent-light: var(--fern);
     --ramp-accent-hover-light: var(--deep-walnut);
@@ -189,12 +141,29 @@
     --ramp-accent-hover-dark: var(--tan);
     --ramp-accent2-light: var(--deep-walnut);
     --ramp-accent2-contrast-light: var(--white);
-    --ramp-accent2-dark: var(--tan);
-    --ramp-accent2-contrast-dark: var(--near-black);
-    --ramp-accent2-alpha-light: rgba(89, 62, 42, 0.2);
-    --ramp-accent2-alpha-dark: rgba(201, 162, 122, 0.25);
-    --ramp-card-border-light: rgba(83, 122, 90, 0.45);
-    --ramp-card-border-dark: rgba(143, 188, 149, 0.55);
+    --ramp-accent2-alpha-light: rgb(from var(--deep-walnut) r g b / 0.2);
+    --ramp-accent2-alpha-dark: rgb(from var(--tan) r g b / 0.25);
+    --ramp-card-border-light: rgb(from var(--fern) r g b / 0.45);
+    --ramp-card-border-dark: rgb(from var(--fern-light) r g b / 0.55);
+}
+
+/* Light theme: the only theme remap (dark lives in :root). The inline
+   head script adds .light-theme for visitors who saved it; .dark-theme
+   survives purely as a JS state marker for the toggle icon swap. */
+:root.light-theme {
+    color-scheme: light;
+    --text-color: var(--near-black);
+    --background-color: var(--platinum);
+    --background-color-secondary: var(--white);
+    --shadow-accent-color: var(--shadow-color);
+    --accent-color: var(--ramp-accent-light);
+    --accent-hover: var(--ramp-accent-hover-light);
+    --accent-2: var(--ramp-accent2-light);
+    --accent-2-contrast: var(--ramp-accent2-contrast-light);
+    --accent-2-alpha: var(--ramp-accent2-alpha-light);
+    --card-hover-border: var(--ramp-card-border-light);
+    --alert-color: var(--brick-ember);
+    --text-muted: var(--text-muted-light);
 }
 
 /* Tablet and up: larger font size for improved readability */
@@ -234,27 +203,6 @@ body {
     color: var(--text-color);
 
     transition: background-color var(--transition-slow), color var(--transition-slow);
-}
-
-/* Light mode remaps the semantic tokens to the ramp's light variants.
-   Dark is the site default (values in :root above), so this is the only
-   theme remap: the inline head script adds .light-theme for visitors who
-   saved that preference, and the .dark-theme class remains purely a JS
-   state marker (toggle icon swap in components.css). */
-:root.light-theme {
-    color-scheme: light;
-    --text-color: var(--near-black);
-    --background-color: var(--platinum);
-    --background-color-secondary: var(--white);
-    --shadow-accent-color: var(--shadow-color);
-    --accent-color: var(--ramp-accent-light);
-    --accent-hover: var(--ramp-accent-hover-light);
-    --accent-2: var(--ramp-accent2-light);
-    --accent-2-contrast: var(--ramp-accent2-contrast-light);
-    --accent-2-alpha: var(--ramp-accent2-alpha-light);
-    --card-hover-border: var(--ramp-card-border-light);
-    --alert-color: var(--brick-ember);
-    --text-muted: var(--text-muted-light);
 }
 
 /* Typography - Headings (minor third scale, see variables above).
@@ -329,10 +277,10 @@ a:hover {
     color: var(--accent-hover);
 }
 
-/* Text selection carries the active palette's accent */
+/* Text selection showcases the active palette's secondary hue */
 ::selection {
-    background-color: var(--selection-bg);
-    color: var(--selection-fg);
+    background-color: var(--accent-2);
+    color: var(--accent-2-contrast);
 }
 
 header a:hover {
