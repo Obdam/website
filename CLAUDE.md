@@ -9,7 +9,7 @@ As a start, read the DEVELOPMENT_GUIDELINES.md file first. This is your developm
 This is a personal website built with Hugo (static site generator) using a custom theme called `obdamTheme`. The site is deployed to GitHub Pages via GitHub Actions on pushes to the `master` branch.
 
 - **Base URL**: https://cas.obdam.xyz/
-- **Hugo Version**: 0.163.0 (extended)
+- **Hugo Version**: 0.164.0 (extended)
 - **Theme**: obdamTheme (custom-built)
 - **Deployment**: GitHub Pages via GitHub Actions workflow
 
@@ -74,18 +74,18 @@ The custom theme (`obdamTheme`) is structured around:
 2. **Partials**: Modular components in `layouts/partials/` for head (meta tags, SEO, favicons, inline theme script), header (navigation, logo, theme toggle), footer (copyright, social links), and list items
 3. **Content Types**: Different layouts for homepage, single pages, article posts, list pages, and taxonomy pages
 4. **Styling**: Modular CSS in `assets/css/` (base.css, layout.css, components.css) processed through Hugo Pipes: concatenated, minified, and inlined into `<head>` (no render-blocking stylesheet request)
-5. **Theme Toggle**: Class-based dark/light mode with inline script in `<head>` for flash-free loading, an accessible `<button>` toggle (revealed by JS), localStorage persistence, and a `prefers-color-scheme` CSS fallback for no-JS visitors
+5. **Theme Toggle**: Class-based dark/light mode with inline script in `<head>` for flash-free loading, an accessible `<button>` toggle (revealed by JS), and localStorage persistence; no-JS visitors get the site default (dark + Ocean) with both toggle buttons hidden
 
 ### Styling System
 
 The theme uses CSS custom properties with:
-- Light theme as default (variables defined in `:root`)
-- Dark theme activated via `:root.dark-theme` class (no media queries)
-- Inline script in `<head>` detects OS preference or saved preference before CSS loads
-- Manual theme switching via checkbox toggle with inline SVG icons (moon/sun)
+- Dark theme + Ocean palette as the site default (dark Ocean values defined in `:root`; no OS-preference media queries)
+- Light theme activated via `:root.light-theme` class; the `dark-theme` class remains as a JS state marker for the toggle icon swap
+- Inline script in `<head>` applies saved preferences before CSS loads, falling back to the dark + Ocean default
+- Manual theme switching via button toggles (theme + palette) with inline SVG icons (moon/sun)
 - Refined transitions using custom cubic-bezier easing (`--transition-fast`, `--transition-normal`, `--transition-slow`)
-- Single primary accent: `--primary-color` (#2c29cc), consumed everywhere through the theme-aware `--accent-color`/`--accent-color-light` tokens (dark mode swaps in a lighter ramp, #7a85f5/#9aa3f8, for contrast)
-- Dark mode uses softer greys (`--grey-darker`: #1a1a1a, `--grey-dark`: #252525)
+- Two switchable accent palettes over shared neutrals (platinum `#f5f7fa` / near-black `#0d0d0d`): **Ocean** (default: main yale-blue `#2b4162` light / sky-blue `#8ab4e8` dark, secondary gold `#ffc145`) and **Forest** (main fern `#537a5a` light / fern-light `#8fbc95` dark, secondary walnut `#593e2a` / tan `#c9a27a`), switched via a `palette-forest` class on `:root` (absent = Ocean) and persisted in `localStorage.palette`; each palette's secondary hue appears only in hover states, text selection, and tag-pill fills
+- Three variable layers in base.css: raw colours → per-palette ramp variables → semantic tokens (`--accent-color`, `--accent-hover`, `--accent-2`, `--accent-2-contrast`, `--accent-2-alpha`, `--selection-bg/fg`, `--alert-color`, …); components consume only semantic tokens; flat 1px borders instead of card/pill shadows; all pairs WCAG AA in all four palette × theme combos
 - Custom fonts: Inter (main), Noto Sans Mono (headings/mono)
 - Responsive design with max-width: 40rem, centered layout
 
@@ -102,11 +102,11 @@ The theme uses CSS custom properties with:
 The site automatically deploys to GitHub Pages when changes are pushed to `master` branch:
 
 1. GitHub Actions workflow (`.github/workflows/hugo.yaml`) triggers on push to master
-2. Workflow installs Hugo CLI (extended version 0.163.0)
+2. Workflow installs Hugo CLI (extended version 0.164.0)
 3. Builds the site with `hugo --gc --minify`
 4. Deploys to GitHub Pages from the `./public` directory
 
-**Important**: The workflow uses Hugo extended version 0.163.0. When updating Hugo version, update both locally and in the workflow file.
+**Important**: The workflow uses Hugo extended version 0.164.0. When updating Hugo version, update both locally and in the workflow file.
 
 ## Configuration Notes
 

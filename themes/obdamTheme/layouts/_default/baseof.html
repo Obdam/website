@@ -9,6 +9,8 @@
     {{- partial "footer.html" . -}}
     {{ $js := resources.Get "js/theme_toggle.js" | minify | fingerprint }}
     <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    {{ $paletteJs := resources.Get "js/palette_toggle.js" | minify | fingerprint }}
+    <script src="{{ $paletteJs.RelPermalink }}" integrity="{{ $paletteJs.Data.Integrity }}" defer></script>
 </body>
 
 </html>

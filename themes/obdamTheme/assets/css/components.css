@@ -73,8 +73,9 @@ header .logo {
     color: var(--accent-color);
 }
 
-/* Theme toggle: a real button, focusable and keyboard-operable */
-.theme-toggle {
+/* Header icon toggles (theme, palette): real buttons, focusable and
+   keyboard-operable */
+.icon-toggle {
     display: inline-flex;
     align-items: center;
     padding: 0;
@@ -86,19 +87,19 @@ header .logo {
 }
 
 /* JavaScript removes the hidden attribute; without it the button stays gone */
-.theme-toggle[hidden] {
+.icon-toggle[hidden] {
     display: none;
 }
 
-.theme-toggle .icon {
+.icon-toggle .icon {
     width: 1em;
     height: 1em;
     vertical-align: -0.125em;
     transition: color var(--transition-fast);
 }
 
-.theme-toggle:hover .icon,
-.theme-toggle:focus-visible .icon {
+.icon-toggle:hover .icon,
+.icon-toggle:focus-visible .icon {
     color: var(--accent-color);
 }
 
@@ -149,7 +150,8 @@ blockquote p {
     margin: 0;
 }
 
-/* Cards */
+/* Cards: flat 1px borders, no shadows - the hover/focus border tint is the
+   affordance */
 .card {
     display: block;
     color: var(--text-color);
@@ -157,7 +159,6 @@ blockquote p {
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-md);
     padding: 1em;
-    box-shadow: 0 2px 5px var(--shadow-accent-color);
     margin-bottom: 1rem;
     transition: border-color var(--transition-normal);
 }
@@ -238,7 +239,7 @@ blockquote p {
     letter-spacing: var(--tracking-wide);
 }
 
-.blog-meta > span {
+.blog-meta>span {
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
@@ -249,11 +250,6 @@ blockquote p {
     height: 0.9em;
     color: var(--accent-color);
     opacity: 0.8;
-}
-
-.blog-post img {
-    max-width: 100%;
-    height: auto;
 }
 
 /* Code blocks - comprehensive styling */
@@ -362,8 +358,8 @@ pre code {
 .blog-tags-pills li a {
     display: inline-block;
     padding: 0.15rem 0.6rem;
-    background-color: var(--primary-color-alpha);
-    color: var(--accent-color);
+    background-color: var(--accent-2-alpha);
+    color: var(--accent-hover);
     font-family: var(--font-mono);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
@@ -373,14 +369,12 @@ pre code {
     transition:
         background-color var(--transition-fast),
         color var(--transition-fast),
-        border-color var(--transition-fast),
-        box-shadow var(--transition-fast);
+        border-color var(--transition-fast);
 }
 
 .blog-tags-pills li a:hover,
 .blog-tags-pills li a:focus {
-    background-color: var(--primary-color);
-    color: var(--white);
-    border-color: var(--primary-color);
-    box-shadow: 0 2px 8px var(--primary-color-alpha);
+    background-color: var(--accent-2);
+    color: var(--accent-2-contrast);
+    border-color: var(--accent-2);
 }

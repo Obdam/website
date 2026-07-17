@@ -2,9 +2,13 @@
     <script>
         (function () {
             var d = document.documentElement;
-            var t = localStorage.getItem('theme') ||
-                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            // Site default is dark + Ocean; saved preferences override it
+            var t = localStorage.getItem('theme') || 'dark';
             d.classList.add(t + '-theme');
+            // Palette before CSS paints; absence of the class = Ocean default
+            if (localStorage.getItem('palette') === 'forest') {
+                d.classList.add('palette-forest');
+            }
         })();
     </script>
     <meta charset="UTF-8">

@@ -12,3 +12,6 @@ __pycache__
 
 # Hugo generated output
 /public/
+
+# AI slop output
+docs/superpowers/

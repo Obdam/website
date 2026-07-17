@@ -172,8 +172,8 @@ For long-form content (articles, blog posts), apply these combined settings:
 
 ### Dark Mode Considerations
 
-- Dark mode uses class-based theming (`:root.dark-theme`) rather than `@media (prefers-color-scheme)` to avoid flash on page load.
-- An inline script in `<head>` applies the theme class before CSS loads, checking localStorage first, then OS preference.
+- Dark mode is the site default: dark values live in `:root`, and light mode is class-based (`:root.light-theme`) rather than `@media (prefers-color-scheme)`, avoiding flash on page load.
+- An inline script in `<head>` applies the theme class before CSS loads, checking localStorage first, then falling back to the dark default.
 - Counter the "light text appears heavier" effect with colour, not font-weight: use soft off-white text (e.g., #e8e8e8) instead of pure white. Changing font-weight alters glyph widths in variable fonts and reflows text when switching themes.
 - Use softer dark greys (#1a1a1a) rather than pure black for reduced eye strain.
 - Ensure contrast ratios remain compliant in both themes.
