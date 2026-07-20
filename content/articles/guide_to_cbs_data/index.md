@@ -4,7 +4,7 @@ title: "An (coding) Introduction to CBS data"
 description: "An introduction and coding guide to extracting data from the Centraal Bureau voor de Statistiek (CBS)."
 date: 2026-01-15T13:00:00+02:00
 tags: ["Data Engineering", "Statistics"]
-image: "mussels.jpg"
+image: "mussels.png"
 draft: false
 ---
 
