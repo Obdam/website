@@ -7,6 +7,7 @@ lastmod: 2024-12-30T15:00:00+02:00
 tags: ["Terraform", "Google Cloud Plaform (GCP)", "Data Build Tool (dbt)", "Data Engineering"]
 draft: false
 ---
+
 > ⚠️ This post was originally published on [Hunt & Hackett's blog](https://www.huntandhackett.com/blog/using-dbt-on-cloud-run-jobs).
 
 When we started to build a Data Warehouse (DWH) at Hunt & Hackett, the goal was to use it for training Artificial Intelligence (AI) models and empowering comprehensive data analytics. But as any data engineer knows, the path from raw data to AI-ready insights is paved with ETL pipelines and data transformations.

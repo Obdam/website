@@ -8,7 +8,7 @@ image: "getting_killed.jpg"
 draft: false
 ---
 
-![Album cover of the album Getting Killed by Geese.](getting_killed.jpg)
+![Album cover of the album 'Getting Killed' by the band Geese.](getting_killed.jpg)
 
 It's the last week of the year! That means I can make my favourite list again: a top ten of my beloved albums released this year. As tradition prescribes ([invented last year](https://cas.obdam.xyz/articles/best_albums_of_2024/)), I am allowing myself a strict top ten and a non-exhaustive honourable mentions-list of albums, singles, or artists which impressed me in 2025. Let's go!
 
