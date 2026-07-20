@@ -1,7 +1,7 @@
 ---
 layout: "single"
-title: "An (coding) Introduction to CBS data"
-description: "An introduction and coding guide to extracting data from the Centraal Bureau voor de Statistiek (CBS)."
+title: "A (Coding) Introduction to CBS data"
+description: "An introduction and coding guide for extracting data from the Centraal Bureau voor de Statistiek (CBS) API."
 date: 2026-01-15T13:00:00+02:00
 tags: ["Data Engineering", "Statistics"]
 image: "mussels.png"
@@ -12,7 +12,7 @@ draft: false
 
 ![A lot of Dutch mussels.](mussels.png)
 
-The Dutch government is a great source for datasets. When a ministry has a question like, [_how many mussels the Dutch economy produces_](https://www.cbs.nl/nl-nl/nieuws/2025/51/laagste-mosselproductie-in-dertig-jaar)_,_ the Centraal Bureau voor Statistiek (CBS) has them covered. CBS is the dedicated government agency for building datasets and creating statistics about all things Dutch society.
+The Dutch government is a great source for datasets. When a ministry has a question like, [_how many mussels the Dutch economy produces_](https://www.cbs.nl/nl-nl/nieuws/2025/51/laagste-mosselproductie-in-dertig-jaar)_,_ the Centraal Bureau voor de Statistiek (CBS) has them covered. CBS is the dedicated government agency for building datasets and creating statistics about all things Dutch society.
 
 But the CBS services don’t stop at serving the government. Are you building a startup that predicts when house prices will finally drop, so you can buy your first home? The CBS can help you with that. Do you want to know if the Dutch economy is on pace with implementing renewable energy? CBS already measured the economy’s dirty secrets.
 
@@ -28,13 +28,13 @@ Sometimes the CBS also publishes an accompanying news article, especially when t
 
 **What is StatLine?**
 
-StatLine is the official database (or 'databank') of the CBS. It consists all the datasets associated to the agency's statistical research. The data is published in the *OData* format on three, generic API endpoints.
+StatLine is the official database (or 'databank') of the CBS. It consists of all the datasets associated with the agency's statistical research. The data is published in the *OData* format on three, generic API endpoints.
 
 **What is OData?**
 
 The *Open Data Protocol*, abbreviated as OData, is an ISO-certified standard for building and querying RESTful APIs. It is maintained by [OASIS](https://www.oasis-open.org/org/) and [initiated by Microsoft](https://web.archive.org/web/20140505051809/http://blogs.msdn.com/b/odatateam/archive/2007/07/18/welcome.aspx) in 2007.
 
-OData is an almost literal implementation of REST via HTTP. It sees 'everything as a resource', which is also shown in how an Odata-based API would publish a data resource. For instance, this is how a company called Wolk would be retrieved:
+OData is an almost literal implementation of REST via HTTP. It sees 'everything as a resource', which is also shown in how an OData-based API would publish a data resource. For instance, this is how a company called Wolk would be retrieved:
 
 ```shell
 GET https://services.odata.org/v4/CompanyCatalog/Company('Wolk Tech') HTTP/1.1
@@ -50,7 +50,7 @@ All the agency's data can be found on the `https://opendata.cbs.nl/` subdomain, 
 
 Despite what the path names (and CBS' StatLine introduction) tell you, you can view every endpoint as its own OData API, but providing different scopes of CBS data. This specific API design is, we think, a deliberate choice by CBS.
 
-The API design enable users to easily discover and find datasets. Based on their data requirements, the users then can retrieve it via either the general or bulk API endpoints.
+The API design enables users to easily discover and find datasets. Based on their data requirements, the users then can retrieve it via either the general or bulk API endpoints.
 
 ## Hands-on with Python
 
