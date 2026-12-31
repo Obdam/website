@@ -17,12 +17,13 @@
         <lastBuildDate>{{ .Lastmod.Format $dateFormat | safeHTML }}</lastBuildDate>
         {{ printf `<atom:link href="%s" rel="self" type="application/rss+xml"/>` (.OutputFormats.Get "rss").Permalink | safeHTML }}
         {{- range $articles }}
+        {{- $text := printf `<p>%s</p><p><a href="%s">Read the full article on the website</a></p>` (htmlEscape .Description) .Permalink }}
         <item>
             <title>{{ .Title }}</title>
             <link>{{ .Permalink }}</link>
             <guid>{{ .Permalink }}</guid>
             <pubDate>{{ .PublishDate.Format $dateFormat | safeHTML }}</pubDate>
-            <description>{{ .Description }}</description>
+            <description>{{ $text | transform.XMLEscape | safeHTML }}</description>
         </item>
         {{- end }}
     </channel>
