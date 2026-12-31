@@ -87,12 +87,12 @@ The custom theme (`obdamTheme`) is structured around:
 
 The theme uses CSS custom properties with:
 - Dark theme + Ocean palette as the site default (dark Ocean values defined in `:root`; no OS-preference media queries)
-- Light theme activated via `:root.light-theme` class; the `dark-theme` class remains as a JS state marker for the toggle icon swap
+- Light theme activated via the `:root.light-theme` class, which only changes `color-scheme`; the `dark-theme` class remains as a JS state marker for the toggle icon swap
 - Inline script in `<head>` applies saved preferences before CSS loads, falling back to the dark + Ocean default
 - Manual theme switching via button toggles (theme + palette) with inline SVG icons (moon/sun)
 - Refined transitions using custom cubic-bezier easing (`--transition-fast`, `--transition-normal`, `--transition-slow`)
 - Two switchable accent palettes over shared neutrals (platinum `#f5f7fa` / near-black `#0d0d0d`): **Ocean** (default: main yale-blue `#2b4162` light / sky-blue `#8ab4e8` dark, secondary gold `#ffc145`) and **Forest** (main fern `#537a5a` light / fern-light `#8fbc95` dark, secondary walnut `#593e2a` / tan `#c9a27a`), switched via a `palette-forest` class on `:root` (absent = Ocean) and persisted in `localStorage.palette`; each palette's secondary hue appears only in hover states, text selection, and tag-pill fills
-- Three variable layers in base.css: raw colours → per-palette ramp variables → semantic tokens (`--accent-color`, `--accent-hover`, `--accent-secondary`, `--accent-secondary-contrast`, `--accent-secondary-transparent`, `--selection-bg/fg`, `--alert-color`, …); components consume only semantic tokens; flat 1px borders instead of card/pill shadows; all pairs WCAG AA in all four palette × theme combos
+- Two variable layers in base.css: named colours (`--yale-blue`, `--fern`, …) → semantic variables (`--text-color`, `--accent-color`, `--accent-hover`, `--accent-secondary`, …) that hold both themes in one `light-dark(<light>, <dark>)`; a palette only sets the four `--accent-…` variables; components consume only semantic variables; flat 1px borders instead of card/pill shadows; all pairs WCAG AA in all four palette × theme combos
 - Custom fonts: Inter (main), Noto Sans Mono (headings/mono)
 - Responsive design with max-width: 40rem, centered layout
 

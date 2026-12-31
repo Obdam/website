@@ -67,101 +67,57 @@
     --transition-normal: 0.28s var(--ease-out);
     --transition-slow: 0.45s var(--ease-in-out);
 
-    /* Neutrals, shared by both palettes. Platinum (not pure white) cuts
-       glare on dark backgrounds and keeps glyph widths identical across
-       themes; near-black (not pure #000) avoids halation. */
-    --platinum: #f5f7fa;
+    /* Platinum (not pure white) cuts glare on dark backgrounds and keeps glyph
+       widths identical across themes; near-black (not pure #000) avoids halation */
     --white: #ffffff;
+    --platinum: #f5f7fa;
     --near-black: #0d0d0d;
     --surface-dark: #141414;
-    --text-muted-light: #5c5c5c;
-    --text-muted-dark: #a3a3a3;
     --hairline: rgba(128, 128, 128, 0.6);
     --border-color: rgba(128, 128, 128, 0.2);
-    --shadow-color: rgba(0, 0, 0, 0.1);
-    --shadow-color-inverted: rgba(255, 255, 255, 0.1);
 
-    /* Raw palette colours: each palette pairs a main hue (green / blue,
-       one tint per theme) with a secondary hue (brown / gold) used only
-       for hover, text selection, and tag-pill fills. Sunflower-gold is
-       NEVER text on light backgrounds (1.5:1). */
-    --fern: #537a5a;
-    --deep-walnut: #593e2a;
-    --fern-light: #8fbc95;
-    --tan: #c9a27a;
     --yale-blue: #2b4162;
     --steel-azure: #174c91;
     --sky-blue: #8ab4e8;
-    --sunflower-gold: #ffc145;
-    --brick-ember: #b80c09;        /* alert colour, reserved */
-    --brick-ember-light: #f2695f;
+    --sunflower-gold: #ffc145;    /* 1.5:1 on platinum, so never use it as text there */
 
-    /* Palette ramp: Ocean (site default); .palette-forest overrides the
-       whole set. Dark themes need no accent2 slots: the secondary doubles
-       as the dark hover colour, and ink on a light secondary fill is
-       always the page near-black. */
-    --ramp-accent-light: var(--yale-blue);
-    --ramp-accent-hover-light: var(--steel-azure);
-    --ramp-accent-dark: var(--sky-blue);
-    --ramp-accent-hover-dark: var(--sunflower-gold);
-    --ramp-accent2-light: var(--sunflower-gold);
-    --ramp-accent2-contrast-light: var(--near-black);
-    --ramp-accent2-alpha-light: rgb(from var(--sunflower-gold) r g b / 0.2);
-    --ramp-accent2-alpha-dark: rgb(from var(--sunflower-gold) r g b / 0.25);
-    --ramp-card-border-light: rgb(from var(--yale-blue) r g b / 0.45);
-    --ramp-card-border-dark: rgb(from var(--sky-blue) r g b / 0.55);
+    --fern: #537a5a;
+    --fern-light: #8fbc95;
+    --deep-walnut: #593e2a;
+    --tan: #c9a27a;
 
-    /* Semantic tokens, dark values by default: the site default is
-       dark + Ocean with no OS-preference fallback, so no-JS visitors and
-       first visits get exactly this. .light-theme below is the only
-       remap. Components consume only these. */
-    --text-color: var(--platinum);
-    --background-color: var(--near-black);
-    --background-color-secondary: var(--surface-dark);
-    --shadow-accent-color: var(--shadow-color-inverted);
-    --accent-color: var(--ramp-accent-dark);
-    --accent-hover: var(--ramp-accent-hover-dark);
-    --accent-secondary: var(--ramp-accent-hover-dark);
+    /* light-dark(<light theme>, <dark theme>) follows color-scheme */
+    --text-color: light-dark(var(--near-black), var(--platinum));
+    --text-muted: light-dark(#5c5c5c, #a3a3a3);
+    --background-color: light-dark(var(--platinum), var(--near-black));
+    --background-color-secondary: light-dark(var(--white), var(--surface-dark));
+    --shadow-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+
+    /* Ocean, the default palette */
+    --accent-color: light-dark(var(--yale-blue), var(--sky-blue));
+    --accent-hover: light-dark(var(--steel-azure), var(--sunflower-gold));
+    --accent-secondary: var(--sunflower-gold);
     --accent-secondary-contrast: var(--near-black);
-    --accent-secondary-transparent: var(--ramp-accent2-alpha-dark);
-    --card-hover-border: var(--ramp-card-border-dark);
-    --alert-color: var(--brick-ember-light);
-    --text-muted: var(--text-muted-dark);
+
+    --accent-secondary-transparent: light-dark(
+        rgb(from var(--accent-secondary) r g b / 0.2),
+        rgb(from var(--accent-secondary) r g b / 0.25)
+    );
+    --card-hover-border: light-dark(
+        rgb(from var(--accent-color) r g b / 0.45),
+        rgb(from var(--accent-color) r g b / 0.55)
+    );
 }
 
-/* Forest palette: applied by the palette toggle via the inline head
-   script; absence of the class = Ocean, so the default needs no
-   mechanism. */
 :root.palette-forest {
-    --ramp-accent-light: var(--fern);
-    --ramp-accent-hover-light: var(--deep-walnut);
-    --ramp-accent-dark: var(--fern-light);
-    --ramp-accent-hover-dark: var(--tan);
-    --ramp-accent2-light: var(--deep-walnut);
-    --ramp-accent2-contrast-light: var(--white);
-    --ramp-accent2-alpha-light: rgb(from var(--deep-walnut) r g b / 0.2);
-    --ramp-accent2-alpha-dark: rgb(from var(--tan) r g b / 0.25);
-    --ramp-card-border-light: rgb(from var(--fern) r g b / 0.45);
-    --ramp-card-border-dark: rgb(from var(--fern-light) r g b / 0.55);
+    --accent-color: light-dark(var(--fern), var(--fern-light));
+    --accent-hover: light-dark(var(--deep-walnut), var(--tan));
+    --accent-secondary: light-dark(var(--deep-walnut), var(--tan));
+    --accent-secondary-contrast: light-dark(var(--white), var(--near-black));
 }
 
-/* Light theme: the only theme remap (dark lives in :root). The inline
-   head script adds .light-theme for visitors who saved it; .dark-theme
-   survives purely as a JS state marker for the toggle icon swap. */
 :root.light-theme {
     color-scheme: light;
-    --text-color: var(--near-black);
-    --background-color: var(--platinum);
-    --background-color-secondary: var(--white);
-    --shadow-accent-color: var(--shadow-color);
-    --accent-color: var(--ramp-accent-light);
-    --accent-hover: var(--ramp-accent-hover-light);
-    --accent-secondary: var(--ramp-accent2-light);
-    --accent-secondary-contrast: var(--ramp-accent2-contrast-light);
-    --accent-secondary-transparent: var(--ramp-accent2-alpha-light);
-    --card-hover-border: var(--ramp-card-border-light);
-    --alert-color: var(--brick-ember);
-    --text-muted: var(--text-muted-light);
 }
 
 /* Tablet and up: larger font size for improved readability */
