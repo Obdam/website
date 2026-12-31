@@ -53,7 +53,7 @@ hugo new content/page-name.md
 │       └── */index.md      # Individual posts with page bundles
 ├── themes/obdamTheme/      # Custom theme
 │   ├── assets/
-│   │   ├── css/            # Theme stylesheets (base.css, layout.css, components.css)
+│   │   ├── css/            # Theme stylesheets (base.css, layout.css, components.css, and code_block.css for articles)
 │   │   ├── icons/          # One SVG file per icon, used through _partials/icon.html
 │   │   └── js/             # Theme scripts (theme_toggle.js)
 │   ├── layouts/

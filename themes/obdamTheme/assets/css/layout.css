@@ -8,8 +8,6 @@ body {
 
 /* Prose: optimised for long-form reading */
 .prose {
-    max-width: var(--content-width);
-    line-height: var(--line-height-normal);
     word-spacing: 0.05em;
 }
 
@@ -18,7 +16,6 @@ body {
 }
 
 .prose p {
-    text-align: left;
     hyphens: auto;
     -webkit-hyphens: auto;
 }
@@ -34,58 +31,10 @@ body {
 
 /* Site header (direct child of body) */
 body>header {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: 100%;
     padding-block: var(--space-medium);
     margin-block-end: var(--space-medium);
 }
 
-/* Article/content headers retain block layout */
-article header {
-    display: block;
-    padding-block: 0;
-    margin-block-end: var(--space-medium);
-}
-
 footer {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: 100%;
     margin-block-start: var(--space-huge);
-}
-
-/* Flex container: whitespace between items collapses, no markup hacks needed */
-footer nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-footer span {
-    color: var(--text-muted);
-}
-
-footer a {
-    color: var(--text-muted);
-    transition: color var(--transition-fast);
-}
-
-footer a:hover {
-    color: var(--accent-color);
-}
-
-footer .icon {
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.125em;
-}
-
-footer .copyright {
-    font-family: var(--font-monospace);
-    font-weight: 600;
-    font-size: 0.80rem;
 }

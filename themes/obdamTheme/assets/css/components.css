@@ -1,82 +1,85 @@
 /* Components: navigation, cards, blog elements */
 
-/* Skip link for keyboard accessibility - visually hidden until focused */
+/* Hidden through .visually-hidden until it has focus */
 .skip-link {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-.skip-link:focus {
     position: fixed;
-    top: 1rem;
-    left: 1rem;
-    width: auto;
-    height: auto;
-    padding: 0.75rem 1.5rem;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
+    top: var(--space-medium);
+    left: var(--space-medium);
+    padding: 0.75rem var(--space-large);
     background: var(--background-color-secondary);
     color: var(--accent-color);
     border: 2px solid var(--accent-color);
-    border-radius: 0.5rem;
+    border-radius: var(--border-radius-medium);
     box-shadow: 0 4px 12px var(--shadow-color);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     z-index: 9999;
 }
 
 /* Navigation */
 /* Flex container: whitespace between items collapses, no markup hacks needed */
-header nav {
+header nav,
+footer nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: var(--space-small);
 }
 
-@media (min-width: 22em) {
+@media (width < 22em) {
     header nav {
-        gap: 0.5rem;
+        gap: 0.35rem;
     }
 }
 
-header nav a {
+header nav a,
+header nav a:hover {
     color: var(--text-color);
-    text-decoration-line: none;
-    text-decoration-color: transparent;
+}
+
+header nav a {
+    text-decoration: none transparent 0.1rem;
+    text-underline-offset: 0.4em;
     transition: text-decoration-color var(--transition-normal);
 }
 
-header nav a:not(:first-of-type):hover,
-header nav a:not(:first-of-type):focus {
+header nav a:not(.logo):hover,
+header nav a:not(.logo):focus,
+header nav a.active {
     text-decoration-line: underline;
     text-decoration-color: var(--accent-color);
-    text-underline-offset: 0.4em;
-    text-decoration-thickness: 0.1rem;
 }
 
 header nav a.active {
     color: var(--accent-color);
-    text-decoration-line: underline;
-    text-decoration-color: var(--accent-color);
-    text-underline-offset: 0.4em;
-    text-decoration-thickness: 0.1rem;
 }
 
+/* On hover it takes the text colour, like the other links in the header */
 header .logo {
     font-family: var(--font-monospace);
-    text-decoration: none;
     font-weight: var(--font-weight-semibold);
     color: var(--accent-color);
+}
+
+footer span,
+footer a {
+    color: var(--text-muted);
+}
+
+footer a:hover {
+    color: var(--accent-color);
+}
+
+footer .copyright {
+    font-family: var(--font-monospace);
+    font-weight: var(--font-weight-semibold);
+    font-size: 0.80rem;
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
 }
 
 /* Header icon toggles (theme, palette): real buttons, focusable and
@@ -104,9 +107,6 @@ header .logo {
 }
 
 .icon-toggle .icon {
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.125em;
     transition: color var(--transition-fast);
 }
 
@@ -115,19 +115,8 @@ header .logo {
     color: var(--accent-color);
 }
 
-.icon-moon {
-    display: inline-block;
-}
-
-.icon-sun {
-    display: none;
-}
-
-:root.dark-theme .icon-sun {
-    display: inline-block;
-}
-
-:root.dark-theme .icon-moon {
+:root.dark-theme .icon-moon,
+:root:not(.dark-theme) .icon-sun {
     display: none;
 }
 
@@ -135,7 +124,7 @@ header .logo {
 .article-list ul {
     list-style: none;
     padding: 0;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-medium);
 }
 
 /* 404 page ASCII art (decorative, aria-hidden in markup) */
@@ -144,7 +133,7 @@ header .logo {
     font-family: var(--font-monospace);
     /* Scales down so the art fits a 320px viewport without wrapping */
     font-size: clamp(0.6rem, 3.5vw, 1rem);
-    line-height: 1.2;
+    line-height: var(--line-height-tight);
     color: var(--accent-color);
     overflow-x: auto;
 }
@@ -154,24 +143,21 @@ blockquote {
     background-color: var(--background-color-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-medium);
-    padding: 1rem;
+    padding: var(--space-medium);
 }
 
 blockquote p {
-    padding: 0;
     margin: 0;
 }
 
 /* Cards: flat 1px borders, no shadows - the hover/focus border tint is the
    affordance */
 .article-card {
-    display: block;
-    color: var(--text-color);
     background-color: var(--background-color-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-medium);
-    padding: 1em;
-    margin-bottom: 1rem;
+    padding: var(--space-medium);
+    margin-bottom: var(--space-medium);
     transition: border-color var(--transition-normal);
 }
 
@@ -200,7 +186,7 @@ blockquote p {
 /* Same visual size regardless of heading level (h2 on lists, h3 on the homepage) */
 .article-card .article-card-title {
     margin-top: 0;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-small);
     color: var(--accent-color);
     font-size: var(--font-size-large);
     font-weight: var(--font-weight-bold);
@@ -212,7 +198,6 @@ blockquote p {
     color: inherit;
     text-decoration-line: underline;
     text-decoration-color: transparent;
-    text-underline-offset: 0.2em;
     transition: text-decoration-color var(--transition-normal);
 }
 
@@ -264,66 +249,21 @@ blockquote p {
     opacity: 0.8;
 }
 
-/* Code blocks - comprehensive styling */
-.article .highlight {
-    position: relative;
-    margin: var(--space-large) 0;
-    border-radius: 0.5rem;
-    overflow: hidden;
-    background-color: #0d1117;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.article .highlight pre {
-    margin: 0;
-    padding: var(--space-medium);
-    overflow-x: auto;
-    font-size: var(--font-size-small);
-    line-height: 1.5;
-    max-height: 32rem;
-    overflow-y: auto;
-}
-
-/* Line numbers render inline (lineNumbersInTable=false) and
-   code_block.css makes them non-selectable, so copy-paste yields clean code */
-
 /* Inline code */
 code:not([class*="language-"]):not(.highlight code) {
-    font-family: var(--font-monospace);
     font-size: 0.85em;
-    font-weight: 400;
     padding: 0.15em 0.4em;
     background-color: var(--background-color-secondary);
-    border: 1px solid rgba(128, 128, 128, 0.2);
-    border-radius: 0.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-small);
 }
 
 /* All code elements */
-code,
-pre code {
+code {
     font-family: var(--font-monospace);
     font-size: var(--font-size-small);
     font-weight: 400;
     tab-size: 2;
-}
-
-/* Scrollbar styling for code blocks */
-.article .highlight pre::-webkit-scrollbar {
-    height: 0.5rem;
-    width: 0.5rem;
-}
-
-.article .highlight pre::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.article .highlight pre::-webkit-scrollbar-thumb {
-    background: rgba(139, 148, 158, 0.4);
-    border-radius: 0.25rem;
-}
-
-.article .highlight pre::-webkit-scrollbar-thumb:hover {
-    background: rgba(139, 148, 158, 0.6);
 }
 
 /* Blog tags */
@@ -345,7 +285,6 @@ pre code {
 .tag-index li a {
     text-decoration: none;
     color: var(--text-muted);
-    transition: color var(--transition-fast);
 }
 
 .tag-index li a:hover {
@@ -359,7 +298,7 @@ pre code {
     gap: var(--space-small);
     list-style: none;
     padding: 0;
-    margin: var(--space-medium) 0 0 0;
+    margin: var(--space-medium) 0 0;
 }
 
 .tag-list li a {
@@ -384,4 +323,13 @@ pre code {
     background-color: var(--accent-secondary);
     color: var(--accent-secondary-contrast);
     border-color: var(--accent-secondary);
+}
+
+/* External link icon styling */
+.external-link-icon {
+    width: 0.75em;
+    height: 0.75em;
+    opacity: 0.7;
+    margin-left: 0.15em;
+    vertical-align: baseline;
 }
