@@ -231,16 +231,13 @@ This project uses **inline SVG icons** rather than icon fonts (Font Awesome, etc
 
 ### Adding New Icons
 
-1. Source SVG icons from [Font Awesome Free](https://fontawesome.com/search?o=r&m=free) or similar open-source icon sets
-2. Copy the SVG path data (the `d` attribute from the `<path>` element)
-3. Use this template in your HTML:
-```html
-<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <path fill="currentColor" d="[PATH_DATA_HERE]"/>
-</svg>
+1. Get an SVG icon from [Font Awesome Free](https://fontawesome.com/search?o=r&m=free) or a similar open-source set, and check its licence
+2. Save it as `assets/icons/<name>.svg` in the theme, with only an `xmlns` and a `viewBox` on the `<svg>` element
+3. Set `fill="currentColor"` on the `<path>` element, so the icon follows the text colour
+4. Use it in a template; `class` is optional and defaults to `icon`:
+```go-html-template
+{{ partial "icon.html" (dict "name" "calendar" "class" "icon-meta") }}
 ```
-4. Adjust the `viewBox` to match the icon's original dimensions
-5. Add appropriate CSS class for sizing (see below)
 
 ### Icon CSS Classes
 
@@ -265,10 +262,10 @@ Icons use `fill="currentColor"` to inherit text colour. Style them via CSS:
 
 ### Accessibility
 
-- Always include `aria-hidden="true"` on decorative icons
+- `icon.html` hides every icon from screen readers with `aria-hidden="true"`
 - For icons that convey meaning, add visually hidden text:
-```html
-<svg class="icon" aria-hidden="true">...</svg>
+```go-html-template
+{{ partial "icon.html" (dict "name" "calendar") }}
 <span class="sr-only">Description of action</span>
 ```
 

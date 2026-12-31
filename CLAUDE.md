@@ -54,6 +54,7 @@ hugo new content/page-name.md
 ├── themes/obdamTheme/      # Custom theme
 │   ├── assets/
 │   │   ├── css/            # Theme stylesheets (base.css, layout.css, components.css)
+│   │   ├── icons/          # One SVG file per icon, used through _partials/icon.html
 │   │   └── js/             # Theme scripts (theme_toggle.js)
 │   ├── layouts/
 │   │   ├── baseof.html     # HTML structure shared by every page
