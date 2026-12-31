@@ -14,6 +14,8 @@ This morning I woke up, and I shrieked: I had almost forgotten my self-inflicted
 
 I have to admit, 2026 was a hard year to put together a good list. Last year, all the albums had something which made them contenders for the top one (or three) spot. This year only a handful had that number one vibe. In the end, I think I landed on a good selection, and I even censored my true number one. Let's get on with it!
 
+## The Top Ten
+
 ### 1. Aldous Harding - Train On The Island
 
 Every time I listen to this album, I immediately want to replay it. Aldous Harding does something special with her vocal delivery on it. She puts so much emotion and feeling into her singing, which also matches her lyrical themes. The whole album feels so eerie and otherworldly. She collaborated with H. Hawkline on this one, which adds so much to the LP's atmosphere.
