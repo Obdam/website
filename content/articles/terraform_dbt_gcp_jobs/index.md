@@ -16,7 +16,7 @@ Enter data build tool (dbt) - our SQL-implementation of choice for our AI-based 
 
 To tackle this challenge, the data team devised a data management strategy. Because our precise AI and analytics use cases were not clear yet at the time of development, we settled on the [Medallion Architecture](https://www.databricks.com/glossary/medallion-architecture) to organise our DWH. Initially coined by Databricks, the Medaillon Architecture organises data into a raw section ('bronze'), a filtered/cleaned section ('silver'), and a production section ('gold'). We found this approach of data management both flexible and relatively organised, making it a perfect start for our DWH's data organisation.  
 
-![image-20240621-085612](https://www.huntandhackett.com/hs-fs/hubfs/image-20240621-085612.png)
+![Medallion Architecture diagram: batch and streaming data moves through a bronze layer with raw data, a silver layer with filtered and cleaned data, and a gold layer with business-level aggregates, for use in BI and machine learning.](https://www.huntandhackett.com/hs-fs/hubfs/image-20240621-085612.png)
 
 To implement such data architecture into our DWH of choice (Google BigQuery), we searched for several solutions. Our main requirement was that the data is manageable with a mainstream programming language, preferably Python or SQL. Also, we wanted to store our source code in Git and either maintain the tool as a container, or as a fully-managed solution.
 
@@ -44,7 +44,7 @@ During our experiment, running dbt on Cloud Run offered various benefits. It can
 
 To adhere to our requirements and implement dbt on Cloud Run Jobs, we went back to our literal drawing board. Here we designed a cloud architecture which enables us to develop with dbt locally, and deploy our dbt SQL models as Cloud Run Jobs:
 
-![dbt_cloud_run_jobs-20240430-131952](https://www.huntandhackett.com/hs-fs/hubfs/dbt_cloud_run_jobs-20240430-131952.png)
+![Architecture diagram: Cloud Build turns the dbt image repository into a container image in Artifact Registry. Cloud Scheduler triggers a Cloud Run Job, which uses that image and the dbt models repository to query BigQuery.](dbt_cloud_run_jobs_architecture.png)
 
 Step-by-step explanation:
 
