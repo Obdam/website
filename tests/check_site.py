@@ -1,0 +1,139 @@
+"""Check the built site for mistakes that Hugo does not report.
+
+Usage: python3 tests/check_site.py public
+"""
+
+import json
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+
+SITE_URL = "https://cas.obdam.xyz/"
+
+
+class Page(HTMLParser):
+    def __init__(self, path, site_directory):
+        super().__init__()
+        self.name = path.relative_to(site_directory).as_posix()
+        self.url = urljoin(SITE_URL, self.name.removesuffix("index.html"))
+        self.elements = []
+        self.title = ""
+        self.structured_data = []
+        self.open_text_element = None
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attributes):
+        attributes = dict(attributes)
+        self.elements.append((tag, attributes))
+        if tag == "title":
+            self.open_text_element = "title"
+        elif attributes.get("type") == "application/ld+json":
+            self.open_text_element = "structured data"
+            self.structured_data.append("")
+
+    def handle_endtag(self, tag):
+        if tag in ("title", "script"):
+            self.open_text_element = None
+
+    def handle_data(self, text):
+        if self.open_text_element == "title":
+            self.title += text
+        elif self.open_text_element == "structured data":
+            self.structured_data[-1] += text
+
+    def find_all(self, tag):
+        return [attributes for name, attributes in self.elements if name == tag]
+
+    def identifiers(self):
+        return {attributes["id"] for _, attributes in self.elements if "id" in attributes}
+
+    def links(self):
+        for _, attributes in self.elements:
+            for name in ("href", "src"):
+                if attributes.get(name):
+                    yield attributes[name]
+            for candidate in (attributes.get("srcset") or "").split(","):
+                if candidate.strip():
+                    yield candidate.split()[0]
+
+
+def check_internal_links(pages, site_directory):
+    pages_by_name = {page.name: page for page in pages}
+    for page in pages:
+        for link in page.links():
+            target = urlsplit(urljoin(page.url, link))
+            if target.netloc != urlsplit(SITE_URL).netloc:
+                continue
+            file = site_directory / unquote(target.path).lstrip("/")
+            if file.is_dir():
+                file /= "index.html"
+            if not file.is_file():
+                yield f"{page.name}: broken link to {link}"
+                continue
+            target_page = pages_by_name.get(file.relative_to(site_directory).as_posix())
+            if target_page and target.fragment:
+                if unquote(target.fragment) not in target_page.identifiers():
+                    yield f"{page.name}: no element matches the link to {link}"
+
+
+def check_main_heading(pages, site_directory):
+    for page in pages:
+        count = len(page.find_all("h1"))
+        if count != 1:
+            yield f"{page.name}: expected one h1, found {count}"
+
+
+def check_alternative_text(pages, site_directory):
+    for page in pages:
+        for image in page.find_all("img"):
+            if "alt" not in image:
+                yield f"{page.name}: no alt attribute on {image.get('src')}"
+
+
+def check_title_and_description(pages, site_directory):
+    for page in pages:
+        if not page.title.strip():
+            yield f"{page.name}: no title"
+        descriptions = [
+            meta for meta in page.find_all("meta")
+            if meta.get("name") == "description" and (meta.get("content") or "").strip()
+        ]
+        if len(descriptions) != 1:
+            yield f"{page.name}: expected one description, found {len(descriptions)}"
+
+
+def check_structured_data(pages, site_directory):
+    for page in pages:
+        for text in page.structured_data:
+            try:
+                json.loads(text)
+            except json.JSONDecodeError as error:
+                yield f"{page.name}: invalid structured data, {error}"
+
+
+CHECKS = [
+    check_internal_links,
+    check_main_heading,
+    check_alternative_text,
+    check_title_and_description,
+    check_structured_data,
+]
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    site_directory = Path(sys.argv[1])
+    pages = [Page(path, site_directory) for path in sorted(site_directory.rglob("*.html"))]
+    if not pages:
+        sys.exit(f"No pages found in {site_directory}. Build the site first.")
+
+    errors = [error for check in CHECKS for error in check(pages, site_directory)]
+    if errors:
+        sys.exit("\n".join(errors))
+    print(f"All checks passed on {len(pages)} pages.")
+
+
+if __name__ == "__main__":
+    main()
