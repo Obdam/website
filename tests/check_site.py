@@ -45,6 +45,9 @@ class Page(HTMLParser):
     def find_all(self, tag):
         return [attributes for name, attributes in self.elements if name == tag]
 
+    def is_redirect(self):
+        return any(meta.get("http-equiv") == "refresh" for meta in self.find_all("meta"))
+
     def identifiers(self):
         return {attributes["id"] for _, attributes in self.elements if "id" in attributes}
 
@@ -80,7 +83,7 @@ def check_internal_links(pages, site_directory):
 def check_main_heading(pages, site_directory):
     for page in pages:
         count = len(page.find_all("h1"))
-        if count != 1:
+        if count != 1 and not page.is_redirect():
             yield f"{page.name}: expected one h1, found {count}"
 
 
@@ -100,6 +103,8 @@ def check_code_block_colours(pages, site_directory):
 
 def check_title_and_description(pages, site_directory):
     for page in pages:
+        if page.is_redirect():
+            continue
         if not page.title.strip():
             yield f"{page.name}: no title"
         descriptions = [

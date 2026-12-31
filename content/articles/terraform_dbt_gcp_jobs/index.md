@@ -4,7 +4,7 @@ title: "Using DBT on Cloud Run Jobs: A Secure Terraform Approach"
 description: "A secure, cost-efficient implementation of dbt on GCP using Cloud Run Jobs and Terraform."
 date: 2024-10-22T09:26:23+02:00
 lastmod: 2024-12-30T15:00:00+02:00
-tags: ["Terraform", "Google Cloud Plaform (GCP)", "Data Build Tool (dbt)", "Data Engineering"]
+tags: ["Terraform", "Google Cloud Platform (GCP)", "Data Build Tool (dbt)", "Data Engineering"]
 draft: false
 ---
 
