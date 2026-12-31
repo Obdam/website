@@ -72,6 +72,8 @@ def check_internal_links(pages, site_directory):
                 continue
             file = site_directory / unquote(target.path).lstrip("/")
             if file.is_dir():
+                if not target.path.endswith("/"):
+                    yield f"{page.name}: the link to {link} needs a slash at the end to avoid a redirect"
                 file /= "index.html"
             if not file.is_file():
                 yield f"{page.name}: broken link to {link}"
