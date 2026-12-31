@@ -38,7 +38,7 @@ This is a personal website and blog for a developer from the Netherlands. The to
   └── diagram.svg
 ```
 - Define archetypes in `archetypes/` for consistent frontmatter across content types.
-- Use taxonomies (tags, categories) consistently; define them in `config.toml`.
+- Use tags consistently. They are the only taxonomy, defined in `config.toml`.
 
 ### Asset Pipeline
 

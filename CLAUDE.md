@@ -110,7 +110,7 @@ The workflow runs Hugo from its official container image. The version is set in 
 
 - Site configuration is in `config.toml` (TOML format)
 - Syntax highlighting uses the `github-dark` colours in `code_block.css`, loaded only on articles, with line numbers enabled
-- Taxonomies: tags and categories are enabled
+- Taxonomies: only tags are enabled
 - Section pages menu is automatically generated from content sections
 - SEO meta tags, Open Graph, and Twitter Cards are configured in head.html partial
 - Canonical URLs, sitemap, and favicon support included
