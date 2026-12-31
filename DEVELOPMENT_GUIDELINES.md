@@ -220,4 +220,4 @@ The content is not for AI: not for training, not for search, and not for answers
 
 - Give images a width and height, so the text does not jump.
 - The first image on a page loads right away, and the others only when needed.
-- Fonts come from this site, and are loaded early.
+- Fonts come from this site, and are loaded early. The files are reduced to what the site uses: Inter has the weights 400 to 700, and Noto Sans Mono only 400.
