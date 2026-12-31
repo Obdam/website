@@ -95,6 +95,18 @@ def check_main_heading(pages, site_directory):
             yield f"{page.name}: expected one h1, found {count}"
 
 
+def check_heading_levels(pages, site_directory):
+    for page in pages:
+        previous_level = 0
+        for tag, attributes in page.elements:
+            if re.fullmatch("h[1-6]", tag):
+                level = int(tag[1])
+                if level > previous_level + 1:
+                    name = attributes.get("id") or "without an address"
+                    yield f"{page.name}: the {tag} {name} skips a heading level"
+                previous_level = level
+
+
 def check_alternative_text(pages, site_directory):
     for page in pages:
         for image in page.find_all("img"):
@@ -222,6 +234,7 @@ def check_unique_addresses(pages, site_directory):
 CHECKS = [
     check_internal_links,
     check_main_heading,
+    check_heading_levels,
     check_alternative_text,
     check_image_location,
     check_preview_image,
