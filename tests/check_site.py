@@ -7,6 +7,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -151,12 +152,30 @@ def check_date_notation(pages, site_directory):
 
 
 def check_structured_data(pages, site_directory):
+    expected_properties = {
+        "WebSite": ["name", "url"],
+        "ProfilePage": ["mainEntity"],
+        "BlogPosting": ["headline", "author", "datePublished", "dateModified"],
+    }
     for page in pages:
+        types = []
         for text in page.structured_data:
             try:
-                json.loads(text)
+                data = json.loads(text)
             except json.JSONDecodeError as error:
                 yield f"{page.name}: invalid structured data, {error}"
+                continue
+            types.append(data.get("@type"))
+            for name in expected_properties.get(data.get("@type"), []):
+                if not data.get(name):
+                    yield f"{page.name}: no {name} in the structured data"
+            for name in ("datePublished", "dateModified"):
+                if name in data and datetime.fromisoformat(data[name]).tzinfo is None:
+                    yield f"{page.name}: {name} in the structured data has no time zone"
+
+        is_article = any(meta.get("content") == "article" for meta in page.find_all("meta"))
+        if is_article and types != ["BlogPosting"]:
+            yield f"{page.name}: an article needs structured data of the type BlogPosting"
 
 
 def check_unique_addresses(pages, site_directory):

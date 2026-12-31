@@ -338,21 +338,7 @@ Use HTML and CSS first. Use JavaScript only when they cannot do the job, or when
 
 - Generate XML sitemap (Hugo's built-in `sitemap.xml`).
 - Provide `robots.txt` allowing crawling of public content.
-- Implement structured data (JSON-LD) for articles:
-```html
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "{{ .Title }}",
-    "datePublished": "{{ .Date.Format "2006-01-02" }}",
-    "author": {
-      "@type": "Person",
-      "name": "Cas Obdam"
-    }
-  }
-  </script>
-```
+- Describe pages with structured data (JSON-LD) in `_partials/structured_data.html`: `WebSite` for the homepage, `ProfilePage` for About and `BlogPosting` for articles.
 - Validate with Google Rich Results Test.
 
 ## Performance Targets
