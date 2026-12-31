@@ -1,5 +1,5 @@
 # website
-Personal website. Custom theme writen with tears by me.
+Personal website. Custom theme written with tears by me.
 
 ## Checking the site
 

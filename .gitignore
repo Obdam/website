@@ -12,6 +12,7 @@ __pycache__
 
 # Hugo generated output
 /public/
+.hugo_build.lock
 
 # Lighthouse reports
 /.lighthouseci/

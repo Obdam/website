@@ -32,10 +32,10 @@ hugo --gc --minify
 
 ```bash
 # Create a new blog post in the articles section
-hugo new content/articles/post-name/index.md
+hugo new content articles/post_name/index.md
 
 # Create a new page
-hugo new content/page-name.md
+hugo new content page_name.md
 ```
 
 ## Architecture
@@ -45,6 +45,7 @@ hugo new content/page-name.md
 ```
 .
 ├── config.toml              # Main Hugo configuration
+├── archetypes/             # Templates for new content
 ├── content/                 # All content files (markdown)
 │   ├── _index.md           # Homepage content
 │   ├── about.md            # About page
@@ -67,9 +68,12 @@ hugo new content/page-name.md
 │   │   ├── _markup/        # How Markdown links and images become HTML
 │   │   └── _partials/      # Reusable components (head.html, header.html, footer.html)
 │   └── static/
-│       └── fonts/          # Custom fonts (Inter, Noto Sans Mono)
-├── layouts/                # Project-level layout overrides
-├── static/                 # Static assets copied to output
+│       ├── favicon/        # Monogram
+│       ├── fonts/          # Custom fonts (Inter, Noto Sans Mono)
+│       └── robots.txt      # Which crawlers are welcome
+├── tests/check_site.py     # Checks for the built site
+├── lighthouserc.json       # Pages and minimum scores for Lighthouse
+├── .github/                # Workflow, Dependabot and the Hugo version
 └── public/                 # Generated site (git-ignored, deployed via Actions)
 ```
 
