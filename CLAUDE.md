@@ -74,7 +74,7 @@ The custom theme (`obdamTheme`) is structured around:
 2. **Partials**: Modular components in `layouts/partials/` for head (meta tags, SEO, favicons, inline theme script), header (navigation, logo, theme toggle), footer (copyright, social links), and list items
 3. **Content Types**: Different layouts for homepage, single pages, article posts, list pages, and taxonomy pages
 4. **Styling**: Modular CSS in `assets/css/` (base.css, layout.css, components.css) processed through Hugo Pipes: concatenated, minified, and inlined into `<head>` (no render-blocking stylesheet request)
-5. **Theme Toggle**: Class-based dark/light mode with inline script in `<head>` for flash-free loading, an accessible `<button>` toggle (revealed by JS), and localStorage persistence; no-JS visitors get the site default (dark + Ocean) with both toggle buttons hidden
+5. **Theme Toggle**: Class-based dark/light mode with inline script in `<head>` for flash-free loading, an accessible `<button>` toggle, and localStorage persistence; no-JS visitors get the site default (dark + Ocean), and CSS (`@media (scripting: none)`) hides both toggle buttons
 
 ### Styling System
 

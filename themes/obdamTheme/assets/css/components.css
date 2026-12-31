@@ -40,7 +40,13 @@ header nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.35rem;
+}
+
+@media (min-width: 22em) {
+    header nav {
+        gap: 0.5rem;
+    }
 }
 
 header nav a {
@@ -86,9 +92,15 @@ header .logo {
     cursor: pointer;
 }
 
-/* JavaScript removes the hidden attribute; without it the button stays gone */
-.icon-toggle[hidden] {
-    display: none;
+.display-preferences {
+    display: contents;
+}
+
+/* The buttons need JavaScript, so without it they disappear along with their dots */
+@media (scripting: none) {
+    .display-preferences {
+        display: none;
+    }
 }
 
 .icon-toggle .icon {

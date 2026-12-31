@@ -4,9 +4,6 @@
 
     if (!toggle) return;
 
-    // The button only works with JavaScript, so it ships hidden
-    toggle.hidden = false;
-
     // Ocean is the default palette; pressed = Forest engaged
     const isForest = () => root.classList.contains('palette-forest');
     toggle.setAttribute('aria-pressed', String(isForest()));
