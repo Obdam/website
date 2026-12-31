@@ -3,7 +3,7 @@ layout: "single"
 title: "Using DBT on Cloud Run Jobs: A Secure Terraform Approach"
 description: "A secure, cost-efficient implementation of dbt on GCP using Cloud Run Jobs and Terraform."
 date: 2024-10-22T09:26:23+02:00
-lastmod: 2024-12-30T15:00:00+02:00
+lastmod: 2024-12-30T15:00:00+01:00
 tags: ["Terraform", "Google Cloud Platform (GCP)", "Data Build Tool (dbt)", "Data Engineering"]
 draft: false
 ---
@@ -14,7 +14,7 @@ When we started to build a Data Warehouse (DWH) at Hunt & Hackett, the goal was 
 
 Enter data build tool (dbt) - our SQL-implementation of choice for our AI-based Data Warehouses. But how do you deploy dbt in a cloud environment? In this blog post, we'll dive into how to secure your secrets, how you can implement the principle of least privilege with fine-grained IAM policies, and how you can easily add a new dbt SQL model with one pull request. This is all done using Terraform - no web browser is needed.
 
-To tackle this challenge, the data team devised a data management strategy. Because our precise AI and analytics use cases were not clear yet at the time of development, we settled on the [Medallion Architecture](https://www.databricks.com/glossary/medallion-architecture) to organise our DWH. Initially coined by Databricks, the Medaillon Architecture organises data into a raw section ('bronze'), a filtered/cleaned section ('silver'), and a production section ('gold'). We found this approach of data management both flexible and relatively organised, making it a perfect start for our DWH's data organisation.  
+To tackle this challenge, the data team devised a data management strategy. Because our precise AI and analytics use cases were not clear yet at the time of development, we settled on the [Medallion Architecture](https://www.databricks.com/glossary/medallion-architecture) to organise our DWH. Initially coined by Databricks, the Medallion Architecture organises data into a raw section ('bronze'), a filtered/cleaned section ('silver'), and a production section ('gold'). We found this approach of data management both flexible and relatively organised, making it a perfect start for our DWH's data organisation.  
 
 ![Medallion Architecture diagram: raw data enters the bronze layer, becomes filtered and cleaned data in the silver layer, and ends as production data in the gold layer.](medallion_architecture.svg)
 
