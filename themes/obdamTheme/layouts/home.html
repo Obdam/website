@@ -4,17 +4,7 @@
     {{ .Content }}
     <hr>
     <h2>Latest Articles</h2>
-    <section class="latest-articles">
-        {{ $articles := where .Site.RegularPages "Section" "articles" }}
-        {{ if gt (len $articles) 0 }}
-        <ul>
-            {{ range first 5 $articles }}
-            {{- partial "list_item.html" (dict "page" . "level" 3) -}}
-            {{ end }}
-        </ul>
-        {{ else }}
-        <p><i>No articles are available at the moment.</i></p>
-        {{ end }}
-    </section>
+    {{ $articles := where site.RegularPages "Section" "articles" }}
+    {{ partial "article_list.html" (dict "pages" (first 5 $articles) "headingLevel" 3) }}
 </main>
 {{ end }}

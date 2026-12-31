@@ -78,7 +78,7 @@ hugo new content/page-name.md
 The custom theme (`obdamTheme`) is structured around:
 
 1. **Base Template**: `layouts/baseof.html` defines the HTML structure and includes partials for head, header, footer, and theme_toggle.js script
-2. **Partials**: Modular components in `layouts/_partials/` for head (meta tags, SEO, favicons, inline theme script), header (navigation, logo, theme toggle), footer (copyright, social links), and list items
+2. **Partials**: Modular components in `layouts/_partials/` for head (meta tags, SEO, favicons, inline theme script), header (navigation, logo, theme toggle), footer (copyright, social links), icons, and the article list with its cards
 3. **Content Types**: Different layouts for homepage, single pages, article posts, list pages, and taxonomy pages
 4. **Styling**: Modular CSS in `assets/css/` (base.css, layout.css, components.css) processed through Hugo Pipes: concatenated, minified, and inlined into `<head>` (no render-blocking stylesheet request)
 5. **Theme Toggle**: Class-based dark/light mode with inline script in `<head>` for flash-free loading, an accessible `<button>` toggle, and localStorage persistence; no-JS visitors get the site default (dark + Ocean), and CSS (`@media (scripting: none)`) hides both toggle buttons

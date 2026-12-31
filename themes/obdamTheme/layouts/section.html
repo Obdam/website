@@ -1,20 +1,7 @@
 {{ define "main" }}
 <main id="main-content">
-    <!-- "{{ .Content }}" pulls from the markdown content of the corresponding _index.md -->
     <h1>{{ .Title }}</h1>
     {{ .Content }}
-    <section class="latest-articles">
-        {{ $articles := where .Site.RegularPages "Section" "articles" }}
-        {{ if gt (len $articles) 0 }}
-        <ul>
-            {{ range $articles }}
-            {{- partial "list_item.html" (dict "page" . "level" 2) -}}
-            {{ end }}
-        </ul>
-        {{ else }}
-        <p><i>No articles are available at the moment.</i></p>
-        {{ end }}
-    </section>
+    {{ partial "article_list.html" (dict "pages" .RegularPages "headingLevel" 2) }}
 </main>
-
 {{ end }}
