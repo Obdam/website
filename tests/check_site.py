@@ -96,6 +96,14 @@ def check_alternative_text(pages, site_directory):
                 yield f"{page.name}: no alt attribute on {image.get('src')}"
 
 
+def check_image_location(pages, site_directory):
+    for page in pages:
+        for image in page.find_all("img"):
+            address = urljoin(page.url, image.get("src") or "")
+            if not address.startswith(SITE_URL):
+                yield f"{page.name}: image from another site, {address}"
+
+
 def check_code_block_colours(pages, site_directory):
     for page in pages:
         count = sum("style" in attributes for tag, attributes in page.elements if tag in ("pre", "span"))
@@ -138,6 +146,7 @@ CHECKS = [
     check_internal_links,
     check_main_heading,
     check_alternative_text,
+    check_image_location,
     check_code_block_colours,
     check_title_and_description,
     check_structured_data,

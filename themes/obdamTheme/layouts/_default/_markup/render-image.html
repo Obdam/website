@@ -1,6 +1,7 @@
 {{- $image := .Page.Resources.Get .Destination -}}
 {{- $isFirst := eq .Ordinal 0 -}}
-{{- if $image -}}
+{{- $isVector := strings.HasSuffix .Destination ".svg" -}}
+{{- if and $image (not $isVector) -}}
 {{- $largestWidth := math.Min $image.Width 1600 | int -}}
 {{- $variants := slice -}}
 {{- range slice 480 800 1200 -}}

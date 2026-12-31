@@ -16,7 +16,7 @@ Enter data build tool (dbt) - our SQL-implementation of choice for our AI-based 
 
 To tackle this challenge, the data team devised a data management strategy. Because our precise AI and analytics use cases were not clear yet at the time of development, we settled on the [Medallion Architecture](https://www.databricks.com/glossary/medallion-architecture) to organise our DWH. Initially coined by Databricks, the Medaillon Architecture organises data into a raw section ('bronze'), a filtered/cleaned section ('silver'), and a production section ('gold'). We found this approach of data management both flexible and relatively organised, making it a perfect start for our DWH's data organisation.  
 
-![Medallion Architecture diagram: batch and streaming data moves through a bronze layer with raw data, a silver layer with filtered and cleaned data, and a gold layer with business-level aggregates, for use in BI and machine learning.](https://www.huntandhackett.com/hs-fs/hubfs/image-20240621-085612.png)
+![Medallion Architecture diagram: raw data enters the bronze layer, becomes filtered and cleaned data in the silver layer, and ends as production data in the gold layer.](medallion_architecture.svg)
 
 To implement such data architecture into our DWH of choice (Google BigQuery), we searched for several solutions. Our main requirement was that the data is manageable with a mainstream programming language, preferably Python or SQL. Also, we wanted to store our source code in Git and either maintain the tool as a container, or as a fully-managed solution.
 
