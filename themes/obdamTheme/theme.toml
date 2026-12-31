@@ -8,7 +8,7 @@ description = ""
 homepage = ""
 tags = []
 features = []
-min_version = "0.164.0"
+min_version = "0.173.2"
 
 [author]
   name = "Cas Obdam"

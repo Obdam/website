@@ -9,7 +9,7 @@ As a start, read the DEVELOPMENT_GUIDELINES.md file first. This is your developm
 This is a personal website built with Hugo (static site generator) using a custom theme called `obdamTheme`. The site is deployed to GitHub Pages via GitHub Actions on pushes to the `master` branch.
 
 - **Base URL**: https://cas.obdam.xyz/
-- **Hugo Version**: 0.164.0 (extended)
+- **Hugo Version**: 0.173.2
 - **Theme**: obdamTheme (custom-built)
 - **Deployment**: GitHub Pages via GitHub Actions workflow
 
@@ -99,14 +99,12 @@ The theme uses CSS custom properties with:
 
 ## Deployment
 
-The site automatically deploys to GitHub Pages when changes are pushed to `master` branch:
+The workflow in `.github/workflows/website.yaml` runs on every pull request and on every push to `master`:
 
-1. GitHub Actions workflow (`.github/workflows/hugo.yaml`) triggers on push to master
-2. Workflow installs Hugo CLI (extended version 0.164.0)
-3. Builds the site with `hugo --gc --minify`
-4. Deploys to GitHub Pages from the `./public` directory
+1. **Build and check**: installs Hugo, builds the site (warnings are errors) and runs `tests/check_site.py`
+2. **Deploy**: publishes the site to GitHub Pages, only from `master` and only when the checks pass
 
-**Important**: The workflow uses Hugo extended version 0.164.0. When updating Hugo version, update both locally and in the workflow file.
+**Important**: Use the same Hugo version locally and in the workflow. When updating it, change both `HUGO_VERSION` and `HUGO_CHECKSUM`; the checksum is listed in the `checksums.txt` file of the Hugo release.
 
 ## Configuration Notes
 
