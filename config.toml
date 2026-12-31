@@ -20,7 +20,6 @@ description = "Cas Obdam is a Data and DevOps Engineer based in Amsterdam, the N
 name = "Cas Obdam"
 page = "/about"
 fediverse = "@obdam@mstdn.social"
-twitter = "@Cas710"
 
 [[params.social]]
 name = "Bluesky"
