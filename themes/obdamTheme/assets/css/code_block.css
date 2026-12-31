@@ -20,7 +20,6 @@
 /* Line numbers render inline (lineNumbersInTable=false) and
    code_block.css makes them non-selectable, so copy-paste yields clean code */
 
-/* Scrollbar styling for code blocks */
 .article .highlight pre::-webkit-scrollbar {
     height: 0.5rem;
     width: 0.5rem;

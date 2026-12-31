@@ -1,5 +1,3 @@
-/* Components: navigation, cards, blog elements */
-
 /* Hidden through .visually-hidden until it has focus */
 .skip-link {
     position: fixed;
@@ -16,8 +14,6 @@
     z-index: 9999;
 }
 
-/* Navigation */
-/* Flex container: whitespace between items collapses, no markup hacks needed */
 header nav,
 footer nav {
     display: flex;
@@ -82,8 +78,6 @@ footer .copyright {
     vertical-align: -0.125em;
 }
 
-/* Header icon toggles (theme, palette): real buttons, focusable and
-   keyboard-operable */
 .icon-toggle {
     display: inline-flex;
     align-items: center;
@@ -120,14 +114,12 @@ footer .copyright {
     display: none;
 }
 
-/* Article lists */
 .article-list ul {
     list-style: none;
     padding: 0;
     margin-bottom: var(--space-medium);
 }
 
-/* 404 page ASCII art (decorative, aria-hidden in markup) */
 .ascii-404 {
     margin-block: var(--space-extra-large) var(--space-large);
     font-family: var(--font-monospace);
@@ -138,7 +130,6 @@ footer .copyright {
     overflow-x: auto;
 }
 
-/* Blockquote */
 blockquote {
     background-color: var(--background-color-secondary);
     border: 1px solid var(--border-color);
@@ -150,8 +141,6 @@ blockquote p {
     margin: 0;
 }
 
-/* Cards: flat 1px borders, no shadows - the hover/focus border tint is the
-   affordance */
 .article-card {
     background-color: var(--background-color-secondary);
     border: 1px solid var(--border-color);
@@ -161,9 +150,7 @@ blockquote p {
     transition: border-color var(--transition-normal);
 }
 
-/* Hover highlights state, not position: the border tints to the accent and
-   the title underlines, marking where the click goes. Gated on hover-capable
-   pointers so touch devices don't get stuck in a sticky hover state. */
+/* Only for devices that can hover, or the highlight sticks after a tap on a touchscreen */
 @media (hover: hover) and (pointer: fine) {
     .article-card:hover {
         border-color: var(--card-hover-border);
@@ -174,7 +161,6 @@ blockquote p {
     }
 }
 
-/* Keyboard parity: focusing the title link highlights the whole card */
 .article-card:focus-within {
     border-color: var(--card-hover-border);
 }
@@ -183,7 +169,7 @@ blockquote p {
     text-decoration-color: var(--accent-color);
 }
 
-/* Same visual size regardless of heading level (h2 on lists, h3 on the homepage) */
+/* The heading level differs per page, but the size should not */
 .article-card .article-card-title {
     margin-top: 0;
     margin-bottom: var(--space-small);
@@ -193,7 +179,7 @@ blockquote p {
     letter-spacing: var(--letter-spacing-normal);
 }
 
-/* Underline is always present but transparent, so it can fade in smoothly */
+/* The underline is transparent instead of absent, so it can fade in */
 .article-card .article-card-title a {
     color: inherit;
     text-decoration-line: underline;
@@ -205,12 +191,10 @@ blockquote p {
     margin: 0;
 }
 
-/* Blog post header: title, meta, and tags stacked, closed by a hairline */
 .article header {
     margin-block-end: var(--space-large);
 }
 
-/* Inset hairline, matching the site's hr proportions */
 .article header::after {
     content: "";
     display: block;
@@ -249,7 +233,6 @@ blockquote p {
     opacity: 0.8;
 }
 
-/* Inline code */
 code:not([class*="language-"]):not(.highlight code) {
     font-size: 0.85em;
     padding: 0.15em 0.4em;
@@ -258,7 +241,6 @@ code:not([class*="language-"]):not(.highlight code) {
     border-radius: var(--border-radius-small);
 }
 
-/* All code elements */
 code {
     font-family: var(--font-monospace);
     font-size: var(--font-size-small);
@@ -266,7 +248,6 @@ code {
     tab-size: 2;
 }
 
-/* Blog tags */
 .tag-index {
     display: flex;
     flex-wrap: wrap;
@@ -291,7 +272,6 @@ code {
     color: var(--accent-color);
 }
 
-/* Tag pills */
 .tag-list {
     display: flex;
     flex-wrap: wrap;
@@ -325,7 +305,6 @@ code {
     border-color: var(--accent-secondary);
 }
 
-/* External link icon styling */
 .external-link-icon {
     width: 0.75em;
     height: 0.75em;
