@@ -179,6 +179,25 @@ def check_structured_data(pages, site_directory):
             yield f"{page.name}: an article needs structured data of the type BlogPosting"
 
 
+def check_feeds(pages, site_directory):
+    for file in sorted(site_directory.rglob("index.xml")):
+        name = file.relative_to(site_directory).as_posix()
+        try:
+            ElementTree.parse(file)
+        except ElementTree.ParseError as error:
+            yield f"{name}: invalid feed, {error}"
+
+    addresses = [
+        item.findtext("link")
+        for item in ElementTree.parse(site_directory / "index.xml").iterfind("channel/item")
+    ]
+    if not addresses:
+        yield "index.xml: the feed has no articles"
+    for address in addresses:
+        if not address.startswith(urljoin(SITE_URL, "articles/")):
+            yield f"index.xml: {address} is not an article"
+
+
 def check_crawlers(pages, site_directory):
     robots = RobotFileParser()
     robots.parse((site_directory / "robots.txt").read_text(encoding="utf-8").splitlines())
@@ -211,6 +230,7 @@ CHECKS = [
     check_date_notation,
     check_structured_data,
     check_unique_addresses,
+    check_feeds,
     check_crawlers,
 ]
 
