@@ -16,9 +16,12 @@ body {
     margin-block: var(--space-extra-large);
 }
 
-.prose p {
-    hyphens: auto;
-    -webkit-hyphens: auto;
+/* Only narrow lines need broken words to avoid large gaps at the end */
+@media (width < 48em) {
+    .prose p {
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
 }
 
 .prose li {
