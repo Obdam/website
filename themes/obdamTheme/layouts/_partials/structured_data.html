@@ -11,12 +11,8 @@
     "publisher" (dict "@type" "Person" "name" $author.name)
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
 -}}
-{{- with .Params.image -}}
-{{- with $.Resources.Get . -}}
+{{- with partial "article_image.html" . -}}
 {{- $schema = merge $schema (dict "image" .Permalink) -}}
-{{- else -}}
-{{- $schema = merge $schema (dict "image" (. | absURL)) -}}
-{{- end -}}
 {{- end }}
 <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{ end }}

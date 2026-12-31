@@ -22,6 +22,7 @@ description = "Cas Obdam is a Data and DevOps Engineer based in Amsterdam, the N
 
 [params.author]
 name = "Cas Obdam"
+occupation = "Data and DevOps Engineer"
 page = "/about"
 fediverse = "@obdam@mstdn.social"
 

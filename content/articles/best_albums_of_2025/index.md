@@ -4,6 +4,7 @@ description: "All my favourite albums of 2025, and a little bit more."
 date: 2025-12-28T13:00:00+01:00
 tags: ["Music"]
 image: "getting_killed.jpg"
+image_description: "Album cover of the album 'Getting Killed' by the band Geese."
 draft: false
 ---
 

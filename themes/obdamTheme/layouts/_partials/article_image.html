@@ -1,0 +1,10 @@
+{{- /* Returns the image from the front matter in a size for link previews, or nothing if there is none */ -}}
+{{- $preview := false -}}
+{{- with .Params.image -}}
+{{- with $.Resources.Get . -}}
+{{- $preview = .Fit "1200x1200 jpg q80" -}}
+{{- else -}}
+{{- errorf "%s: there is no image named %q in this folder" $.File.Path . -}}
+{{- end -}}
+{{- end -}}
+{{- return $preview -}}

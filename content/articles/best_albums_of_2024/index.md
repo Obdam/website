@@ -4,6 +4,7 @@ description: "My top albums and other great music I listened to in 2024."
 date: 2024-12-31T15:00:00+01:00
 tags: ["Music"]
 image: "imaginal_disk.jpg"
+image_description: "Album cover of Magdalena Bay's Imaginal Disk."
 draft: false
 ---
 

@@ -325,8 +325,8 @@ Use HTML and CSS first. Use JavaScript only when they cannot do the job, or when
 - Unique `<title>` under 60 characters, primary keyword near the beginning.
 - Unique `<meta name="description">` under 160 characters.
 - Canonical URL: `<link rel="canonical" href="{{ .Permalink }}">`.
-- Open Graph tags: `og:title`, `og:description`, `og:image`, `og:url`, `og:type`.
-- Twitter Card tags: `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`.
+- Open Graph tags: `og:title`, `og:description`, `og:image` with its size and description, `og:url`, `og:type`.
+- `twitter:card` for the size of the preview on X, which reads the rest from the Open Graph tags.
 
 ### Structure
 
