@@ -1,6 +1,6 @@
 ---
 title: "Top Albums of 2026"
-description: "My 2026 hall of fame for albums."
+description: "My 2026 album hall of fame."
 date: 2026-12-31T16:11:27+01:00
 tags: ["Music"]
 image: "train_on_the_island.jpg"
