@@ -1,7 +1,7 @@
 {{ define "main" }}
 <main id="main-content">
     <h1>{{ .Title }}</h1>
-    <ul class="blog-tags">
+    <ul class="tag-index">
         {{ range .Data.Terms.Alphabetical }}
         <li><a href="{{ .Page.Permalink }}">{{ .Page.Title }}</a> ({{ .Count }})</li>
         {{ end }}

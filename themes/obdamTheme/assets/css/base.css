@@ -32,35 +32,33 @@
     font-size: 100%;
 
     /* Typography (minor third scale, 1.2) */
-    --font-main: 'Inter', sans-serif;
-    --font-mono: 'Noto Sans Mono', monospace;
-    --font-size-sm: 0.833rem;      /* captions, metadata */
+    --font-text: 'Inter', sans-serif;
+    --font-monospace: 'Noto Sans Mono', monospace;
+    --font-size-small: 0.833rem;      /* captions, metadata */
     --font-size-base: 1rem;        /* body text */
-    --font-size-lg: 1.2rem;        /* h3, lead paragraphs */
-    --font-size-xl: 1.44rem;       /* h2 */
-    --font-size-2xl: 1.728rem;     /* reserved for display text */
-    --font-size-3xl: 2.074rem;     /* h1 */
-    --font-size-4xl: 2.488rem;     /* reserved for display text */
+    --font-size-large: 1.2rem;        /* h3, lead paragraphs */
+    --font-size-extra-large: 1.44rem;       /* h2 */
+    --font-size-huge: 2.074rem;     /* h1 */
     --line-height-tight: 1.2;      /* headings */
     --line-height-normal: 1.6;     /* body text */
     --line-height-relaxed: 1.7;    /* small text */
-    --tracking-tight: -0.02em;     /* large headings */
-    --tracking-normal: 0;          /* body text */
-    --tracking-wide: 0.01em;       /* small text */
+    --letter-spacing-tight: -0.02em;     /* large headings */
+    --letter-spacing-normal: 0;          /* body text */
+    --letter-spacing-wide: 0.01em;       /* small text */
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
 
     /* Spacing (4px rhythm), measure, radii */
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
-    --space-2xl: 3rem;
-    --measure-base: 40rem;
-    --border-radius-sm: 0.25rem;
-    --border-radius-md: 0.5rem;
+    --space-extra-small: 0.25rem;
+    --space-small: 0.5rem;
+    --space-medium: 1rem;
+    --space-large: 1.5rem;
+    --space-extra-large: 2rem;
+    --space-huge: 3rem;
+    --content-width: 40rem;
+    --border-radius-small: 0.25rem;
+    --border-radius-medium: 0.5rem;
 
     /* Motion */
     --ease-out: cubic-bezier(0.25, 0, 0.5, 1);
@@ -123,9 +121,9 @@
     --shadow-accent-color: var(--shadow-color-inverted);
     --accent-color: var(--ramp-accent-dark);
     --accent-hover: var(--ramp-accent-hover-dark);
-    --accent-2: var(--ramp-accent-hover-dark);
-    --accent-2-contrast: var(--near-black);
-    --accent-2-alpha: var(--ramp-accent2-alpha-dark);
+    --accent-secondary: var(--ramp-accent-hover-dark);
+    --accent-secondary-contrast: var(--near-black);
+    --accent-secondary-transparent: var(--ramp-accent2-alpha-dark);
     --card-hover-border: var(--ramp-card-border-dark);
     --alert-color: var(--brick-ember-light);
     --text-muted: var(--text-muted-dark);
@@ -158,9 +156,9 @@
     --shadow-accent-color: var(--shadow-color);
     --accent-color: var(--ramp-accent-light);
     --accent-hover: var(--ramp-accent-hover-light);
-    --accent-2: var(--ramp-accent2-light);
-    --accent-2-contrast: var(--ramp-accent2-contrast-light);
-    --accent-2-alpha: var(--ramp-accent2-alpha-light);
+    --accent-secondary: var(--ramp-accent2-light);
+    --accent-secondary-contrast: var(--ramp-accent2-contrast-light);
+    --accent-secondary-transparent: var(--ramp-accent2-alpha-light);
     --card-hover-border: var(--ramp-card-border-light);
     --alert-color: var(--brick-ember);
     --text-muted: var(--text-muted-light);
@@ -187,10 +185,10 @@
 }
 
 body {
-    font-family: var(--font-main);
+    font-family: var(--font-text);
     font-size: var(--font-size-base);
     line-height: var(--line-height-normal);
-    letter-spacing: var(--tracking-normal);
+    letter-spacing: var(--letter-spacing-normal);
     tab-size: 2;
 
     /* Font rendering optimisation */
@@ -215,22 +213,22 @@ h4,
 h5,
 h6 {
     margin: 1rem 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-monospace);
     line-height: var(--line-height-tight);
 }
 
 h1 {
-    font-size: var(--font-size-3xl);
-    letter-spacing: var(--tracking-tight);
+    font-size: var(--font-size-huge);
+    letter-spacing: var(--letter-spacing-tight);
 }
 
 h2 {
-    font-size: var(--font-size-xl);
-    letter-spacing: var(--tracking-tight);
+    font-size: var(--font-size-extra-large);
+    letter-spacing: var(--letter-spacing-tight);
 }
 
 h3 {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-large);
 }
 
 h4 {
@@ -239,14 +237,14 @@ h4 {
 
 h5,
 h6 {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-small);
 }
 
 /* Typography - Body elements */
 p,
 ul,
 ol {
-    margin-block: var(--space-md);
+    margin-block: var(--space-medium);
 }
 
 /* Remove top margin when following a heading */
@@ -261,9 +259,9 @@ h6+p {
 
 /* Small text */
 small {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-small);
     line-height: var(--line-height-relaxed);
-    letter-spacing: var(--tracking-wide);
+    letter-spacing: var(--letter-spacing-wide);
 }
 
 a {
@@ -279,8 +277,8 @@ a:hover {
 
 /* Text selection showcases the active palette's secondary hue */
 ::selection {
-    background-color: var(--accent-2);
-    color: var(--accent-2-contrast);
+    background-color: var(--accent-secondary);
+    color: var(--accent-secondary-contrast);
 }
 
 header a:hover {
@@ -301,7 +299,7 @@ hr {
 }
 
 /* Screen reader only - accessible hidden text */
-.sr-only {
+.visually-hidden {
     position: absolute;
     width: 1px;
     height: 1px;

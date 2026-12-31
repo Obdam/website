@@ -116,10 +116,10 @@ Use a consistent ratio for heading sizes. Recommended scales:
 Example using Minor Third (1.2):
 ```css
 --scale-ratio: 1.2;
---font-size-sm: calc(1rem / var(--scale-ratio));        /* ~0.833rem */
+--font-size-small: calc(1rem / var(--scale-ratio));        /* ~0.833rem */
 --font-size-base: 1rem;                                  /* 16px */
---font-size-lg: calc(1rem * var(--scale-ratio));        /* ~1.2rem */
---font-size-xl: calc(1rem * var(--scale-ratio) * var(--scale-ratio)); /* ~1.44rem */
+--font-size-large: calc(1rem * var(--scale-ratio));        /* ~1.2rem */
+--font-size-extra-large: calc(1rem * var(--scale-ratio) * var(--scale-ratio)); /* ~1.44rem */
 /* Continue pattern for h1–h6 */
 ```
 
@@ -195,7 +195,8 @@ For long-form content (articles, blog posts), apply these combined settings:
 
 ### Naming
 
-- Use kebab-case for class names: `.post-header`, `.nav-link`.
+- Use kebab-case for class names: `.article-card`, `.skip-link`.
+- Write names in full, for classes as well as variables: `--font-size-small`, not `--font-size-sm`.
 - Prefer descriptive, content-agnostic names: `.card` not `.blue-box`.
 - Avoid overly generic names that risk collisions: `.container` is fine, `.wrapper` everywhere is not.
 
@@ -236,7 +237,7 @@ This project uses **inline SVG icons** rather than icon fonts (Font Awesome, etc
 3. Set `fill="currentColor"` on the `<path>` element, so the icon follows the text colour
 4. Use it in a template; `class` is optional and defaults to `icon`:
 ```go-html-template
-{{ partial "icon.html" (dict "name" "calendar" "class" "icon-meta") }}
+{{ partial "icon.html" (dict "name" "calendar" "class" "article-metadata-icon") }}
 ```
 
 ### Icon CSS Classes
@@ -244,7 +245,7 @@ This project uses **inline SVG icons** rather than icon fonts (Font Awesome, etc
 | Class | Size | Use Case |
 |-------|------|----------|
 | `.icon` | 1em × 1em | Default size, inherits from parent font-size |
-| `.icon-meta` | 0.9em × 0.9em | Blog metadata icons (date, reading time) |
+| `.article-metadata-icon` | 0.9em × 0.9em | Blog metadata icons (date, reading time) |
 | `.external-link-icon` | 0.75em × 0.75em | External link indicator |
 
 ### Styling Icons
@@ -266,7 +267,7 @@ Icons use `fill="currentColor"` to inherit text colour. Style them via CSS:
 - For icons that convey meaning, add visually hidden text:
 ```go-html-template
 {{ partial "icon.html" (dict "name" "calendar") }}
-<span class="sr-only">Description of action</span>
+<span class="visually-hidden">Description of action</span>
 ```
 
 ## JavaScript Standards

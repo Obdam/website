@@ -4,7 +4,7 @@
 {{- $isAnchor := hasPrefix .Destination "#" -}}
 
 {{- if $isExternal -}}
-<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }} target="_blank" rel="noopener noreferrer">{{ .Text | safeHTML }}{{ partial "icon.html" (dict "name" "external_link" "class" "external-link-icon") }}<span class="sr-only"> (opens in new tab)</span></a>
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }} target="_blank" rel="noopener noreferrer">{{ .Text | safeHTML }}{{ partial "icon.html" (dict "name" "external_link" "class" "external-link-icon") }}<span class="visually-hidden"> (opens in new tab)</span></a>
 {{- else -}}
 <a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- end -}}

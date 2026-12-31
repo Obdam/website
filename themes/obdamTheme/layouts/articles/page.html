@@ -1,21 +1,21 @@
 {{ define "main" }}
 <main id="main-content">
-    <article class="blog-post">
+    <article class="article">
         <header>
             <h1>{{ .Title }}</h1>
-            <p class="blog-meta">
+            <p class="article-metadata">
                 <span>
-                    {{ partial "icon.html" (dict "name" "calendar" "class" "icon-meta") }}
+                    {{ partial "icon.html" (dict "name" "calendar" "class" "article-metadata-icon") }}
                     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time>
                 </span>
                 <span aria-hidden="true">&#x00B7;</span>
                 <span>
-                    {{ partial "icon.html" (dict "name" "clock" "class" "icon-meta") }}
+                    {{ partial "icon.html" (dict "name" "clock" "class" "article-metadata-icon") }}
                     {{ .ReadingTime }} min read
                 </span>
             </p>
             {{ with .GetTerms "tags" }}
-            <ul class="blog-tags-pills" aria-label="Tags">
+            <ul class="tag-list" aria-label="Tags">
                 {{ range . }}
                 <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
                 {{ end }}

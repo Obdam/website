@@ -1,8 +1,8 @@
 {{- /* Expects a dict: "page" (the article) and "headingLevel" (2 to 6, to follow the headings around it) */ -}}
-{{- $openingTag := printf `<h%d class="card-title">` .headingLevel | safeHTML -}}
+{{- $openingTag := printf `<h%d class="article-card-title">` .headingLevel | safeHTML -}}
 {{- $closingTag := printf "</h%d>" .headingLevel | safeHTML -}}
 {{- with .page -}}
-<article class="card">
+<article class="article-card">
     {{ $openingTag }}<a href="{{ .Permalink }}">{{ .Title }}</a>{{ $closingTag }}
     <p>
         <b><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time></b>
