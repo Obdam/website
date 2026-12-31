@@ -56,9 +56,15 @@ hugo new content/page-name.md
 │   │   ├── css/            # Theme stylesheets (base.css, layout.css, components.css)
 │   │   └── js/             # Theme scripts (theme_toggle.js)
 │   ├── layouts/
-│   │   ├── _default/       # Base templates (baseof.html, single.html, list.html, etc.)
+│   │   ├── baseof.html     # HTML structure shared by every page
+│   │   ├── home.html       # Homepage
+│   │   ├── page.html       # Single page, such as About
+│   │   ├── section.html    # List of articles
+│   │   ├── taxonomy.html   # List of all tags
+│   │   ├── term.html       # Articles with one tag
 │   │   ├── articles/       # Article-specific layouts
-│   │   └── partials/       # Reusable components (head.html, header.html, footer.html)
+│   │   ├── _markup/        # How Markdown links and images become HTML
+│   │   └── _partials/      # Reusable components (head.html, header.html, footer.html)
 │   └── static/
 │       └── fonts/          # Custom fonts (Inter, Noto Sans Mono)
 ├── layouts/                # Project-level layout overrides
@@ -70,8 +76,8 @@ hugo new content/page-name.md
 
 The custom theme (`obdamTheme`) is structured around:
 
-1. **Base Template**: `layouts/_default/baseof.html` defines the HTML structure and includes partials for head, header, footer, and theme_toggle.js script
-2. **Partials**: Modular components in `layouts/partials/` for head (meta tags, SEO, favicons, inline theme script), header (navigation, logo, theme toggle), footer (copyright, social links), and list items
+1. **Base Template**: `layouts/baseof.html` defines the HTML structure and includes partials for head, header, footer, and theme_toggle.js script
+2. **Partials**: Modular components in `layouts/_partials/` for head (meta tags, SEO, favicons, inline theme script), header (navigation, logo, theme toggle), footer (copyright, social links), and list items
 3. **Content Types**: Different layouts for homepage, single pages, article posts, list pages, and taxonomy pages
 4. **Styling**: Modular CSS in `assets/css/` (base.css, layout.css, components.css) processed through Hugo Pipes: concatenated, minified, and inlined into `<head>` (no render-blocking stylesheet request)
 5. **Theme Toggle**: Class-based dark/light mode with inline script in `<head>` for flash-free loading, an accessible `<button>` toggle, and localStorage persistence; no-JS visitors get the site default (dark + Ocean), and CSS (`@media (scripting: none)`) hides both toggle buttons

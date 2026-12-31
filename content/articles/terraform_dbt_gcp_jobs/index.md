@@ -1,5 +1,4 @@
 ---
-layout: "single"
 title: "Using DBT on Cloud Run Jobs: A Secure Terraform Approach"
 description: "A secure, cost-efficient implementation of dbt on GCP using Cloud Run Jobs and Terraform."
 date: 2024-10-22T09:26:23+02:00

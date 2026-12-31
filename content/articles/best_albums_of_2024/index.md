@@ -1,5 +1,4 @@
 ---
-layout: "single"
 title: "Top Albums of 2024"
 description: "My top albums and other great music I listened to in 2024."
 date: 2024-12-31T15:00:00+01:00

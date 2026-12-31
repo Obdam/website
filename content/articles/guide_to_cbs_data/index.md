@@ -1,5 +1,4 @@
 ---
-layout: "single"
 title: "A (Coding) Introduction to CBS data"
 description: "An introduction and coding guide for extracting data from the Centraal Bureau voor de Statistiek (CBS) API."
 date: 2026-01-15T13:00:00+01:00

@@ -23,7 +23,7 @@ This is a personal website and blog for a developer from the Netherlands. The to
 
 ### Templates
 
-- Use partials for reusable components (`layouts/partials/`).
+- Use partials for reusable components (`layouts/_partials/`).
 - Pass explicit context to partials using `dict` rather than the full page context.
 - Keep logic minimal in templates; derive values in frontmatter or data files where possible.
 - Use `baseof.html` as the single layout foundation; extend with `block` definitions.
@@ -416,9 +416,8 @@ Before committing changes, verify:
 │   └── pages/
 ├── data/                 # Data files (YAML, JSON, TOML)
 ├── layouts/
-│   ├── _default/         # Base templates
-│   ├── partials/         # Reusable components
-│   └── shortcodes/       # Content shortcodes
+│   ├── _markup/          # How Markdown links and images become HTML
+│   └── _partials/        # Reusable components
 ├── static/               # Files copied directly to public/
 ├── config.toml           # Site configuration
 └── DEVELOPMENT_GUIDELINES.md
