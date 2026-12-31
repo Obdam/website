@@ -40,6 +40,11 @@ This is a personal website and blog for a developer from the Netherlands. The to
 - Define archetypes in `archetypes/` for consistent frontmatter across content types.
 - Use tags consistently. They are the only taxonomy, defined in `config.toml`.
 
+### Dates, Times and Units
+
+- Write dates as `YYYY-MM-DD` and times on the 24-hour clock, such as `2026-01-15 13:00`.
+- Use the metric system.
+
 ### Asset Pipeline
 
 - Process assets through Hugo Pipes:

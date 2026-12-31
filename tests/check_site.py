@@ -4,6 +4,7 @@ Usage: python3 tests/check_site.py public
 """
 
 import json
+import re
 import sys
 from collections import Counter
 from html.parser import HTMLParser
@@ -23,7 +24,8 @@ class Page(HTMLParser):
         self.title = ""
         self.structured_data = []
         self.open_text_element = None
-        self.feed(path.read_text(encoding="utf-8"))
+        self.source = path.read_text(encoding="utf-8")
+        self.feed(self.source)
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
@@ -127,6 +129,12 @@ def check_title_and_description(pages, site_directory):
             yield f"{page.name}: expected one description, found {len(descriptions)}"
 
 
+def check_date_notation(pages, site_directory):
+    for page in pages:
+        for date in re.findall(r">\s*(\d{1,2}[-/]\d{1,2}[-/]\d{4})\s*<", page.source):
+            yield f"{page.name}: the date {date} is not written as YYYY-MM-DD"
+
+
 def check_structured_data(pages, site_directory):
     for page in pages:
         for text in page.structured_data:
@@ -151,6 +159,7 @@ CHECKS = [
     check_image_location,
     check_code_block_colours,
     check_title_and_description,
+    check_date_notation,
     check_structured_data,
     check_unique_addresses,
 ]

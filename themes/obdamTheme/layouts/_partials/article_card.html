@@ -4,12 +4,7 @@
 {{- with .page -}}
 <article class="article-card">
     {{ $openingTag }}<a href="{{ .Permalink }}">{{ .Title }}</a>{{ $closingTag }}
-    <p>
-        <b><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time></b>
-        <span aria-hidden="true">&#x00B7;</span>
-        <b>{{ .ReadingTime }} min read</b>
-        <span aria-hidden="true">&#x00B7;</span>
-        {{ .Description }}
-    </p>
+    <p>{{ .Description }}</p>
+    {{ partial "article_metadata.html" (dict "page" .) }}
 </article>
 {{- end -}}

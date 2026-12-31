@@ -145,7 +145,7 @@ blockquote p {
     background-color: var(--background-color-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-medium);
-    padding: var(--space-medium);
+    padding: var(--space-medium) var(--space-large);
     margin-bottom: var(--space-medium);
     transition: border-color var(--transition-normal);
 }
@@ -189,6 +189,10 @@ blockquote p {
 
 .article-card p {
     margin: 0;
+}
+
+.article-card .article-metadata {
+    margin-block-start: var(--space-small);
 }
 
 .article>hr {

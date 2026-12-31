@@ -3,17 +3,7 @@
     <article class="article">
         <header>
             <h1>{{ .Title }}</h1>
-            <p class="article-metadata">
-                <span>
-                    {{ partial "icon.html" (dict "name" "calendar" "class" "article-metadata-icon") }}
-                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02-01-2006" }}</time>
-                </span>
-                <span aria-hidden="true">&#x00B7;</span>
-                <span>
-                    {{ partial "icon.html" (dict "name" "clock" "class" "article-metadata-icon") }}
-                    {{ .ReadingTime }} min read
-                </span>
-            </p>
+            {{ partial "article_metadata.html" (dict "page" . "icons" true) }}
             {{ with .GetTerms "tags" }}
             <ul class="tag-list" aria-label="Tags">
                 {{ range . }}

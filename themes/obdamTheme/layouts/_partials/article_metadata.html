@@ -1,0 +1,15 @@
+{{- /* Expects a dict: "page" (the article) and "icons" (true to show them, default false) */ -}}
+{{- $showIcons := .icons -}}
+{{- with .page -}}
+<p class="article-metadata">
+    <span>
+        {{ if $showIcons }}{{ partial "icon.html" (dict "name" "calendar" "class" "article-metadata-icon") }}{{ end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    </span>
+    <span aria-hidden="true">&#x00B7;</span>
+    <span>
+        {{ if $showIcons }}{{ partial "icon.html" (dict "name" "clock" "class" "article-metadata-icon") }}{{ end }}
+        {{ .ReadingTime }} min read
+    </span>
+</p>
+{{- end -}}
