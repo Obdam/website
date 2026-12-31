@@ -1,4 +1,5 @@
 {{ if and (eq .Type "articles") .IsPage }}
+{{- $author := site.Params.author }}
 {{- $schema := dict
     "@context" "https://schema.org"
     "@type" "BlogPosting"
@@ -6,8 +7,8 @@
     "description" .Description
     "datePublished" (.Date.Format "2006-01-02")
     "dateModified" (.Lastmod.Format "2006-01-02")
-    "author" (dict "@type" "Person" "name" "Cas Obdam" "url" "https://cas.obdam.xyz/about")
-    "publisher" (dict "@type" "Person" "name" "Cas Obdam")
+    "author" (dict "@type" "Person" "name" $author.name "url" (site.GetPage $author.page).Permalink)
+    "publisher" (dict "@type" "Person" "name" $author.name)
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
 -}}
 {{- with .Params.image -}}

@@ -1,11 +1,12 @@
 <header>
     <nav aria-label="Main">
-        <a class="logo" href="/">Cas Obdam</a>
+        <a class="logo" href="/">{{ site.Title }}</a>
+        {{ range site.Menus.main }}
         <span aria-hidden="true">&#x00B7;</span>
-        <a href="/about" {{ if eq .RelPermalink "/about/" }}class="active" aria-current="page" {{ end }}>About</a>
-        <span aria-hidden="true">&#x00B7;</span>
-        <a href="/articles" {{ if eq .RelPermalink "/articles/" }}class="active" aria-current="page" {{ else if
-            hasPrefix .RelPermalink "/articles/" }}class="active" {{ end }}>Articles</a>
+        {{ $isCurrentPage := $.IsMenuCurrent "main" . }}
+        {{ $isActive := or $isCurrentPage (and .Page (.Page.IsAncestor $)) }}
+        <a href="{{ .URL }}" {{ if $isActive }}class="active" {{ end }}{{ if $isCurrentPage }}aria-current="page" {{ end }}>{{ .Name }}</a>
+        {{ end }}
         <span class="display-preferences">
             <span aria-hidden="true">&#x00B7;</span>
             <button type="button" id="theme-toggle" class="icon-toggle" aria-pressed="false" aria-label="Toggle dark mode"

@@ -2,7 +2,6 @@ baseURL = 'https://cas.obdam.xyz/'
 locale = 'en-GB'
 title = 'Cas Obdam'
 theme = "obdamTheme"
-sectionPagesMenu = "main"
 
 [markup.highlight]
 noClasses = false
@@ -16,3 +15,39 @@ tag = "tags"
 
 [params]
 description = "Cas Obdam is a Data and DevOps Engineer based in Amsterdam, the Netherlands."
+
+[params.author]
+name = "Cas Obdam"
+page = "/about"
+fediverse = "@obdam@mstdn.social"
+twitter = "@Cas710"
+
+[[params.social]]
+name = "Bluesky"
+icon = "bluesky"
+url = "https://bsky.app/profile/obdam.xyz"
+
+[[params.social]]
+name = "Mastodon"
+icon = "mastodon"
+url = "https://mstdn.social/@obdam"
+
+[[params.social]]
+name = "LinkedIn"
+icon = "linkedin"
+url = "https://www.linkedin.com/in/cas-obdam/"
+
+[[params.social]]
+name = "GitHub"
+icon = "github"
+url = "https://github.com/Obdam"
+
+[[menus.main]]
+name = "About"
+pageRef = "/about"
+weight = 1
+
+[[menus.main]]
+name = "Articles"
+pageRef = "/articles"
+weight = 2

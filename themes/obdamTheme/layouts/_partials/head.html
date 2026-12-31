@@ -31,9 +31,9 @@
     {{ end }}
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <meta name="author" content="Cas Obdam">
+    <meta name="author" content="{{ site.Params.author.name }}">
     <meta name="description" content="{{ .Description | default .Site.Params.description }}">
-    <meta name="fediverse:creator" content="@obdam@mstdn.social">
+    <meta name="fediverse:creator" content="{{ site.Params.author.fediverse }}">
 
     {{- $isArticle := and (eq .Type "articles") .IsPage }}
     {{- $title := cond .IsHome .Site.Title .Title }}
@@ -62,7 +62,7 @@
     {{- end }}
     {{- end }}
     <meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}">
-    <meta name="twitter:site" content="@Cas710">
+    <meta name="twitter:site" content="{{ site.Params.author.twitter }}">
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ .Description | default .Site.Params.description }}">
     {{- with $image }}

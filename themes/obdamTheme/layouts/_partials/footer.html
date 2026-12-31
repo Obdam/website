@@ -1,21 +1,11 @@
 <footer>
     <nav aria-label="Social links">
         <span class="copyright">&#169; {{ now.Year }}</span>
+        {{ range site.Params.social }}
         <span aria-hidden="true">&#x00B7;</span>
-        <a href="https://bsky.app/profile/obdam.xyz" target="_blank" aria-label="Social link for Bluesky"
-            rel="noopener noreferrer">
-            {{ partial "icon.html" (dict "name" "bluesky") }}</a>
-        <span aria-hidden="true">&#x00B7;</span>
-        <a rel="me noopener" href="https://mstdn.social/@obdam" target="_blank" aria-label="Social link for Mastodon">
-            {{ partial "icon.html" (dict "name" "mastodon") }}</a>
-        <span aria-hidden="true">&#x00B7;</span>
-        <a href="https://www.linkedin.com/in/cas-obdam/" target="_blank" aria-label="Social link for LinkedIn"
-            rel="noopener noreferrer">
-            {{ partial "icon.html" (dict "name" "linkedin") }}</a>
-        <span aria-hidden="true">&#x00B7;</span>
-        <a href="https://github.com/Obdam" target="_blank" aria-label="Social link for GitHub"
-            rel="noopener noreferrer">
-            {{ partial "icon.html" (dict "name" "github") }}</a>
+        <a href="{{ .url }}" target="_blank" rel="me noopener" aria-label="Social link for {{ .name }}">
+            {{ partial "icon.html" (dict "name" .icon) }}</a>
+        {{ end }}
         <span aria-hidden="true">&#x00B7;</span>
         <a href="{{ "index.xml" | absURL }}" aria-label="RSS feed">
             {{ partial "icon.html" (dict "name" "rss") }}</a>
