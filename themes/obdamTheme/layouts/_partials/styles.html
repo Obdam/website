@@ -1,0 +1,10 @@
+{{- /* The styles are part of the page, so the browser can draw it without waiting for another file */ -}}
+{{- $base := resources.Get "css/base.css" -}}
+{{- $layout := resources.Get "css/layout.css" -}}
+{{- $components := resources.Get "css/components.css" -}}
+{{- $styles := slice $base $layout $components | resources.Concat "css/main.css" | minify -}}
+<style>{{ $styles.Content | safeCSS }}</style>
+{{ if and .IsPage (eq .Type "articles") }}
+{{- $codeBlock := resources.Get "css/code_block.css" | minify -}}
+<style>{{ $codeBlock.Content | safeCSS }}</style>
+{{ end }}

@@ -1,0 +1,16 @@
+{{- /* GitHub Pages cannot send security headers, and this is the only policy that also works in HTML */ -}}
+{{- $connections := "'self'" -}}
+{{- if hugo.IsServer -}}
+{{- $connections = "'self' ws://localhost:* wss://localhost:*" -}}
+{{- end -}}
+{{- $rules := slice
+    "default-src 'self'"
+    "script-src 'self' 'unsafe-inline'"
+    "style-src 'self' 'unsafe-inline'"
+    "img-src 'self' https: data:"
+    "font-src 'self'"
+    (printf "connect-src %s" $connections)
+    "base-uri 'self'"
+    "form-action 'self'"
+-}}
+<meta http-equiv="Content-Security-Policy" content="{{ delimit $rules "; " }};">

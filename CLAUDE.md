@@ -78,7 +78,7 @@ hugo new content/page-name.md
 The custom theme (`obdamTheme`) is structured around:
 
 1. **Base Template**: `layouts/baseof.html` defines the HTML structure and includes partials for head, header, footer, and theme_toggle.js script
-2. **Partials**: Modular components in `layouts/_partials/` for head (meta tags, SEO, favicons, inline theme script), header (navigation, logo, theme toggle), footer (copyright, social links), icons, and the article list with its cards
+2. **Partials**: Modular components in `layouts/_partials/` for the head (`head.html` calls `security_policy.html`, `theme_script.html`, `search_metadata.html`, `structured_data.html`, `feeds.html` and `styles.html`), header (navigation, logo, theme toggle), footer (copyright, social links), icons, and the article list with its cards
 3. **Content Types**: Different layouts for homepage, single pages, article posts, list pages, and taxonomy pages
 4. **Styling**: Modular CSS in `assets/css/` (base.css, layout.css, components.css) processed through Hugo Pipes: concatenated, minified, and inlined into `<head>` (no render-blocking stylesheet request)
 5. **Theme Toggle**: Class-based dark/light mode with inline script in `<head>` for flash-free loading, an accessible `<button>` toggle, and localStorage persistence; no-JS visitors get the site default (dark + Ocean), and CSS (`@media (scripting: none)`) hides both toggle buttons
@@ -119,5 +119,5 @@ The workflow runs Hugo from its official container image. The version is set in 
 - Syntax highlighting uses the `github-dark` colours in `code_block.css`, loaded only on articles, with line numbers enabled
 - Taxonomies: only tags are enabled
 - Navigation (`menus.main`), author details (`params.author`) and social links (`params.social`) are set in `config.toml`
-- SEO meta tags, Open Graph, and Twitter Cards are configured in head.html partial
+- SEO meta tags, Open Graph, and Twitter Cards are set in `_partials/search_metadata.html`
 - Canonical URLs, sitemap, and favicon support included

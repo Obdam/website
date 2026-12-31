@@ -1,0 +1,41 @@
+{{- $title := cond .IsHome site.Title .Title -}}
+{{- $description := .Description | default site.Params.description -}}
+{{- $isArticle := and .IsPage (eq .Type "articles") -}}
+{{- $image := "" -}}
+{{- with .Params.image -}}
+{{- with $.Resources.Get . -}}
+{{- $image = .Permalink -}}
+{{- else -}}
+{{- $image = . | absURL -}}
+{{- end -}}
+{{- end -}}
+<title>{{ $title }}{{ if not .IsHome }} &#x00B7; {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ site.Params.author.name }}">
+<meta name="fediverse:creator" content="{{ site.Params.author.fediverse }}">
+<link rel="canonical" href="{{ .Params.canonical | default .Permalink }}">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "sitemap.xml" | absURL }}">
+
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:type" content="{{ cond $isArticle "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="en_GB">
+{{- with $image }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+{{- if $isArticle }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+<meta name="twitter:card" content="{{ cond (ne $image "") "summary_large_image" "summary" }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{- with $image }}
+<meta name="twitter:image" content="{{ . }}">
+{{- end }}

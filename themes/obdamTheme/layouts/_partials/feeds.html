@@ -1,0 +1,8 @@
+{{ with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} (RSS)" href="{{ .Permalink }}">
+{{ end }}
+{{ if not .IsHome }}
+{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ $.Title }} &#x00B7; {{ site.Title }} (RSS)" href="{{ .Permalink }}">
+{{ end }}
+{{ end }}
