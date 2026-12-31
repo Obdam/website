@@ -12,6 +12,10 @@ body {
     margin-block-start: var(--space-medium);
 }
 
+.prose>hr {
+    margin-block: var(--space-extra-large);
+}
+
 .prose p {
     hyphens: auto;
     -webkit-hyphens: auto;

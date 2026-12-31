@@ -191,17 +191,8 @@ blockquote p {
     margin: 0;
 }
 
-.article header {
-    margin-block-end: var(--space-large);
-}
-
-.article header::after {
-    content: "";
-    display: block;
-    width: 76%;
-    height: 1px;
-    margin: var(--space-medium) auto 0;
-    background-color: var(--border-color);
+.article>hr {
+    margin-block: var(--space-large);
 }
 
 .article header h1 {

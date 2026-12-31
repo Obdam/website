@@ -67,7 +67,6 @@
     --platinum: #f5f7fa;
     --near-black: #0d0d0d;
     --surface-dark: #141414;
-    --hairline: rgba(128, 128, 128, 0.6);
     --border-color: rgba(128, 128, 128, 0.2);
 
     --yale-blue: #2b4162;
@@ -220,12 +219,25 @@ img {
     height: auto;
 }
 
+/* One wave, repeated a whole number of times. The path continues outside the
+   image, so the waves join without a seam. */
 hr {
-    width: 76%;
-    border: none;
+    width: 84%;
+    height: 0.75rem;
     margin: var(--space-extra-large) auto;
-    height: 0.02rem;
-    background-color: var(--hairline);
+    border: none;
+    background-color: var(--accent-color);
+    mask: url("data:image/svg+xml,\
+%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E\
+%3Cpath fill='none' stroke='black' stroke-width='1.25' \
+d='M-12 9.8C-7.6 9.8 -4.4 2.2 0 2.2S7.6 9.8 12 9.8S19.6 2.2 24 2.2S31.6 9.8 36 9.8'/%3E\
+%3C/svg%3E") left / 1.5rem 0.75rem round no-repeat;
+}
+
+@media (forced-colors: active) {
+    hr {
+        background-color: CanvasText;
+    }
 }
 
 .visually-hidden:not(:focus) {
