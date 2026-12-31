@@ -55,7 +55,7 @@ hugo new content/page-name.md
 │   ├── assets/
 │   │   ├── css/            # Theme stylesheets (base.css, layout.css, components.css, and code_block.css for articles)
 │   │   ├── icons/          # One SVG file per icon, used through _partials/icon.html
-│   │   └── js/             # Theme scripts (theme_toggle.js)
+│   │   └── js/             # Theme and palette buttons (toggles.js)
 │   ├── layouts/
 │   │   ├── baseof.html     # HTML structure shared by every page
 │   │   ├── home.html       # Homepage
@@ -77,7 +77,7 @@ hugo new content/page-name.md
 
 The custom theme (`obdamTheme`) is structured around:
 
-1. **Base Template**: `layouts/baseof.html` defines the HTML structure and includes partials for head, header, footer, and theme_toggle.js script
+1. **Base Template**: `layouts/baseof.html` defines the HTML structure and includes partials for head, header, footer, and the toggles.js script
 2. **Partials**: Modular components in `layouts/_partials/` for the head (`head.html` calls `security_policy.html`, `theme_script.html`, `search_metadata.html`, `structured_data.html`, `feeds.html` and `styles.html`), header (navigation, logo, theme toggle), footer (copyright, social links), icons, and the article list with its cards
 3. **Content Types**: Different layouts for homepage, single pages, article posts, list pages, and taxonomy pages
 4. **Styling**: Modular CSS in `assets/css/` (base.css, layout.css, components.css) processed through Hugo Pipes: concatenated, minified, and inlined into `<head>` (no render-blocking stylesheet request)

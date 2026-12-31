@@ -7,10 +7,8 @@
     {{- partial "header.html" . -}}
     {{- block "main" . }}{{- end }}
     {{- partial "footer.html" . -}}
-    {{ $js := resources.Get "js/theme_toggle.js" | minify | fingerprint }}
-    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
-    {{ $paletteJs := resources.Get "js/palette_toggle.js" | minify | fingerprint }}
-    <script src="{{ $paletteJs.RelPermalink }}" integrity="{{ $paletteJs.Data.Integrity }}" defer></script>
+    {{ $toggles := resources.Get "js/toggles.js" | minify | fingerprint }}
+    <script type="module" src="{{ $toggles.RelPermalink }}" integrity="{{ $toggles.Data.Integrity }}"></script>
 </body>
 
 </html>

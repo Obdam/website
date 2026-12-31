@@ -272,16 +272,17 @@ Icons use `fill="currentColor"` to inherit text colour. Style them via CSS:
 
 ## JavaScript Standards
 
-JavaScript is permitted only when HTML and CSS cannot achieve the required functionality.
+Use HTML and CSS first. Use JavaScript only when they cannot do the job, or when doing it without JavaScript takes a workaround that is harder to understand or less accessible.
 
-### Current Exceptions
+### Current Uses
 
-- Theme toggle (light/dark mode): requires persisting user preference across sessions.
+- `theme_script.html` applies the saved theme and palette before the page is drawn. It is inline, because a separate file would first show the default theme.
+- `toggles.js` handles the theme and palette buttons, because HTML and CSS cannot remember a choice between pages.
 
 ### When Adding JavaScript
 
 - Write vanilla ES6+; avoid frameworks unless complexity justifies them.
-- Use `defer` attribute on script tags to avoid blocking parsing.
+- Load scripts with `type="module"`. They then wait for the page to load, and their variables stay private.
 - Keep scripts small and focused (single responsibility).
 - Ensure core content remains accessible with JavaScript disabled.
 
