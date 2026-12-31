@@ -1,0 +1,24 @@
+<header>
+    <nav aria-label="Main">
+        <a class="logo" href="/">{{ site.Title }}</a>
+        {{ range site.Menus.main }}
+        <span aria-hidden="true">&#x00B7;</span>
+        {{ $isCurrentPage := $.IsMenuCurrent "main" . }}
+        {{ $isActive := or $isCurrentPage (and .Page (.Page.IsAncestor $)) }}
+        <a href="{{ .URL }}" {{ if $isActive }}class="active" {{ end }}{{ if $isCurrentPage }}aria-current="page" {{ end }}>{{ .Name }}</a>
+        {{ end }}
+        <span class="display-preferences">
+            <span aria-hidden="true">&#x00B7;</span>
+            <button type="button" id="theme-toggle" class="icon-toggle" aria-pressed="false" aria-label="Toggle dark mode"
+                title="Toggle theme">
+                {{ partial "icon.html" (dict "name" "moon" "class" "icon icon-moon") }}
+                {{ partial "icon.html" (dict "name" "sun" "class" "icon icon-sun") }}
+            </button>
+            <span aria-hidden="true">&#x00B7;</span>
+            <button type="button" id="palette-toggle" class="icon-toggle" aria-pressed="false"
+                aria-label="Switch colour palette" title="Switch palette">
+                {{ partial "icon.html" (dict "name" "palette") }}
+            </button>
+        </span>
+    </nav>
+</header>

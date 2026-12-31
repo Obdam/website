@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main id="main-content">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ partial "article_list.html" (dict "pages" .RegularPages "headingLevel" 2) }}
+</main>
+{{ end }}

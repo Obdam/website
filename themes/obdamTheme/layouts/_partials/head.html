@@ -1,0 +1,19 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    {{ partial "security_policy.html" . }}
+    {{ partial "theme_script.html" . }}
+
+    {{ partial "search_metadata.html" . }}
+    {{ partial "structured_data.html" . }}
+    {{ partial "feeds.html" . }}
+
+    <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/noto-sans-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    {{ partial "styles.html" . }}
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon/monogram.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+</head>

@@ -2,18 +2,60 @@ baseURL = 'https://cas.obdam.xyz/'
 locale = 'en-GB'
 title = 'Cas Obdam'
 theme = "obdamTheme"
-sectionPagesMenu = "main"
+
+# Allows a class on a Markdown block, such as {.timeline}
+[markup.goldmark.parser.attribute]
+block = true
 
 [markup.highlight]
-style = 'github-dark'
+noClasses = false
 codeFences = true
 guessSyntax = false
 lineNos = true
 lineNumbersInTable = false
 
+# The list of all tags needs no feed; every single tag has one
+[outputs]
+taxonomy = ["html"]
+
 [taxonomies]
 tag = "tags"
-category = "categories"
 
 [params]
 description = "Cas Obdam is a Data and DevOps Engineer based in Amsterdam, the Netherlands."
+
+[params.author]
+name = "Cas Obdam"
+occupation = "Data and DevOps Engineer"
+page = "/about"
+fediverse = "@obdam@mstdn.social"
+
+[[params.social]]
+name = "Bluesky"
+icon = "bluesky"
+url = "https://bsky.app/profile/obdam.xyz"
+
+[[params.social]]
+name = "Mastodon"
+icon = "mastodon"
+url = "https://mstdn.social/@obdam"
+
+[[params.social]]
+name = "LinkedIn"
+icon = "linkedin"
+url = "https://www.linkedin.com/in/cas-obdam/"
+
+[[params.social]]
+name = "GitHub"
+icon = "github"
+url = "https://github.com/Obdam"
+
+[[menus.main]]
+name = "About"
+pageRef = "/about"
+weight = 1
+
+[[menus.main]]
+name = "Articles"
+pageRef = "/articles"
+weight = 2

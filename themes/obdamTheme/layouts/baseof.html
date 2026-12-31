@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+{{- partial "head.html" . -}}
+
+<body>
+    <a href="#main-content" class="visually-hidden skip-link">Skip to main content</a>
+    {{- partial "header.html" . -}}
+    {{- block "main" . }}{{- end }}
+    {{- partial "footer.html" . -}}
+    {{ $toggles := resources.Get "js/toggles.js" | minify | fingerprint }}
+    <script type="module" src="{{ $toggles.RelPermalink }}" integrity="{{ $toggles.Data.Integrity }}"></script>
+</body>
+
+</html>

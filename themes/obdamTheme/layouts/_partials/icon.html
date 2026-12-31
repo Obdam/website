@@ -1,0 +1,7 @@
+{{- /* Expects a dict: "name" (a file in assets/icons) and "class" (default "icon") */ -}}
+{{- $attributes := printf `<svg class="%s" aria-hidden="true"` (.class | default "icon") -}}
+{{- with resources.Get (printf "icons/%s.svg" .name) -}}
+{{- replace .Content "<svg" $attributes 1 | strings.TrimSpace | safeHTML -}}
+{{- else -}}
+{{- errorf "There is no icon named %q in assets/icons" .name -}}
+{{- end -}}

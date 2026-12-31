@@ -1,5 +1,3 @@
-/* Base: fonts, variables, resets, typography */
-
 @font-face {
     font-family: 'Inter';
     font-style: normal;
@@ -16,7 +14,6 @@
     src: url("/fonts/noto-sans-mono.woff2") format("woff2");
 }
 
-/* Focus states - ensure visible focus indicators */
 :focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 2px;
@@ -28,152 +25,100 @@
 
     text-size-adjust: none;
     -webkit-text-size-adjust: none;
-    /* Mobile-first: 16px base, bumped to 125% on tablet+ below */
     font-size: 100%;
 
     /* Typography (minor third scale, 1.2) */
-    --font-main: 'Inter', sans-serif;
-    --font-mono: 'Noto Sans Mono', monospace;
-    --font-size-sm: 0.833rem;      /* captions, metadata */
-    --font-size-base: 1rem;        /* body text */
-    --font-size-lg: 1.2rem;        /* h3, lead paragraphs */
-    --font-size-xl: 1.44rem;       /* h2 */
-    --font-size-2xl: 1.728rem;     /* reserved for display text */
-    --font-size-3xl: 2.074rem;     /* h1 */
-    --font-size-4xl: 2.488rem;     /* reserved for display text */
-    --line-height-tight: 1.2;      /* headings */
-    --line-height-normal: 1.6;     /* body text */
-    --line-height-relaxed: 1.7;    /* small text */
-    --tracking-tight: -0.02em;     /* large headings */
-    --tracking-normal: 0;          /* body text */
-    --tracking-wide: 0.01em;       /* small text */
+    --font-text: 'Inter', sans-serif;
+    --font-monospace: 'Noto Sans Mono', monospace;
+    --font-size-small: 0.833rem;
+    --font-size-base: 1rem;
+    --font-size-large: 1.2rem;
+    --font-size-extra-large: 1.44rem;
+    --font-size-huge: 2.074rem;
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.6;
+    --letter-spacing-tight: -0.02em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.01em;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
 
-    /* Spacing (4px rhythm), measure, radii */
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
-    --space-2xl: 3rem;
-    --measure-base: 40rem;
-    --border-radius-sm: 0.25rem;
-    --border-radius-md: 0.5rem;
+    /* Spacing (4px rhythm) */
+    --space-extra-small: 0.25rem;
+    --space-small: 0.5rem;
+    --space-medium: 1rem;
+    --space-large: 1.5rem;
+    --space-extra-large: 2rem;
+    --space-huge: 3rem;
+    --content-width: 40rem;
+    --border-radius-small: 0.25rem;
+    --border-radius-medium: 0.5rem;
 
-    /* Motion */
     --ease-out: cubic-bezier(0.25, 0, 0.5, 1);
     --ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
     --transition-fast: 0.18s var(--ease-out);
     --transition-normal: 0.28s var(--ease-out);
     --transition-slow: 0.45s var(--ease-in-out);
 
-    /* Neutrals, shared by both palettes. Platinum (not pure white) cuts
-       glare on dark backgrounds and keeps glyph widths identical across
-       themes; near-black (not pure #000) avoids halation. */
-    --platinum: #f5f7fa;
+    /* Platinum (not pure white) cuts glare on dark backgrounds and keeps glyph
+       widths identical across themes; near-black (not pure #000) avoids halation */
     --white: #ffffff;
+    --platinum: #f5f7fa;
     --near-black: #0d0d0d;
     --surface-dark: #141414;
-    --text-muted-light: #5c5c5c;
-    --text-muted-dark: #a3a3a3;
-    --hairline: rgba(128, 128, 128, 0.6);
     --border-color: rgba(128, 128, 128, 0.2);
-    --shadow-color: rgba(0, 0, 0, 0.1);
-    --shadow-color-inverted: rgba(255, 255, 255, 0.1);
 
-    /* Raw palette colours: each palette pairs a main hue (green / blue,
-       one tint per theme) with a secondary hue (brown / gold) used only
-       for hover, text selection, and tag-pill fills. Sunflower-gold is
-       NEVER text on light backgrounds (1.5:1). */
-    --fern: #537a5a;
-    --deep-walnut: #593e2a;
-    --fern-light: #8fbc95;
-    --tan: #c9a27a;
     --yale-blue: #2b4162;
     --steel-azure: #174c91;
     --sky-blue: #8ab4e8;
-    --sunflower-gold: #ffc145;
-    --brick-ember: #b80c09;        /* alert colour, reserved */
-    --brick-ember-light: #f2695f;
+    --sunflower-gold: #ffc145;    /* 1.5:1 on platinum, so never use it as text there */
 
-    /* Palette ramp: Ocean (site default); .palette-forest overrides the
-       whole set. Dark themes need no accent2 slots: the secondary doubles
-       as the dark hover colour, and ink on a light secondary fill is
-       always the page near-black. */
-    --ramp-accent-light: var(--yale-blue);
-    --ramp-accent-hover-light: var(--steel-azure);
-    --ramp-accent-dark: var(--sky-blue);
-    --ramp-accent-hover-dark: var(--sunflower-gold);
-    --ramp-accent2-light: var(--sunflower-gold);
-    --ramp-accent2-contrast-light: var(--near-black);
-    --ramp-accent2-alpha-light: rgb(from var(--sunflower-gold) r g b / 0.2);
-    --ramp-accent2-alpha-dark: rgb(from var(--sunflower-gold) r g b / 0.25);
-    --ramp-card-border-light: rgb(from var(--yale-blue) r g b / 0.45);
-    --ramp-card-border-dark: rgb(from var(--sky-blue) r g b / 0.55);
+    --fern: #537a5a;
+    --fern-light: #8fbc95;
+    --deep-walnut: #593e2a;
+    --tan: #c9a27a;
 
-    /* Semantic tokens, dark values by default: the site default is
-       dark + Ocean with no OS-preference fallback, so no-JS visitors and
-       first visits get exactly this. .light-theme below is the only
-       remap. Components consume only these. */
-    --text-color: var(--platinum);
-    --background-color: var(--near-black);
-    --background-color-secondary: var(--surface-dark);
-    --shadow-accent-color: var(--shadow-color-inverted);
-    --accent-color: var(--ramp-accent-dark);
-    --accent-hover: var(--ramp-accent-hover-dark);
-    --accent-2: var(--ramp-accent-hover-dark);
-    --accent-2-contrast: var(--near-black);
-    --accent-2-alpha: var(--ramp-accent2-alpha-dark);
-    --card-hover-border: var(--ramp-card-border-dark);
-    --alert-color: var(--brick-ember-light);
-    --text-muted: var(--text-muted-dark);
+    /* light-dark(<light theme>, <dark theme>) follows color-scheme */
+    --text-color: light-dark(var(--near-black), var(--platinum));
+    --text-muted: light-dark(#5c5c5c, #a3a3a3);
+    --background-color: light-dark(var(--platinum), var(--near-black));
+    --background-color-secondary: light-dark(var(--white), var(--surface-dark));
+    --shadow-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+
+    /* Ocean, the default palette */
+    --accent-color: light-dark(var(--yale-blue), var(--sky-blue));
+    --accent-hover: light-dark(var(--steel-azure), var(--sunflower-gold));
+    --accent-secondary: var(--sunflower-gold);
+    --accent-secondary-contrast: var(--near-black);
+
+    --accent-secondary-transparent: light-dark(
+        rgb(from var(--accent-secondary) r g b / 0.2),
+        rgb(from var(--accent-secondary) r g b / 0.25)
+    );
+    --card-hover-border: light-dark(
+        rgb(from var(--accent-color) r g b / 0.45),
+        rgb(from var(--accent-color) r g b / 0.55)
+    );
 }
 
-/* Forest palette: applied by the palette toggle via the inline head
-   script; absence of the class = Ocean, so the default needs no
-   mechanism. */
 :root.palette-forest {
-    --ramp-accent-light: var(--fern);
-    --ramp-accent-hover-light: var(--deep-walnut);
-    --ramp-accent-dark: var(--fern-light);
-    --ramp-accent-hover-dark: var(--tan);
-    --ramp-accent2-light: var(--deep-walnut);
-    --ramp-accent2-contrast-light: var(--white);
-    --ramp-accent2-alpha-light: rgb(from var(--deep-walnut) r g b / 0.2);
-    --ramp-accent2-alpha-dark: rgb(from var(--tan) r g b / 0.25);
-    --ramp-card-border-light: rgb(from var(--fern) r g b / 0.45);
-    --ramp-card-border-dark: rgb(from var(--fern-light) r g b / 0.55);
+    --accent-color: light-dark(var(--fern), var(--fern-light));
+    --accent-hover: light-dark(var(--deep-walnut), var(--tan));
+    --accent-secondary: light-dark(var(--deep-walnut), var(--tan));
+    --accent-secondary-contrast: light-dark(var(--white), var(--near-black));
 }
 
-/* Light theme: the only theme remap (dark lives in :root). The inline
-   head script adds .light-theme for visitors who saved it; .dark-theme
-   survives purely as a JS state marker for the toggle icon swap. */
 :root.light-theme {
     color-scheme: light;
-    --text-color: var(--near-black);
-    --background-color: var(--platinum);
-    --background-color-secondary: var(--white);
-    --shadow-accent-color: var(--shadow-color);
-    --accent-color: var(--ramp-accent-light);
-    --accent-hover: var(--ramp-accent-hover-light);
-    --accent-2: var(--ramp-accent2-light);
-    --accent-2-contrast: var(--ramp-accent2-contrast-light);
-    --accent-2-alpha: var(--ramp-accent2-alpha-light);
-    --card-hover-border: var(--ramp-card-border-light);
-    --alert-color: var(--brick-ember);
-    --text-muted: var(--text-muted-light);
 }
 
-/* Tablet and up: larger font size for improved readability */
 @media (min-width: 48em) {
     :root {
         font-size: 125%;
     }
 }
 
-/* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -187,13 +132,12 @@
 }
 
 body {
-    font-family: var(--font-main);
+    font-family: var(--font-text);
     font-size: var(--font-size-base);
     line-height: var(--line-height-normal);
-    letter-spacing: var(--tracking-normal);
+    letter-spacing: var(--letter-spacing-normal);
     tab-size: 2;
 
-    /* Font rendering optimisation */
     font-feature-settings: 'liga'1, 'calt'1;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -205,32 +149,30 @@ body {
     transition: background-color var(--transition-slow), color var(--transition-slow);
 }
 
-/* Typography - Headings (minor third scale, see variables above).
-   Sizes match the browser defaults the site was designed around,
-   pinned to scale tokens so they no longer depend on UA stylesheets. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-    margin: 1rem 0;
-    font-family: var(--font-mono);
+    margin: var(--space-medium) 0;
+    font-family: var(--font-monospace);
     line-height: var(--line-height-tight);
+    text-wrap: balance;
 }
 
 h1 {
-    font-size: var(--font-size-3xl);
-    letter-spacing: var(--tracking-tight);
+    font-size: var(--font-size-huge);
+    letter-spacing: var(--letter-spacing-tight);
 }
 
 h2 {
-    font-size: var(--font-size-xl);
-    letter-spacing: var(--tracking-tight);
+    font-size: var(--font-size-extra-large);
+    letter-spacing: var(--letter-spacing-tight);
 }
 
 h3 {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-large);
 }
 
 h4 {
@@ -239,17 +181,15 @@ h4 {
 
 h5,
 h6 {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-small);
 }
 
-/* Typography - Body elements */
 p,
 ul,
 ol {
-    margin-block: var(--space-md);
+    margin-block: var(--space-medium);
 }
 
-/* Remove top margin when following a heading */
 h1+p,
 h2+p,
 h3+p,
@@ -257,13 +197,6 @@ h4+p,
 h5+p,
 h6+p {
     margin-block-start: 0;
-}
-
-/* Small text */
-small {
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-relaxed);
-    letter-spacing: var(--tracking-wide);
 }
 
 a {
@@ -277,14 +210,9 @@ a:hover {
     color: var(--accent-hover);
 }
 
-/* Text selection showcases the active palette's secondary hue */
 ::selection {
-    background-color: var(--accent-2);
-    color: var(--accent-2-contrast);
-}
-
-header a:hover {
-    color: inherit;
+    background-color: var(--accent-secondary);
+    color: var(--accent-secondary-contrast);
 }
 
 img {
@@ -292,16 +220,28 @@ img {
     height: auto;
 }
 
+/* One wave, repeated a whole number of times. The path continues outside the
+   image, so the waves join without a seam. */
 hr {
-    width: 76%;
+    width: 84%;
+    height: 0.75rem;
+    margin: var(--space-extra-large) auto;
     border: none;
-    margin: 2rem auto;
-    height: 0.02rem;
-    background-color: var(--hairline);
+    background-color: var(--accent-color);
+    mask: url("data:image/svg+xml,\
+%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E\
+%3Cpath fill='none' stroke='black' stroke-width='1.25' \
+d='M-12 9.8C-7.6 9.8 -4.4 2.2 0 2.2S7.6 9.8 12 9.8S19.6 2.2 24 2.2S31.6 9.8 36 9.8'/%3E\
+%3C/svg%3E") left / 1.5rem 0.75rem round no-repeat;
 }
 
-/* Screen reader only - accessible hidden text */
-.sr-only {
+@media (forced-colors: active) {
+    hr {
+        background-color: CanvasText;
+    }
+}
+
+.visually-hidden:not(:focus) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -311,13 +251,4 @@ hr {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
-}
-
-/* External link icon styling */
-.external-link-icon {
-    width: 0.75em;
-    height: 0.75em;
-    opacity: 0.7;
-    margin-left: 0.15em;
-    vertical-align: baseline;
 }

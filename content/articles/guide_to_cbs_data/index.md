@@ -1,14 +1,14 @@
 ---
-layout: "single"
 title: "A (Coding) Introduction to CBS data"
 description: "An introduction and coding guide for extracting data from the Centraal Bureau voor de Statistiek (CBS) API."
-date: 2026-01-15T13:00:00+02:00
+date: 2026-01-15T13:00:00+01:00
 tags: ["Data Engineering", "Statistics"]
 image: "mussels.png"
+image_description: "A lot of Dutch mussels."
 draft: false
 ---
 
-> ⚠️ This post was originally published on [Wolk's blog](https://www.wolk.work/blog/posts/from-mussels-to-municipalities-taming-the-cbs-open-data-apis).
+> ⚠️ This post was originally published on the [Wolk/Databaas blog](https://www.databaas.eu/blog/from-mussels-to-municipalities-taming-the-cbs-open-data-apis).
 
 ![A lot of Dutch mussels.](mussels.png)
 

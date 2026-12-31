@@ -1,0 +1,29 @@
+{{ define "main" }}
+<main id="main-content">
+    <article class="article">
+        <header>
+            <h1>{{ .Title }}</h1>
+            {{ partial "article_metadata.html" (dict "page" . "icons" true) }}
+            {{ with .GetTerms "tags" }}
+            <ul class="tag-list" aria-label="Tags">
+                {{ range . }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                {{ end }}
+            </ul>
+            {{ end }}
+        </header>
+        <hr>
+
+        {{ if ge .ReadingTime 8 }}
+        <details class="table-of-contents">
+            <summary>Table of contents</summary>
+            {{ .TableOfContents }}
+        </details>
+        {{ end }}
+
+        <div class="prose">
+            {{ .Content }}
+        </div>
+    </article>
+</main>
+{{ end }}

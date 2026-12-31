@@ -1,0 +1,94 @@
+name: Website
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push makes an unfinished pull request run pointless, but a deployment must finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      addresses: ${{ steps.sitemap.outputs.addresses }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Hugo
+        run: docker build --tag hugo .github
+
+      - name: Build the site
+        run: >
+          docker run --rm
+          --user "$(id --user):$(id --group)"
+          --env HUGO_CACHEDIR=/tmp/hugo
+          --volume "${PWD}:/project"
+          hugo --gc --minify --panicOnWarning
+
+      - name: Check the site
+        run: python3 tests/check_site.py public
+
+      - name: Check with Lighthouse
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
+        with:
+          configPath: lighthouserc.json
+          uploadArtifacts: true
+
+      - name: Upload the site for deployment
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: public
+
+      - name: List the pages in the sitemap
+        id: sitemap
+        run: |
+          addresses=$(grep --only-matching --perl-regexp '(?<=<loc>)[^<]+' public/sitemap.xml | jq --raw-input . | jq --slurp --compact-output .)
+          echo "addresses=${addresses}" >> "${GITHUB_OUTPUT}"
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  notify:
+    name: Notify search engines
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    # The site is already online, so a problem here should not mark the deployment as failed.
+    continue-on-error: true
+    permissions: {}
+    steps:
+      - name: Send the pages to IndexNow
+        env:
+          ADDRESSES: ${{ needs.build.outputs.addresses }}
+          # Not a secret: it matches the file with this name on the website, which proves who owns it.
+          KEY: 1ed50afc88635fbdbec7857600857aa1
+        run: |
+          jq --null-input --arg key "${KEY}" --argjson addresses "${ADDRESSES}" \
+            '{host: "cas.obdam.xyz", key: $key, urlList: $addresses}' |
+            curl --fail --silent --show-error --json @- https://api.indexnow.org/indexnow

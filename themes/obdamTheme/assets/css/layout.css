@@ -1,91 +1,43 @@
-/* Layout: page structure, containers */
-
 body {
-    max-width: var(--measure-base);
+    max-width: var(--content-width);
     margin-inline: auto;
-    padding: var(--space-md);
+    padding: var(--space-medium);
 }
 
-/* Prose: optimised for long-form reading */
 .prose {
-    max-width: var(--measure-base);
-    line-height: var(--line-height-normal);
     word-spacing: 0.05em;
 }
 
 .prose>*+* {
-    margin-block-start: var(--space-md);
+    margin-block-start: var(--space-medium);
 }
 
-.prose p {
-    text-align: left;
-    hyphens: auto;
-    -webkit-hyphens: auto;
+.prose>hr {
+    margin-block: var(--space-extra-large);
+}
+
+/* Only narrow lines need broken words to avoid large gaps at the end */
+@media (width < 48em) {
+    .prose p {
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
 }
 
 .prose li {
-    margin-block: var(--space-sm);
+    margin-block: var(--space-small);
 }
 
 .prose li>ul,
 .prose li>ol {
-    margin-block: var(--space-xs);
+    margin-block: var(--space-extra-small);
 }
 
-/* Site header (direct child of body) */
 body>header {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: 100%;
-    padding-block: var(--space-md);
-    margin-block-end: var(--space-md);
-}
-
-/* Article/content headers retain block layout */
-article header {
-    display: block;
-    padding-block: 0;
-    margin-block-end: var(--space-md);
+    padding-block: var(--space-medium);
+    margin-block-end: var(--space-medium);
 }
 
 footer {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: 100%;
-    margin-block-start: var(--space-2xl);
-}
-
-/* Flex container: whitespace between items collapses, no markup hacks needed */
-footer nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-footer span {
-    color: var(--text-muted);
-}
-
-footer a {
-    color: var(--text-muted);
-    transition: color var(--transition-fast);
-}
-
-footer a:hover {
-    color: var(--accent-color);
-}
-
-footer .icon {
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.125em;
-}
-
-footer .copyright {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 0.80rem;
+    margin-block-start: var(--space-huge);
 }

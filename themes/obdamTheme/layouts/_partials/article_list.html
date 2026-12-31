@@ -1,0 +1,12 @@
+{{- /* Expects a dict: "pages" (the articles) and "headingLevel" (passed on to each card) */ -}}
+<section class="article-list">
+    {{ with .pages }}
+    <ul>
+        {{ range . }}
+        <li>{{ partial "article_card.html" (dict "page" . "headingLevel" $.headingLevel) }}</li>
+        {{ end }}
+    </ul>
+    {{ else }}
+    <p><i>No articles are available at the moment.</i></p>
+    {{ end }}
+</section>

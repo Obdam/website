@@ -1,0 +1,10 @@
+{{- /* Expects a dict: "page" (the article) and "headingLevel" (2 to 6, to follow the headings around it) */ -}}
+{{- $openingTag := printf `<h%d class="article-card-title">` .headingLevel | safeHTML -}}
+{{- $closingTag := printf "</h%d>" .headingLevel | safeHTML -}}
+{{- with .page -}}
+<article class="article-card">
+    {{ $openingTag }}<a href="{{ .Permalink }}">{{ .Title }}</a>{{ $closingTag }}
+    <p>{{ .Description }}</p>
+    {{ partial "article_metadata.html" (dict "page" .) }}
+</article>
+{{- end -}}

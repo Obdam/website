@@ -1,0 +1,13 @@
+<footer>
+    <nav aria-label="Social links">
+        <span class="copyright">&#169; {{ now.Year }}</span>
+        {{ range site.Params.social }}
+        <span aria-hidden="true">&#x00B7;</span>
+        <a href="{{ .url }}" target="_blank" rel="me noopener" aria-label="Social link for {{ .name }}">
+            {{ partial "icon.html" (dict "name" .icon) }}</a>
+        {{ end }}
+        <span aria-hidden="true">&#x00B7;</span>
+        <a href="{{ "index.xml" | absURL }}" aria-label="RSS feed">
+            {{ partial "icon.html" (dict "name" "rss") }}</a>
+    </nav>
+</footer>
