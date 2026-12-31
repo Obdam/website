@@ -5,9 +5,11 @@ Usage: python3 tests/check_site.py public
 
 import json
 import sys
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree
 
 SITE_URL = "https://cas.obdam.xyz/"
 
@@ -124,6 +126,14 @@ def check_structured_data(pages, site_directory):
                 yield f"{page.name}: invalid structured data, {error}"
 
 
+def check_unique_addresses(pages, site_directory):
+    sitemap = ElementTree.parse(site_directory / "sitemap.xml")
+    addresses = Counter(element.text for element in sitemap.iterfind(".//{*}loc"))
+    for address, count in addresses.items():
+        if count > 1:
+            yield f"sitemap.xml: {count} pages share the address {address}"
+
+
 CHECKS = [
     check_internal_links,
     check_main_heading,
@@ -131,6 +141,7 @@ CHECKS = [
     check_code_block_colours,
     check_title_and_description,
     check_structured_data,
+    check_unique_addresses,
 ]
 
 
