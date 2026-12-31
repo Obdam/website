@@ -373,8 +373,17 @@ code {
     text-decoration: none;
 }
 
+:target > .heading-link {
+    color: var(--accent-color);
+}
+
 .heading-link:hover::after,
-.heading-link:focus-visible::after {
+.heading-link:focus-visible::after,
+:target > .heading-link::after {
     content: " #";
     color: var(--accent-color);
+}
+
+:has(> .heading-link) {
+    scroll-margin-block-start: var(--space-large);
 }
