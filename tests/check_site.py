@@ -11,6 +11,7 @@ from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
 SITE_URL = "https://cas.obdam.xyz/"
@@ -178,6 +179,19 @@ def check_structured_data(pages, site_directory):
             yield f"{page.name}: an article needs structured data of the type BlogPosting"
 
 
+def check_crawlers(pages, site_directory):
+    robots = RobotFileParser()
+    robots.parse((site_directory / "robots.txt").read_text(encoding="utf-8").splitlines())
+    welcome = ["Googlebot", "Bingbot", "DuckDuckBot", "Qwantbot", "LinkedInBot"]
+    unwelcome = ["GPTBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended", "UnknownBot"]
+    for crawler in welcome:
+        if not robots.can_fetch(crawler, SITE_URL):
+            yield f"robots.txt: {crawler} is refused"
+    for crawler in unwelcome:
+        if robots.can_fetch(crawler, SITE_URL):
+            yield f"robots.txt: {crawler} is allowed"
+
+
 def check_unique_addresses(pages, site_directory):
     sitemap = ElementTree.parse(site_directory / "sitemap.xml")
     addresses = Counter(element.text for element in sitemap.iterfind(".//{*}loc"))
@@ -197,6 +211,7 @@ CHECKS = [
     check_date_notation,
     check_structured_data,
     check_unique_addresses,
+    check_crawlers,
 ]
 
 

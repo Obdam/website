@@ -337,7 +337,7 @@ Use HTML and CSS first. Use JavaScript only when they cannot do the job, or when
 ### Technical SEO
 
 - Generate XML sitemap (Hugo's built-in `sitemap.xml`).
-- Provide `robots.txt` allowing crawling of public content.
+- `robots.txt` refuses every crawler, except the search engines and link previews it names. The content is not for AI: not for training, search or answers.
 - Describe pages with structured data (JSON-LD) in `_partials/structured_data.html`: `WebSite` for the homepage, `ProfilePage` for About and `BlogPosting` for articles.
 - Validate with Google Rich Results Test.
 
