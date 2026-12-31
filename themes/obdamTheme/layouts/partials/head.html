@@ -88,6 +88,10 @@
     {{ $components := resources.Get "css/components.css" }}
     {{ $css := slice $base $layout $components | resources.Concat "css/main.css" | minify }}
     <style>{{ $css.Content | safeCSS }}</style>
+    {{ if and (eq .Type "articles") .IsPage }}
+    {{ $codeBlock := resources.Get "css/code_block.css" | minify }}
+    <style>{{ $codeBlock.Content | safeCSS }}</style>
+    {{ end }}
 
     <link rel="icon" sizes="16x16" href="/favicon/favicon-16x16.png" type="image/png">
     <link rel="icon" sizes="32x32" href="/favicon/favicon-32x32.png" type="image/png">

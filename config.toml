@@ -5,7 +5,7 @@ theme = "obdamTheme"
 sectionPagesMenu = "main"
 
 [markup.highlight]
-style = 'github-dark'
+noClasses = false
 codeFences = true
 guessSyntax = false
 lineNos = true

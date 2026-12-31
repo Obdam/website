@@ -91,6 +91,13 @@ def check_alternative_text(pages, site_directory):
                 yield f"{page.name}: no alt attribute on {image.get('src')}"
 
 
+def check_code_block_colours(pages, site_directory):
+    for page in pages:
+        count = sum("style" in attributes for tag, attributes in page.elements if tag in ("pre", "span"))
+        if count:
+            yield f"{page.name}: {count} code elements with inline styles, expected classes"
+
+
 def check_title_and_description(pages, site_directory):
     for page in pages:
         if not page.title.strip():
@@ -116,6 +123,7 @@ CHECKS = [
     check_internal_links,
     check_main_heading,
     check_alternative_text,
+    check_code_block_colours,
     check_title_and_description,
     check_structured_data,
 ]
