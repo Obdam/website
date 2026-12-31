@@ -14,6 +14,13 @@
         </header>
         <hr>
 
+        {{ if ge .ReadingTime 8 }}
+        <details class="table-of-contents">
+            <summary>Table of contents</summary>
+            {{ .TableOfContents }}
+        </details>
+        {{ end }}
+
         <div class="prose">
             {{ .Content }}
         </div>

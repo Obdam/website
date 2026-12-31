@@ -130,11 +130,16 @@ footer .copyright {
     overflow-x: auto;
 }
 
+.article-card,
+.table-of-contents,
 blockquote {
-    margin-inline: 0;
     background-color: var(--background-color-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-medium);
+}
+
+blockquote {
+    margin-inline: 0;
     padding: var(--space-medium);
 }
 
@@ -143,9 +148,6 @@ blockquote p {
 }
 
 .article-card {
-    background-color: var(--background-color-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius-medium);
     padding: var(--space-medium) var(--space-large);
     margin-bottom: var(--space-medium);
     transition: border-color var(--transition-normal);
@@ -340,4 +342,39 @@ code {
     font-size: var(--font-size-small);
     font-style: normal;
     color: var(--text-muted);
+}
+
+.table-of-contents {
+    margin-block: var(--space-large);
+    padding: var(--space-small) var(--space-medium);
+}
+
+.table-of-contents summary {
+    font-family: var(--font-monospace);
+    cursor: pointer;
+}
+
+.table-of-contents summary:hover {
+    color: var(--accent-color);
+}
+
+.table-of-contents ul {
+    margin-block: var(--space-extra-small);
+    padding-inline-start: var(--space-large);
+}
+
+.table-of-contents li {
+    margin-block: var(--space-extra-small);
+}
+
+.heading-link,
+.heading-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.heading-link:hover::after,
+.heading-link:focus-visible::after {
+    content: " #";
+    color: var(--accent-color);
 }
