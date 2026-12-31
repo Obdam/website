@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Compromised releases are usually discovered within days, so wait before adopting one.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Hugo, through .github/Dockerfile
+  - package-ecosystem: docker
+    directory: /.github
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
