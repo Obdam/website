@@ -1,28 +1,24 @@
-{{- /* Page-bundle images get responsive WebP variants with intrinsic dimensions (prevents CLS).
-       The first image on a page loads eagerly (likely above the fold / LCP candidate); the rest lazily. */ -}}
-{{- $img := .Page.Resources.Get .Destination -}}
-{{- $eager := eq .Ordinal 0 -}}
-{{- if $img -}}
+{{- $image := .Page.Resources.Get .Destination -}}
+{{- $isFirst := eq .Ordinal 0 -}}
+{{- if $image -}}
+{{- $largestWidth := math.Min $image.Width 1600 | int -}}
 {{- $variants := slice -}}
-{{- range $width := slice 480 800 -}}
-{{- if ge $img.Width $width -}}
-{{- $variants = $variants | append ($img.Resize (printf "%dx webp q85" $width)) -}}
+{{- range slice 480 800 1200 -}}
+{{- if lt . $largestWidth -}}
+{{- $variants = $variants | append ($image.Resize (printf "%dx webp q75" .)) -}}
 {{- end -}}
 {{- end -}}
-{{- if not $variants -}}
-{{- $variants = slice ($img.Process "webp q85") -}}
-{{- end -}}
-{{- $largest := index $variants (sub (len $variants) 1) -}}
+{{- $largest := $image.Resize (printf "%dx webp q75" $largestWidth) -}}
+{{- $variants = $variants | append $largest -}}
+{{- /* Browsers ignore the site's larger font size in "sizes", so 50rem is the 800px text width. */ -}}
 <img src="{{ $largest.RelPermalink }}"
-    {{- if gt (len $variants) 1 }}
-    srcset="{{ range $i, $v := $variants }}{{ if $i }}, {{ end }}{{ $v.RelPermalink }} {{ $v.Width }}w{{ end }}"
-    sizes="(max-width: 50em) 100vw, 40rem"
-    {{- end }}
+    srcset="{{ range $index, $variant := $variants }}{{ if $index }}, {{ end }}{{ $variant.RelPermalink }} {{ $variant.Width }}w{{ end }}"
+    sizes="(max-width: 50em) 100vw, 50rem"
     width="{{ $largest.Width }}" height="{{ $largest.Height }}" alt="{{ .PlainText }}"
     {{- with .Title }} title="{{ . }}"{{ end }}
-    {{- if $eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+    {{- if $isFirst }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
 {{- else -}}
 <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"
     {{- with .Title }} title="{{ . }}"{{ end }}
-    {{- if not $eager }} loading="lazy"{{ end }} decoding="async">
+    {{- if not $isFirst }} loading="lazy"{{ end }} decoding="async">
 {{- end -}}
