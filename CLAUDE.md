@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-As a start, read the DEVELOPMENT_GUIDELINES.md file first. This is your development constitution.
+As a start, read the DEVELOPMENT_GUIDELINES.md file first. This is your development constitution. It holds the rules; this file describes how the project is built.
 
 This is a personal website built with Hugo (static site generator) using a custom theme called `obdamTheme`. The site is deployed to GitHub Pages via GitHub Actions on pushes to the `master` branch.
 
@@ -89,7 +89,7 @@ The theme uses CSS custom properties with:
 
 ### Content Organization
 
-- Blog posts use **page bundles** (content/articles/post-name/index.md) to keep post content and assets together
+- Blog posts use **page bundles** (content/articles/post_name/index.md) to keep post content and assets together
 - Front matter includes: title, description, date, lastmod, tags, image, image_description, draft status
 - The `image` field sets the link preview and the image for search engines; `image_description` describes it for people who cannot see it (place the image in the same folder, reference by filename; `_partials/article_image.html` resizes it)
 - Articles support tags taxonomy for categorization
