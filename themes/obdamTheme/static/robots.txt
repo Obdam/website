@@ -1,5 +1,4 @@
 # Search engines may show this site in their results, but not use it for AI.
-# LinkedInBot makes the previews of shared links.
 User-agent: Googlebot
 User-agent: Bingbot
 User-agent: DuckDuckBot
@@ -8,7 +7,20 @@ User-agent: BraveSearchBot
 User-agent: MojeekBot
 User-agent: Qwantbot
 User-agent: SeznamBot
+Content-Signal: search=yes, ai-train=no, ai-input=no
+Allow: /
+
+# These make the preview when someone shares a link.
 User-agent: LinkedInBot
+User-agent: Bluesky
+User-agent: Mastodon
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: TelegramBot
+User-agent: Discordbot
 Content-Signal: search=yes, ai-train=no, ai-input=no
 Allow: /
 

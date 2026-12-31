@@ -182,8 +182,8 @@ def check_structured_data(pages, site_directory):
 def check_crawlers(pages, site_directory):
     robots = RobotFileParser()
     robots.parse((site_directory / "robots.txt").read_text(encoding="utf-8").splitlines())
-    welcome = ["Googlebot", "Bingbot", "DuckDuckBot", "Qwantbot", "LinkedInBot"]
-    unwelcome = ["GPTBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended", "UnknownBot"]
+    welcome = ["Googlebot", "Bingbot", "DuckDuckBot", "Qwantbot", "LinkedInBot", "WhatsApp"]
+    unwelcome = ["GPTBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "meta-externalagent", "Google-Extended", "UnknownBot"]
     for crawler in welcome:
         if not robots.can_fetch(crawler, SITE_URL):
             yield f"robots.txt: {crawler} is refused"
