@@ -15,27 +15,13 @@ This is a personal website built with Hugo (static site generator) using a custo
 
 ## Development Commands
 
-### Building and Running Locally
+Run `make` to list all commands. The most important ones:
 
 ```bash
-# Start Hugo development server with live reload
-hugo server
-
-# Build the site (output goes to ./public directory)
-hugo
-
-# Build for production with minification and garbage collection
-hugo --gc --minify
-```
-
-### Content Management
-
-```bash
-# Create a new blog post in the articles section
-hugo new content articles/post_name/index.md
-
-# Create a new page
-hugo new content page_name.md
+make serve                    # Run the site locally, including drafts
+make check                    # Build the site and look for mistakes
+make lighthouse               # Build the site and test it with Lighthouse
+make article name=my_article  # Start a new article
 ```
 
 ## Architecture
@@ -71,6 +57,7 @@ hugo new content page_name.md
 │       ├── favicon/        # Monogram
 │       ├── fonts/          # Custom fonts (Inter, Noto Sans Mono)
 │       └── robots.txt      # Which crawlers are welcome
+├── Makefile                # All commands for working on the site
 ├── tests/check_site.py     # Checks for the built site
 ├── lighthouserc.json       # Pages and minimum scores for Lighthouse
 ├── .github/                # Workflow, Dependabot and the Hugo version
