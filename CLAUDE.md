@@ -110,6 +110,7 @@ The workflow in `.github/workflows/website.yaml` runs on every pull request and 
 
 1. **Build and check**: installs Hugo, builds the site (warnings are errors), runs `tests/check_site.py` and tests the pages in `lighthouserc.json` with Lighthouse
 2. **Deploy**: publishes the site to GitHub Pages, only from `master` and only when the checks pass
+3. **Notify**: sends the addresses of all pages to Bing and other search engines through IndexNow
 
 The workflow runs Hugo from its official container image. The version is set in `.github/Dockerfile`, and Dependabot proposes updates for it and for the GitHub Actions once a month.
 
