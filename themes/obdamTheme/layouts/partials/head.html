@@ -1,14 +1,19 @@
 <head>
     <script>
         (function () {
-            var d = document.documentElement;
-            // Site default is dark + Ocean; saved preferences override it
-            var t = localStorage.getItem('theme') || 'dark';
-            d.classList.add(t + '-theme');
-            // Palette before CSS paints; absence of the class = Ocean default
-            if (localStorage.getItem('palette') === 'forest') {
-                d.classList.add('palette-forest');
+            const root = document.documentElement;
+            let theme;
+            let palette;
+
+            try {
+                theme = localStorage.getItem('theme');
+                palette = localStorage.getItem('palette');
+            } catch {
+                // Browsers that block cookies refuse access to localStorage; the defaults apply
             }
+
+            root.classList.add(theme === 'light' ? 'light-theme' : 'dark-theme');
+            root.classList.toggle('palette-forest', palette === 'forest');
         })();
     </script>
     <meta charset="UTF-8">
