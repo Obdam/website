@@ -12,3 +12,13 @@ python3 tests/check_site.py public
 ```
 
 The checks only need Python 3.
+
+Lighthouse then tests every type of page for accessibility, SEO, best practices and
+performance. It needs Node.js and Chrome or Chromium:
+
+```bash
+npx @lhci/cli autorun
+```
+
+Both run automatically on every pull request and before every deployment. The required
+scores and tested pages are in `lighthouserc.json`.
