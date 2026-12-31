@@ -8,7 +8,7 @@ image: "mussels.png"
 draft: false
 ---
 
-> ⚠️ This post was originally published on [Wolk's blog](https://www.wolk.work/blog/posts/from-mussels-to-municipalities-taming-the-cbs-open-data-apis).
+> ⚠️ This post was originally published on the [Wolk/Databaas blog](https://www.databaas.eu/blog/from-mussels-to-municipalities-taming-the-cbs-open-data-apis).
 
 ![A lot of Dutch mussels.](mussels.png)
 
