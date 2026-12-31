@@ -15,5 +15,6 @@ _2025 - Now_ &middot; [Wolk](https://www.wolk.work/)
 _2023 - 2025_ &middot; [Hunt & Hackett](https://www.huntandhackett.com/)
 - **Data Engineer**\
 _2021 - 2023_ &middot; [Dept Agency](https://www.deptagency.com/)
+{.timeline}
 
 For a full CV, please check out my [LinkedIn](https://www.linkedin.com/in/cas-obdam/).

@@ -3,6 +3,10 @@ locale = 'en-GB'
 title = 'Cas Obdam'
 theme = "obdamTheme"
 
+# Allows a class on a Markdown block, such as {.timeline}
+[markup.goldmark.parser.attribute]
+block = true
+
 [markup.highlight]
 noClasses = false
 codeFences = true

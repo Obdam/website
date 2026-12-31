@@ -308,3 +308,36 @@ code {
     margin-left: 0.15em;
     vertical-align: baseline;
 }
+
+.timeline {
+    list-style: none;
+    padding: 0;
+}
+
+.timeline li {
+    position: relative;
+    margin: 0;
+    padding: 0 0 var(--space-large) var(--space-large);
+    border-inline-start: 1px solid var(--text-muted);
+}
+
+.timeline li:last-child {
+    padding-block-end: 0;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    inset: 0.5rem auto auto -0.3rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+}
+
+.timeline em {
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-small);
+    font-style: normal;
+    color: var(--text-muted);
+}
